@@ -4,5 +4,7 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" }
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Workers Logs (free: 200,000 a day): errors, CPU time and slow requests show in the dashboard.
+  "observability": { "enabled": true, "head_sampling_rate": 1 }
 }

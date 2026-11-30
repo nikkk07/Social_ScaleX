@@ -8,6 +8,7 @@ import { trackCreatorApply } from '@/lib/track';
 import { StepForm, type SendResult } from './apply/StepForm';
 import { Chips, Consent, Dob, Field, Links, PhoneFields, Select } from './apply/fields';
 import { Success } from './apply/Success';
+import { saveBackup, unanswered } from './apply/backup';
 
 const many = (fd: FormData, k: string) => fd.getAll(k).map(String).map((s) => s.trim()).filter(Boolean);
 const one = (fd: FormData, k: string) => String(fd.get(k) ?? '').trim();
@@ -28,10 +29,17 @@ export function CreatorApplyForm({ brief, briefTitle, returnUrl }: { brief?: str
       rate: one(fd, 'rate'), rate_negotiable: fd.get('rate_negotiable') === 'on', rate_note: one(fd, 'rate_note'), pitch: one(fd, 'pitch'),
       heard_from: one(fd, 'heard_from'), consent: fd.get('consent') === 'on', website: one(fd, 'website'), 'cf-turnstile-response': one(fd, 'cf-turnstile-response'),
     };
-    const r = await fetch(CRM_INTAKE, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
-    const j = (await r.json().catch(() => ({}))) as SendResult;
+    const name = body.full_name.split(/\s+/)[0];
+    if (body.website) return { ok: true, name };
+    const r = await fetch(CRM_INTAKE, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
+    if (unanswered(r)) {
+      if (!(await saveBackup('creators', body))) throw new Error('offline');
+      trackCreatorApply(brief ? 'brief' : 'network');
+      return { ok: true, name, saved: true };
+    }
+    const j = (await r!.json().catch(() => ({}))) as SendResult;
     if (j.ok) trackCreatorApply(brief ? 'brief' : 'network');
-    return j.ok ? { ok: true, ref: j.ref, again: j.again, name: body.full_name.split(/\s+/)[0] } : { ok: false, error: j.error, message: j.message };
+    return j.ok ? { ok: true, ref: j.ref, again: j.again, name } : { ok: false, error: j.error, message: j.message };
   }
 
   const steps = [
@@ -92,7 +100,7 @@ export function CreatorApplyForm({ brief, briefTitle, returnUrl }: { brief?: str
             { title: 'You create', text: 'Agree the fee in writing, make the content, get paid. Never any fee to us.' },
           ]}
           againLabel={brief ? 'See other open briefs' : 'Send another application'} {...(brief ? { againHref: '/creators#briefs' } : { onAgain: reset })}
-          footnote="If you gave an e-mail, a confirmation is on its way. Save our WhatsApp number so you don’t miss our message."
+          footnote={r.saved ? 'Your details are saved. If you gave an e-mail, the confirmation may take a few hours. Save our WhatsApp number so you don’t miss our message.' : 'If you gave an e-mail, a confirmation is on its way. Save our WhatsApp number so you don’t miss our message.'}
         />
       )}
     />

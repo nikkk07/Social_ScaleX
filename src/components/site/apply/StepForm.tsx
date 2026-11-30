@@ -7,7 +7,7 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react';
 
 export interface Step { id: string; title: string; hint?: string; content: React.ReactNode }
-export interface SendResult { ok: boolean; ref?: string; again?: boolean; error?: string; message?: string; name?: string }
+export interface SendResult { ok: boolean; ref?: string; again?: boolean; error?: string; message?: string; name?: string; saved?: boolean; cvDropped?: boolean }
 
 const TURNSTILE = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '';
 

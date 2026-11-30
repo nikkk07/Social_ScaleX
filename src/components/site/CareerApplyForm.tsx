@@ -10,6 +10,7 @@ import { trackJobApply } from '@/lib/track';
 import { StepForm, type SendResult } from './apply/StepForm';
 import { Chips, Consent, Dob, Field, PhoneFields, Select } from './apply/fields';
 import { Success } from './apply/Success';
+import { careersInput, saveBackup, unanswered } from './apply/backup';
 
 const pad = (n: string) => n.padStart(2, '0');
 
@@ -53,10 +54,18 @@ export function CareerApplyForm({ opening, openingTitle, ageMin, ageMax, returnU
     if (y && m && d) fd.set('birth_date', `${y}-${pad(m)}-${pad(d)}`);
     const cv = fd.get('cv');
     if (cv instanceof File && cv.size === 0) fd.delete('cv');
-    const r = await fetch(CAREERS_INTAKE, { method: 'POST', headers: { accept: 'application/json' }, body: fd });
-    const j = (await r.json().catch(() => ({ ok: false, message: r.status === 413 ? `Your CV is larger than ${CV_MAX_MB} MB. Please upload a smaller PDF, or paste a link instead.` : undefined }))) as SendResult;
+    const name = String(fd.get('full_name') ?? '').trim().split(/\s+/)[0];
+    if (String(fd.get('website') ?? '').trim()) return { ok: true, name };
+    const r = await fetch(CAREERS_INTAKE, { method: 'POST', headers: { accept: 'application/json' }, body: fd }).catch(() => null);
+    if (unanswered(r) && r?.status !== 413) {
+      const cvDropped = fd.get('cv') instanceof File;
+      if (!(await saveBackup('careers', careersInput(fd), cvDropped))) throw new Error('offline');
+      trackJobApply(opening ? 'opening' : 'profile');
+      return { ok: true, name, saved: true, cvDropped };
+    }
+    const j = (await r!.json().catch(() => ({ ok: false, message: r!.status === 413 ? `Your CV is larger than ${CV_MAX_MB} MB. Please upload a smaller PDF, or paste a link instead.` : undefined }))) as SendResult;
     if (j.ok) trackJobApply(opening ? 'opening' : 'profile');
-    return j.ok ? { ok: true, ref: j.ref, again: j.again, name: String(fd.get('full_name') ?? '').trim().split(/\s+/)[0] } : { ok: false, error: j.error, message: j.message };
+    return j.ok ? { ok: true, ref: j.ref, again: j.again, name } : { ok: false, error: j.error, message: j.message };
   }
 
   const steps = [
@@ -112,7 +121,9 @@ export function CareerApplyForm({ opening, openingTitle, ageMin, ageMax, returnU
             { title: 'Interview', text: 'A short interview with the employer. Never any fee, at any step.' },
           ]}
           againLabel={opening ? 'See other jobs and send your profile' : 'Send another application'} {...(opening ? { againHref: '/careers#profile' } : { onAgain: reset })}
-          footnote="If you gave an e-mail, a confirmation is on its way. Keep your phone handy: we usually call or WhatsApp."
+          footnote={r.saved
+            ? `${r.cvDropped ? 'Your CV file didn’t come through this time, so keep it ready: we’ll ask for it on WhatsApp. ' : ''}Your details are saved. If you gave an e-mail, the confirmation may take a few hours. Keep your phone handy: we usually call or WhatsApp.`
+            : 'If you gave an e-mail, a confirmation is on its way. Keep your phone handy: we usually call or WhatsApp.'}
         />
       )}
     />

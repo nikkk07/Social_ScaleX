@@ -45,9 +45,11 @@ const nextConfig = {
   // Vercel already advertises itself; one less response header on every request.
   poweredByHeader: false,
   images: {
-    // Keep optimised images (client avatars, logos) cached for 31 days instead
-    // of revalidating on every visit.
-    minimumCacheTTL: 2678400,
+    // Cloudflare (Nov 2026): Workers have no image optimiser, so /_next/image only
+    // passed the original file through the Worker. Serving the files directly is the
+    // same bytes with no Worker call (static files are free and unmetered). Every
+    // image in public/ is already an optimised .webp/.avif at its display size.
+    unoptimized: true,
   },
   async headers() {
     return [
