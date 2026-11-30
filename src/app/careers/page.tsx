@@ -12,7 +12,7 @@ import { breadcrumbNode, faqNode, graph, itemListNode, webPageNode } from '@/lib
 import { abs, socialMeta } from '@/lib/site';
 import { CAREER_FAQS, CAREER_STEPS, CAREERS_DESCRIPTION, CAREERS_INTRO, CAREERS_TITLE, EMPLOYMENT_LABEL, getOpenings, isOpenNow, placeOf } from '@/lib/careers';
 
-export const revalidate = 300;
+export const revalidate = 86400; // job openings from the CRM: once a day
 
 const CRUMBS = [{ name: 'Home', path: '/' }, { name: 'Careers', path: '/careers' }];
 
