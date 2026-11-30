@@ -13,6 +13,7 @@ import { FaqList } from '@/components/site/FaqList';
 import { CompareTable, OfferBox } from '@/components/site/Offer';
 import { Callout, ChatExample, Checklist, DataTable, Flow, GuideCta, Plans, SourceMap, Stats, Storyboard, Verdict } from '@/components/site/GuideBlocks';
 import { DmDemo, UseCases, Workflow } from '@/components/site/GuideInteractive';
+import { CostCalc, DmFlow, ReplyWindow } from '@/components/site/GuideVisuals';
 import { Check } from 'lucide-react';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { GUIDES, getGuide, guideWordCount, type Block } from '@/lib/guides';
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: g.metaTitle,
     description: g.description,
     alternates: { canonical: path },
-    ...socialMeta({ title: g.metaTitle, description: g.description, path, article: { publishedTime: g.published, modifiedTime: g.updated }, ...(g.hero ? { image: { url: g.hero.og, alt: g.hero.alt } } : {}) }),
+    ...socialMeta({ title: g.metaTitle, description: g.description, path, article: { publishedTime: g.published, modifiedTime: g.updated }, ...(g.hero ? { image: { url: g.hero.og, alt: g.hero.alt } } : g.share ? { image: { url: g.share.og, alt: g.share.alt } } : {}) }),
   };
 }
 
@@ -85,6 +86,12 @@ function BlockView({ b }: { b: Block }) {
       return <Plans title={b.title} note={b.note} />;
     case 'storyboard':
       return <Storyboard b={b} />;
+    case 'dmflow':
+      return <DmFlow b={b} />;
+    case 'replywindow':
+      return <ReplyWindow b={b} />;
+    case 'costcalc':
+      return <CostCalc label={b.label} note={b.note} />;
     case 'figure':
       return (
         <figure className={`not-prose my-10 ${b.portrait ? 'mx-auto max-w-[16rem]' : ''}`}>
