@@ -12,7 +12,10 @@
     "test:unit": "bash scripts/test-unit.sh",
     "test:site": "node scripts/site-qa.mjs",
     "indexnow": "node scripts/indexnow.mjs",
-    "test:crawl": "node scripts/crawl-audit.mjs"
+    "test:crawl": "node scripts/crawl-audit.mjs",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
@@ -70,6 +73,7 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.19",
     "@tailwindcss/postcss": "4.1.12",
     "@types/node": "^20.14.0",
     "@types/papaparse": "^5.5.2",
@@ -82,7 +86,8 @@
     "eslint-config-next": "^16.3.7",
     "playwright": "^1.62.1",
     "tailwindcss": "4.1.12",
-    "typescript": "^5.6.3"
+    "typescript": "^5.6.3",
+    "wrangler": "^4.169.1"
   },
   "engines": {
     "node": ">=20.9.0"

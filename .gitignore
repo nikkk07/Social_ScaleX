@@ -10,3 +10,7 @@ build/
 *.local
 .DS_Store
 .vercel
+
+# Cloudflare build output
+.open-next/
+.wrangler/
