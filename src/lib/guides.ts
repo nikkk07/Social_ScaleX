@@ -10,6 +10,7 @@ import type { Faq } from './content';
 import type { GuideImg } from '@/components/site/GuideImage';
 import { STUDIO_PLANS, rupees } from './studio';
 import { PLAN_99 } from './automation';
+import { AUTO_DM_COSTS, fmtInr, inr, RIVALS, rivalInr } from './auto-dm-costs';
 
 export type Block =
   | { t: 'h2'; text: string }
@@ -50,7 +51,35 @@ export type Block =
   /** Reel Studio plans, from src/lib/studio.ts. */
   | { t: 'plans'; title: string; note: string }
   /** Second-by-second plan of one short educational Reel. */
-  | StoryboardBlock;
+  | StoryboardBlock
+  /** A phone in 3D: a keyword comment turns into a DM with a link. */
+  | DmFlowBlock
+  /** Meta's 7-day private-reply window, day by day. */
+  | ReplyWindowBlock
+  /** Animated price bars: each market leader's paid plan vs ours, from RIVALS. */
+  | { t: 'pricerace'; label: string; title: string; note: string }
+  /** Side-by-side table of the market leaders and us, from RIVALS. */
+  | { t: 'rivals'; caption: string };
+
+export interface DmFlowBlock {
+  t: 'dmflow';
+  label: string;
+  account: string;
+  caption: string;
+  commenter: string;
+  comment: string;
+  dm: string;
+  button: string;
+  steps: { title: string; text: string }[];
+}
+
+export interface ReplyWindowBlock {
+  t: 'replywindow';
+  label: string;
+  open: string;
+  closed: string;
+  rules: string[];
+}
 
 export interface WorkflowBlock {
   t: 'workflow';
@@ -186,6 +215,10 @@ export interface Guide {
   authorIndex?: number;
   /** Lead illustration under the short answer, plus a 1200×630 crop for sharing. */
   hero?: GuideImg & { og: string };
+  /** Overrides the author's role in this guide's byline. */
+  authorRole?: string;
+  /** 1200×630 share image when the guide has no hero illustration. */
+  share?: { og: string; alt: string };
   sources: Source[];
   services: string[];
 }
@@ -272,12 +305,151 @@ const S = {
   oaiAds: { label: 'OpenAI: Our approach to advertising and expanding access (16 Jan 2026)', url: 'https://openai.com/index/our-approach-to-advertising-and-expanding-access/' },
   igWhatsapp: { label: 'Instagram Help: Connect or disconnect your Instagram and WhatsApp accounts', url: 'https://help.instagram.com/ipad-app/1093295047789621' },
   singleWordCta: { label: 'Social Media Today: Instagram clarifies advice on single-word CTAs (5 Jun 2024)', url: 'https://www.socialmediatoday.com/news/instagram-clarifies-advice-single-word-ctas-longer-reels/718151/' },
+  mcPlans: { label: 'ManyChat Help Center: Manychat plans', url: 'https://help.manychat.com/hc/en-us/articles/25800347122716' },
+  mcFree: { label: 'ManyChat Help Center: Free plan', url: 'https://help.manychat.com/hc/en-us/articles/25800197498652' },
+  mcEssential: { label: 'ManyChat Help Center: Essential plan', url: 'https://help.manychat.com/hc/en-us/articles/25800276116508' },
+  mcPro: { label: 'ManyChat Help Center: Pro plan', url: 'https://help.manychat.com/hc/en-us/articles/25800228332572' },
+  mcContacts: { label: 'ManyChat Help Center: Active Contacts pricing', url: 'https://help.manychat.com/hc/en-us/articles/25800323349020' },
+  linkdmPricing: { label: 'LinkDM: pricing', url: 'https://linkdm.com/pricing' },
+  instantdmPlans: { label: 'InstantDM: which plan do I need', url: 'https://instantdm.com/how-to/which-plan-do-i-need' },
+  superprofilePricing: { label: 'SuperProfile: plans and pricing (India)', url: 'https://superprofile.bio/in/pricing' },
+  rbiRate: { label: 'Metropolitan Stock Exchange: RBI reference rate archive (USD 92.9139 on 27 Nov 2026)', url: 'https://www.msei.in/markets/Currency/Historical-Data/RBIReferenceRateArchives.aspx' },
 } satisfies Record<string, Source>;
 
 /** Lowest Reel Studio price, read from src/lib/studio.ts so copy never drifts from the plans. */
 const STUDIO_FROM = rupees(Math.min(...STUDIO_PLANS.map((p) => p.price)));
 
+const RIVAL = Object.fromEntries(RIVALS.map((r) => [r.name, r])) as Record<string, (typeof RIVALS)[number]>;
+const rivalPrice = (name: string) => { const r = RIVAL[name]!; return r.usd ? `$${r.usd} (about ${fmtInr(rivalInr(r))})` : fmtInr(rivalInr(r)); };
+const MAX_SAVE = Math.max(...RIVALS.map(rivalInr)) - AUTO_DM_COSTS.ours;
+const MIN_SAVE = Math.min(...RIVALS.map(rivalInr)) - AUTO_DM_COSTS.ours;
+
 export const GUIDES: Guide[] = [
+  {
+    slug: 'instagram-auto-dm-cost',
+    title: 'The Comments You Never Answered Cost More Than ₹99',
+    metaTitle: 'ManyChat vs SuperProfile vs InstantDM: ₹ Price',
+    navTitle: 'Instagram auto DM cost',
+    description:
+      'ManyChat, SuperProfile, InstantDM and LinkDM compared in rupees: what each costs a month for Instagram auto DM, who sets it up, and ₹99 done for you.',
+    summary:
+      `Instagram auto DM tools charge ₹499 to about ₹3,624 a month for the plan with story replies and lead capture: SuperProfile ₹499, InstantDM ₹999, LinkDM about ₹1,765 and ManyChat about ₹3,624. All four are apps you set up yourself. Social ScaleX sets it up and runs it for you for ₹${AUTO_DM_COSTS.ours} a month, or free with our AI Reels or Instagram management.`,
+    keyPoints: [
+      '**A “price?” comment is a buyer asking.** Instagram lets you DM them from that comment once, and only within 7 days.',
+      '**The big tools are do-it-yourself.** You write the DMs, add the keywords and fix it when something breaks.',
+      `**Done for you costs less.** ₹${AUTO_DM_COSTS.ours} a month is ₹${MIN_SAVE.toLocaleString('en-IN')} to ₹${MAX_SAVE.toLocaleString('en-IN')} less than their plans, and we do the work.`,
+    ],
+    published: '2026-11-30',
+    updated: '2026-12-01',
+    author: 'Nikhil Bisht',
+    authorIndex: 0,
+    authorRole: 'Founder',
+    share: { og: '/guides/auto-dm-cost/auto-dm-cost-og-v2.jpg', alt: 'Monthly price of Instagram auto DM tools in rupees, with Social ScaleX at ₹99 done for you' },
+    blocks: [
+      { t: 'p', text: '**Someone typed “price?” under your Reel last night.** Did they get an answer, or did they scroll on to the next shop? A comment like that is a person ready to buy, asking you to sell. Here’s what the top auto-DM tools charge to answer every one of them, in rupees, and the easier way to get it done.' },
+      {
+        t: 'pricerace',
+        label: 'Price a month, in rupees',
+        title: 'Plan with story replies and lead capture',
+        note: `Each tool’s own published price for its plan with story replies and lead capture, billed monthly, checked on 1 December 2026. Dollar prices use the RBI reference rate of ₹${AUTO_DM_COSTS.usdInr.rate.toFixed(2)} (${AUTO_DM_COSTS.usdInr.date}). Prices can change; check each site before you buy.`,
+      },
+      { t: 'h2', text: 'What is Instagram comment-to-DM?' },
+      { t: 'p', text: 'It’s a message Instagram sends for you when someone comments a word you chose. You pick the word, like PRICE, LINK or DETAILS. You write the message once. After that, everyone who comments that word gets your message in their DMs automatically.' },
+      {
+        t: 'dmflow',
+        label: 'How comment-to-DM works',
+        account: 'yourshop',
+        caption: 'New stock is here ✨ Comment PRICE for the price list',
+        commenter: 'riya.k',
+        comment: 'PRICE 🙏',
+        dm: 'Hi Riya! Here’s our price list and the order link 👇',
+        button: 'See price list',
+        steps: [
+          { title: 'They comment your word', text: 'Someone types PRICE under your post or Reel.' },
+          { title: 'Your DM reaches them', text: 'Instagram delivers your message with the link, even at 2 AM.' },
+          { title: 'They tap and order', text: 'They open your price list, WhatsApp or booking page while they still want it.' },
+        ],
+      },
+      { t: 'p', text: 'People call it by many names: **auto DM**, **comment automation**, **auto reply on comments** or **comment to DM**. They all mean the same thing.' },
+      { t: 'h2', text: 'What happens to a comment you don’t answer?' },
+      { t: 'p', text: 'Instagram gives a business one chance to message a commenter, and a deadline. You can send **one private message per comment**, and only **within 7 days** of the comment. After that, you can’t start a DM from that comment at all. [Meta for Developers](https://developers.facebook.com/docs/instagram-platform/private-replies/)' },
+      {
+        t: 'replywindow',
+        label: 'Your 7-day window to DM a commenter',
+        open: 'Day 0 to day 7: you can send one DM from the comment.',
+        closed: 'After day 7: the DM option for that comment is gone.',
+        rules: [
+          'One DM per comment.',
+          'More messages only if they reply, and only within 24 hours of their reply.',
+          'You can still reply in public, and they can still message you first.',
+        ],
+      },
+      { t: 'p', text: 'So the clock starts the moment they comment. Answer in seconds and you meet them while they still want it. Miss the window, and the only way back is if they message you first.' },
+      { t: 'h2', text: 'ManyChat vs SuperProfile vs InstantDM vs LinkDM: which costs what?' },
+      { t: 'p', text: 'These four are the names most people meet first, and each is good at something. Here’s the plan each one sells for story replies and lead capture, what it costs in rupees, and who does the work.' },
+      { t: 'rivals', caption: 'Instagram auto DM tools compared, December 2026' },
+      {
+        t: 'ul',
+        items: [
+          `**ManyChat** is the best-known name worldwide and great for detailed custom flows. Pro is ${rivalPrice('ManyChat')} a month for up to 2,500 people, billed in US dollars, with a charge for each extra person. [ManyChat Help Center](https://help.manychat.com/hc/en-us/articles/25800228332572)`,
+          `**LinkDM** suits people running up to 3 accounts. Pro is ${rivalPrice('LinkDM')} a month, billed in US dollars. [LinkDM](https://linkdm.com/pricing)`,
+          `**InstantDM** has a rupee plan with lots of settings. Legend Pro is ${rivalPrice('InstantDM')} a month, or ₹833 a month billed yearly. [InstantDM](https://instantdm.com/how-to/which-plan-do-i-need)`,
+          `**SuperProfile** suits creators who also sell from a link-in-bio page. Story and Live replies need the Creator plan: ${rivalPrice('SuperProfile')} a month, with the first month at ₹99. [SuperProfile](https://superprofile.bio/in/pricing)`,
+        ],
+      },
+      { t: 'callout', tone: 'tip', title: 'What every one of these has in common', text: 'They’re apps. You connect your account, write the DMs, add the keywords to every post and fix it when something breaks. If you enjoy that, they’re great. If you’d rather spend that time selling, that’s the gap we fill.' },
+      { t: 'h2', text: `What do you get for ₹${AUTO_DM_COSTS.ours} a month?` },
+      { t: 'p', text: 'We set it up on your Instagram, write the DM with you, test it and keep it running. You tell us the post and the word on WhatsApp. That’s it.' },
+      {
+        t: 'ul',
+        items: [
+          '**Your link as a button** in the DM: price list, WhatsApp, booking or product page.',
+          '**Every post covered,** even your next post, set up before you upload it.',
+          '**Replies to story replies and mentions,** not just comments.',
+          '**Their phone number or email,** asked with Instagram’s own quick-reply buttons, so you can follow up.',
+          '**One gentle reminder** to people who didn’t open the link, only when Instagram allows it.',
+          '**Rude comments hidden** from everyone else, if you want.',
+          '**A weekly report** of how many people got your DM and tapped the link.',
+          '**No tool branding** in your DMs, and one fixed price in rupees.',
+        ],
+      },
+      { t: 'h2', text: 'Which option is right for your business?' },
+      {
+        t: 'checklist',
+        label: 'Pick the one that sounds like you',
+        items: [
+          { title: 'A do-it-yourself app', text: 'Good when you enjoy setting things up.', points: ['You have time to learn the app and build each automation.', 'You’ll add keywords to every new post yourself.', 'You want to run several accounts on your own.'] },
+          { title: 'Done for you', text: 'Good when you’d rather sell than set up tools.', points: ['You post often and want every post covered.', 'You want one fixed price in rupees.', 'You want someone to fix it when Instagram changes something.'] },
+        ],
+      },
+      { t: 'h2', text: 'Is auto DM safe for your Instagram account?' },
+      { t: 'p', text: 'Yes, when it runs on Instagram’s official messaging system and sends something people asked for. Our setup uses that official system, so you never share your password, and Instagram sets the limits itself: one DM per comment, within 7 days.' },
+      { t: 'p', text: 'Instagram did warn in 2024 that asking people to comment a word can count as engagement bait. It then clarified that genuine calls to action are fine and that tools like ManyChat can still be used. So ask for a comment only when you really send something useful back. [Social Media Today](https://www.socialmediatoday.com/news/instagram-clarifies-advice-single-word-ctas-longer-reels/718151/)' },
+      { t: 'callout', tone: 'tip', title: 'Add the words your buyers really type', text: 'People don’t always type your exact word. You’ll see “price?”, “rate”, “kitne ka hai” or “details pls”. Add the spellings and Hinglish words you see in your own comments, so nobody gets missed.' },
+      {
+        t: 'cta',
+        variant: 'end',
+        title: 'Answer every buyer, even at 2 AM',
+        text: `Comment-to-DM is free with our AI Reels or Instagram management. On its own, it’s ₹${AUTO_DM_COSTS.ours} a month for one Instagram account, however many people comment.`,
+        points: ['We set it up and test it for you', 'Unlimited posts and keywords', 'No password shared, no long contract'],
+        button: 'See how it works',
+        href: '/automation/instagram-comment-to-dm',
+        whatsapp: 'Hi, I read your guide comparing Instagram auto DM tools. I want comment-to-DM for my Instagram.',
+      },
+      { t: 'p', text: 'Want to try the free route first? Our [free comment-to-DM guide](/guides/free-instagram-comment-to-dm-automation) shows every step. Selling without a website? Read [how to sell on Instagram in India without a website](/guides/sell-on-instagram-india).' },
+    ],
+    faqs: [
+      { q: 'What is the best ManyChat alternative in India?', a: `It depends on who does the work. If you want to build it yourself and pay in rupees, InstantDM (₹999 a month) and SuperProfile (₹499 a month) are popular. If you’d rather have it done for you, Social ScaleX sets it up and runs it for ₹${AUTO_DM_COSTS.ours} a month.` },
+      { q: 'How much does ManyChat cost in India?', a: `ManyChat bills in US dollars. Pro is ${rivalPrice('ManyChat')} a month for up to 2,500 people, and Essential is $17 (about ${fmtInr(inr(17))}) for up to 250. Yearly billing costs less, paid upfront.` },
+      { q: 'Is there a free Instagram auto DM tool?', a: 'Yes. Several apps have free plans, and Meta has a basic free tool too. Free plans usually limit how many people you can message or add the tool’s name to your DMs, and you set everything up yourself.' },
+      { q: 'Will my Instagram account get banned for auto DM?', a: 'Official tools used the right way are allowed. Instagram sets the limits itself: one DM per comment, within 7 days. Send people only what they asked for, and never spam.' },
+      { q: 'Can it send a link automatically when someone comments?', a: 'Yes, that’s the main use. The DM can carry your price list, product page, WhatsApp number or booking link.' },
+      { q: 'Does it work when people comment in Hindi or Hinglish?', a: 'Yes, if those words are in your keyword list. Add the words your buyers actually write, like price, rate, kitne ka or details. On our plan, we add them for you.' },
+      { q: 'Do I have to share my Instagram password?', a: 'No. With our setup you connect through Instagram’s own login screen, so we never see your password.' },
+    ],
+    sources: [S.privateReplies, S.mcPro, S.mcContacts, S.linkdmPricing, S.instantdmPlans, S.superprofilePricing, S.rbiRate, S.singleWordCta],
+    services: ['instagram-marketing', 'reels-production'],
+  },
   {
     slug: 'sell-on-instagram-india',
     title: 'How to sell on Instagram in India without a website (2026)',
@@ -2652,6 +2824,10 @@ export function blockText(b: Block): string {
     case 'dmdemo': return [b.reel, ...b.comments.map((x) => `${x.text} ${x.reply}`), b.note].join(' ');
     case 'storyboard': return b.frames.map((x) => [x.title, x.visual, x.voice].join(' ')).join(' ');
     case 'figure': return b.caption;
+    case 'dmflow': return [b.caption, b.comment, b.dm, b.button, ...b.steps.map((x) => `${x.title} ${x.text}`)].join(' ');
+    case 'replywindow': return [b.open, b.closed, ...b.rules].join(' ');
+    case 'pricerace': return `${b.title} ${b.note}`;
+    case 'rivals': return b.caption;
     default: return '';
   }
 }
