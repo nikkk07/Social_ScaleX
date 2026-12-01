@@ -1,4 +1,4 @@
-import { AUTO_DM_COSTS, fmtInr, fmtUsd, inr, manychatFor } from '@/lib/auto-dm-costs';
+import { AUTO_DM_COSTS, fmtInr, RIVALS, rivalInr } from '@/lib/auto-dm-costs';
 import { FAQS, GOAL_LABEL, PORTFOLIO, PORTFOLIO_NOTE, RESULTS_FAQS, SERVICES, STATS, getService } from '@/lib/content';
 import { AUTOMATIONS, PLAN_99, DIY_VS_DFY } from '@/lib/automation';
 import { GOALS } from '@/lib/goals';
@@ -65,8 +65,10 @@ function blockMd(b: Block): string {
       return `${b.label} (example). Post caption: “${b.caption}” Comment: “${b.comment}” Automatic DM: “${b.dm}” [${b.button}]\n${b.steps.map((x, n) => `${n + 1}. ${x.title}: ${x.text}`).join('\n')}`;
     case 'replywindow':
       return `${b.label}:\n${list([b.open, b.closed, ...b.rules])}`;
-    case 'costcalc':
-      return `${b.label}: ${[100, 300, 1000, 2500, 5000].map((n) => { const m = manychatFor(n); return `${n} people a month: Meta Business Suite ₹0; ManyChat ${m.plan} ${fmtUsd(m.usd)} (about ${fmtInr(inr(m.usd))}); Social ScaleX ₹${AUTO_DM_COSTS.ours}`; }).join('. ')}. ${b.note}`;
+    case 'pricerace':
+      return `${b.label}, ${b.title}:\n${list([...RIVALS.map((r) => `${r.name} ${r.plan}: ${r.usd ? `$${r.usd} (about ${fmtInr(rivalInr(r))})` : fmtInr(rivalInr(r))} a month, you set it up`), `Social ScaleX: ₹${AUTO_DM_COSTS.ours} a month, done for you`])}\n${b.note}`;
+    case 'rivals':
+      return `${b.caption}\n\n| Tool | Plan | Price a month | Billed in | Who sets it up |\n| --- | --- | --- | --- | --- |\n| Social ScaleX | Comment-to-DM | ₹${AUTO_DM_COSTS.ours} | Rupees | Done for you |\n${RIVALS.map((r) => `| ${r.name} | ${r.plan} | ${r.usd ? `$${r.usd} (about ${fmtInr(rivalInr(r))})` : fmtInr(rivalInr(r))} | ${r.billed === '₹' ? 'Rupees' : 'US dollars'} | You |`).join('\n')}`;
   }
 }
 

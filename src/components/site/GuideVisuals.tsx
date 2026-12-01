@@ -1,9 +1,9 @@
 'use client';
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Heart, MessageCircle, Send, Bookmark, ArrowUpRight, Check, X, Clock } from 'lucide-react';
 import { Rich } from '@/components/site/Rich';
 import type { DmFlowBlock, ReplyWindowBlock } from '@/lib/guides';
-import { AUTO_DM_COSTS, fmtInr, fmtUsd, inr, manychatFor } from '@/lib/auto-dm-costs';
+import { AUTO_DM_COSTS, fmtInr, RIVALS, rivalInr, type Rival } from '@/lib/auto-dm-costs';
 
 // Guide visuals for the auto-DM cost guide. Everything is in the server HTML and fully visible without JavaScript;
 // motion only plays once JS confirms the reader allows it, and only transforms and opacity move.
@@ -11,15 +11,18 @@ import { AUTO_DM_COSTS, fmtInr, fmtUsd, inr, manychatFor } from '@/lib/auto-dm-c
 const motionOk = () => typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Adds `is-playing` while the element is on screen (motion allowed only). */
-function usePlayInView<T extends HTMLElement>() {
+function usePlayInView<T extends HTMLElement>(once = false) {
   const ref = useRef<T>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el || !motionOk() || !('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver(([e]) => el.classList.toggle('is-playing', Boolean(e?.isIntersecting)), { threshold: 0.35 });
+    const io = new IntersectionObserver(([e]) => {
+      const on = Boolean(e?.isIntersecting);
+      if (once) { if (on) { el.classList.add('is-playing'); io.disconnect(); } } else el.classList.toggle('is-playing', on);
+    }, { threshold: 0.3 });
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [once]);
   return ref;
 }
 
@@ -137,47 +140,99 @@ export function ReplyWindow({ b }: { b: ReplyWindowBlock }) {
   );
 }
 
-const STOPS = [25, 100, 250, 500, 1000, 2500, 5000] as const;
-const LAST = STOPS[STOPS.length - 1] ?? 5000;
+const RACE = [...RIVALS].sort((a, b) => rivalInr(b) - rivalInr(a));
+const TOP = rivalInr(RACE[0] ?? RIVALS[0]!);
+const SAVE_MIN = Math.min(...RIVALS.map(rivalInr)) - AUTO_DM_COSTS.ours;
+const SAVE_MAX = TOP - AUTO_DM_COSTS.ours;
+const price = (r: Rival) => fmtInr(rivalInr(r));
 
-/** Monthly cost of each option for a chosen number of commenters. */
-export function CostCalc({ label, note }: { label: string; note: string }) {
-  const id = useId();
-  const [i, setI] = useState(3);
-  const people: number = STOPS[i] ?? 500;
-  const m = manychatFor(people);
-  const cards = [
-    { name: 'Meta Business Suite', price: '₹0', sub: 'Free, made by Meta', who: 'You set it up on a computer and add every keyword yourself.', tone: 'plain' },
-    { name: 'ManyChat', price: fmtInr(inr(m.usd)), sub: `${m.plan} plan, ${fmtUsd(m.usd)} a month`, who: m.plan === 'Free' ? 'You build it yourself. The first message says “Powered by Manychat”.' : 'You build it yourself. Billed in US dollars; the bill grows with your audience.', tone: 'plain' },
-    { name: 'Social ScaleX', price: `₹${AUTO_DM_COSTS.ours}`, sub: 'Done for you, one account', who: 'We set it up, test it and keep it running. Free with AI Reels or Instagram management.', tone: 'ours' },
+/** Our done-for-you price in a spotlight card, beside the do-it-yourself apps' prices as muted bars. */
+export function PriceRace({ label, title, note }: { label: string; title: string; note: string }) {
+  const ref = usePlayInView<HTMLElement>(true);
+  return (
+    <figure ref={ref} className="pricerace not-prose relative my-10 overflow-hidden rounded-card bg-night p-4 text-on-night shadow-lift sm:p-7">
+      <div aria-hidden="true" className="dmflow-glow" />
+      <figcaption className="relative px-1">
+        <span className="block text-xs font-bold uppercase tracking-[0.14em] text-on-night-2">{label}</span>
+        <span className="mt-1.5 block font-display text-xl leading-tight sm:text-2xl">{title}</span>
+      </figcaption>
+      <div className="relative mt-5 grid gap-5 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:items-center">
+        <div className="spot">
+          <div className="spot-inner">
+            <p className="flex items-center justify-between gap-2 text-[0.75rem] font-bold uppercase tracking-[0.12em]">
+              <span className="text-[#F7B19F]">Social ScaleX</span>
+              <span className="rounded-full bg-cta px-2.5 py-1 tracking-[0.08em] text-white">Done for you</span>
+            </p>
+            <p className="mt-4 flex items-end gap-2">
+              <span className="spot-price font-display tabular-nums">₹{AUTO_DM_COSTS.ours}</span>
+              <span className="mb-2 text-sm text-on-night-2">a month</span>
+            </p>
+            <p className="mt-2 text-[0.9375rem] leading-snug text-on-night">We set it up, write the DM and keep it running. You just post.</p>
+            <ul className="mt-4 grid gap-2 text-sm">
+              {['Story replies and lead capture', 'No tool branding in your DMs', 'One fixed price, in rupees', 'Free with AI Reels or Instagram management'].map((t) => (
+                <li key={t} className="flex items-start gap-2"><span className="mt-0.5 grid size-4.5 flex-none place-items-center rounded-full bg-[#2E9E6B] text-white" aria-hidden="true"><Check className="size-3" /></span>{t}</li>
+              ))}
+            </ul>
+            <p className="race-save mt-5 rounded-2xl px-3.5 py-3 text-sm">
+              <span className="block text-[0.75rem] font-semibold uppercase tracking-[0.1em] opacity-80">You keep</span>
+              <span className="font-display text-2xl tabular-nums">{fmtInr(SAVE_MIN)} to {fmtInr(SAVE_MAX)}</span> <span className="opacity-90">more every month</span>
+            </p>
+          </div>
+        </div>
+        <div className="rounded-2xl bg-white/[0.035] p-4 ring-1 ring-white/10 sm:p-5">
+          <p className="flex items-center justify-between text-[0.75rem] font-bold uppercase tracking-[0.12em] text-on-night-2">
+            <span>Do-it-yourself apps</span><span className="font-medium normal-case tracking-normal">You set it up</span>
+          </p>
+          <ol className="mt-4 space-y-3.5">
+            {RACE.map((r, i) => (
+              <li key={r.name} className="race-row" style={{ '--i': i } as React.CSSProperties}>
+                <div className="flex items-baseline justify-between gap-3 text-sm">
+                  <span><span className="font-semibold text-on-night">{r.name}</span> <span className="text-on-night-2">{r.plan}</span></span>
+                  <span className="tabular-nums text-on-night">{price(r)}</span>
+                </div>
+                <span className="race-track mt-1.5" aria-hidden="true"><span className="race-bar" style={{ '--w': rivalInr(r) / TOP } as React.CSSProperties} /></span>
+                <span className="mt-1 block text-[0.6875rem] text-on-night-2">Billed in {r.billed === '₹' ? 'rupees' : 'US dollars'}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+      <p className="relative mt-5 px-1 text-[0.75rem] leading-relaxed text-on-night-2">{note}</p>
+    </figure>
+  );
+}
+
+/** The market leaders and us, side by side: a table on wide screens, one card per tool on phones. */
+export function RivalsTable({ caption }: { caption: string }) {
+  const ref = usePlayInView<HTMLDivElement>(true);
+  const rows = [
+    { name: 'Social ScaleX', plan: 'Comment-to-DM', price: `₹${AUTO_DM_COSTS.ours}`, priceNote: 'free with AI Reels or Instagram management', billed: 'Rupees', setup: true, bestFor: 'Business owners who want it done for them', ours: true },
+    ...RIVALS.map((r) => ({ name: r.name, plan: r.plan, price: price(r), priceNote: r.usd ? `$${r.usd} a month${r.note ? `, ${r.note}` : ''}` : r.note ?? '', billed: r.billed === '₹' ? 'Rupees' : 'US dollars', setup: false, bestFor: r.bestFor, ours: false })),
   ];
   return (
-    <section aria-labelledby={`${id}-t`} className="costcalc not-prose my-10 rounded-card border border-line bg-paper-2 p-5 sm:p-8">
-      <h3 id={`${id}-t`} className="font-sans text-xs font-bold uppercase tracking-[0.14em] text-ink-3">{label}</h3>
-      <label htmlFor={`${id}-r`} className="mt-4 block text-base text-ink">
-        People who comment your word each month: <output htmlFor={`${id}-r`} className="font-display text-2xl tabular-nums text-ink">{people.toLocaleString('en-IN')}</output>
-      </label>
-      <input
-        id={`${id}-r`} type="range" min={0} max={STOPS.length - 1} step={1} value={i}
-        onChange={(e) => setI(Number(e.currentTarget.value))}
-        aria-valuetext={`${people.toLocaleString('en-IN')} people a month`}
-        className="costcalc-range mt-4 w-full"
-      />
-      <div className="mt-1 flex justify-between text-[0.75rem] tabular-nums text-ink-3" aria-hidden="true">
-        <span>{STOPS[0]}</span><span>{LAST.toLocaleString('en-IN')}</span>
-      </div>
-      <ul className="mt-6 grid gap-4 sm:grid-cols-3" aria-live="polite">
-        {cards.map((c) => (
-          <li key={c.name} className={`costcard ${c.tone === 'ours' ? 'costcard-ours' : ''}`}>
-            <p className="text-sm font-semibold">{c.name}</p>
-            <p className="mt-2 font-display text-4xl leading-none tabular-nums sm:text-3xl lg:text-4xl">{c.price}</p>
-            <p className="mt-1 text-[0.75rem] opacity-70">a month</p>
-            <p className="mt-1.5 text-[0.8125rem] opacity-80">{c.sub}</p>
-            <p className="mt-4 border-t border-current/15 pt-3 text-sm leading-snug opacity-90">{c.who}</p>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-5 text-[0.8125rem] leading-relaxed text-ink-3">{note}</p>
-    </section>
+    <div ref={ref} className="rivals not-prose my-10">
+      <table className="rivals-table w-full text-left text-sm">
+        <caption className="mb-3 text-left text-xs font-bold uppercase tracking-[0.14em] text-ink-3">{caption}</caption>
+        <thead>
+          <tr><th scope="col">Tool</th><th scope="col">Price a month</th><th scope="col">Billed in</th><th scope="col">Who sets it up</th><th scope="col">Best for</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={r.name} className={r.ours ? 'rivals-ours' : ''} style={{ '--i': i } as React.CSSProperties}>
+              <th scope="row" data-label="Tool"><span className="block font-semibold">{r.name}</span><span className="block text-[0.75rem] font-normal opacity-75">{r.plan}</span></th>
+              <td data-label="Price a month"><span className="font-display text-2xl tabular-nums">{r.price}</span>{r.priceNote ? <span className="block text-[0.75rem] opacity-75">{r.priceNote}</span> : null}</td>
+              <td data-label="Billed in">{r.billed}</td>
+              <td data-label="Who sets it up">
+                {r.setup
+                  ? <span className="inline-flex items-center gap-1.5 font-semibold text-positive"><Check className="size-4" aria-hidden="true" /> We do it for you</span>
+                  : <span className="inline-flex items-center gap-1.5"><X className="size-4 opacity-60" aria-hidden="true" /> You do it</span>}
+              </td>
+              <td data-label="Best for">{r.bestFor}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-3 text-[0.75rem] text-ink-3">All five include story replies and lead capture. Prices are each company’s own, billed monthly, checked on 1 December 2026.</p>
+    </div>
   );
 }

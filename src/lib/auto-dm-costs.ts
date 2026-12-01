@@ -30,3 +30,29 @@ export function manychatFor(people: number): { plan: string; usd: number; extra:
     .map((p) => { const extra = Math.max(0, people - p.contacts); return { plan: p.name, usd: Math.round((p.usd + extra * p.extraUsd) * 100) / 100, extra }; })
     .reduce((a, b) => (b.usd < a.usd ? b : a));
 }
+
+/**
+ * The paid plan each market leader asks you to buy for story replies and lead capture (email/phone in the DM),
+ * billed monthly, as published on each company's own site and checked on `asOf`. ManyChat's plan depends on how
+ * many people you message (see manychatFor). All of them are do-it-yourself apps.
+ */
+export interface Rival {
+  name: string;
+  plan: string;
+  /** Monthly price in rupees, or US dollars when `usd` is set (converted with the RBI rate). */
+  inr?: number;
+  usd?: number;
+  note?: string;
+  billed: '₹' | 'US$';
+  bestFor: string;
+  source: { label: string; url: string };
+}
+
+export const RIVALS: Rival[] = [
+  { name: 'ManyChat', plan: 'Pro', usd: 39, billed: 'US$', note: 'up to 2,500 people a month', bestFor: 'Detailed custom chat flows across many channels', source: { label: 'ManyChat Help Center: Pro plan', url: 'https://help.manychat.com/hc/en-us/articles/25800228332572' } },
+  { name: 'LinkDM', plan: 'Pro', usd: 19, billed: 'US$', note: 'up to 3 accounts', bestFor: 'Running up to 3 accounts yourself', source: { label: 'LinkDM pricing', url: 'https://linkdm.com/pricing' } },
+  { name: 'InstantDM', plan: 'Legend Pro', inr: 999, billed: '₹', note: '₹833 a month billed yearly', bestFor: 'Hands-on users who want lots of settings', source: { label: 'InstantDM: which plan do I need', url: 'https://instantdm.com/how-to/which-plan-do-i-need' } },
+  { name: 'SuperProfile', plan: 'Creator', inr: 499, billed: '₹', note: '₹99 for the first month', bestFor: 'Creators who also sell from one link-in-bio page', source: { label: 'SuperProfile pricing (India)', url: 'https://superprofile.bio/in/pricing' } },
+];
+
+export const rivalInr = (r: Rival) => r.inr ?? inr(r.usd ?? 0);

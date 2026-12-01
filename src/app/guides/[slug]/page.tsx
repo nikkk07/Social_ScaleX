@@ -13,7 +13,7 @@ import { FaqList } from '@/components/site/FaqList';
 import { CompareTable, OfferBox } from '@/components/site/Offer';
 import { Callout, ChatExample, Checklist, DataTable, Flow, GuideCta, Plans, SourceMap, Stats, Storyboard, Verdict } from '@/components/site/GuideBlocks';
 import { DmDemo, UseCases, Workflow } from '@/components/site/GuideInteractive';
-import { CostCalc, DmFlow, ReplyWindow } from '@/components/site/GuideVisuals';
+import { DmFlow, PriceRace, ReplyWindow, RivalsTable } from '@/components/site/GuideVisuals';
 import { Check } from 'lucide-react';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { GUIDES, getGuide, guideWordCount, type Block } from '@/lib/guides';
@@ -90,8 +90,10 @@ function BlockView({ b }: { b: Block }) {
       return <DmFlow b={b} />;
     case 'replywindow':
       return <ReplyWindow b={b} />;
-    case 'costcalc':
-      return <CostCalc label={b.label} note={b.note} />;
+    case 'pricerace':
+      return <PriceRace label={b.label} title={b.title} note={b.note} />;
+    case 'rivals':
+      return <RivalsTable caption={b.caption} />;
     case 'figure':
       return (
         <figure className={`not-prose my-10 ${b.portrait ? 'mx-auto max-w-[16rem]' : ''}`}>
@@ -149,7 +151,7 @@ export default async function GuidePage({ params }: Props) {
               <p className="eyebrow mt-10">Guide</p>
               <h1 className="mt-4 text-5xl text-ink">{g.title}</h1>
               <p className="mt-5 text-sm text-ink-3">
-                By {person ? <Link href={`/about#founder-${(g.authorIndex ?? 0) + 1}`} className="font-medium text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink">{person.name}</Link> : g.author}{person ? `, ${person.role}, Social ScaleX` : ''} · Updated <time dateTime={g.updated}>{fmt(g.updated)}</time> · {Math.max(1, Math.round(words / 220))} min read
+                By {person ? <Link href={`/about#founder-${(g.authorIndex ?? 0) + 1}`} className="font-medium text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink">{person.name}</Link> : g.author}{person ? `, ${g.authorRole ?? person.role}, Social ScaleX` : ''} · Updated <time dateTime={g.updated}>{fmt(g.updated)}</time> · {Math.max(1, Math.round(words / 220))} min read
               </p>
               <div className="mt-8 rounded-card border-l-4 border-coral bg-surface p-6 ring-1 ring-line">
                 <p className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink-3">The short answer</p>
