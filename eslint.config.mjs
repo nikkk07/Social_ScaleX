@@ -20,6 +20,8 @@ export default defineConfig([
   },
   globalIgnores([
     '.next/**',
+    '.open-next/**', // Cloudflare build output
+    '.wrangler/**',
     'node_modules/**',
     'next-env.d.ts',
     'src/components/ui/**',
