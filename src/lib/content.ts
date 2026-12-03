@@ -102,7 +102,7 @@ export const SERVICES: Service[] = [
       },
       proof: {
         q: 'Which Instagram accounts have we grown?',
-        a: 'Three stores, all on Instagram. Saini Telecom grew from 400 to 16.3K followers between 21 May and 3 December 2026. Big Discount Mart grew from 800 to 10.8K followers between 4 May and 14 July 2026. PraGo Outdoors grew from 14K to 41.2K followers between July and 3 December 2026.',
+        a: 'Three stores, all on Instagram. Saini Telecom grew from 400 to 16.3K followers between 21 May and 3 December 2026. Big Discount Mart grew from 800 to 10.8K followers between 4 May and 14 July 2026. PraGo Outdoors grew from about 4.4K followers on 10 October 2025 to 41.2K on 3 December 2026.',
       },
       faq: 'Questions about Instagram marketing services in Delhi',
     },
@@ -186,7 +186,7 @@ export const SERVICES: Service[] = [
       },
       proof: {
         q: 'Whose Reels have we made?',
-        a: 'PraGo Outdoors, AC Delhi Vlogs and Subh Journey. Between July and 3 December 2026, PraGo grew from 14K to 41.2K Instagram followers, and it passed 6M views in 30 days on 19 November 2026. AC Delhi Vlogs reached 358K Instagram followers, and Subh Journey grew from 15.9K to 25.7K.',
+        a: 'PraGo Outdoors, AC Delhi Vlogs and Subh Journey. PraGo grew from about 4.4K Instagram followers when we started on 10 October 2025 to 41.2K on 3 December 2026, and passed 6M views in 30 days on 19 November 2026. AC Delhi Vlogs reached 358K Instagram followers, and Subh Journey grew from 15.9K to 25.7K.',
       },
       faq: 'Questions about Reels and short video production',
     },
@@ -1006,19 +1006,19 @@ export const PORTFOLIO: PortfolioItem[] = [
     description:
       'Camping, trekking, hiking and riding gear. Instagram built to sell products, not to collect likes.',
     detail:
-      'The brief is sales, so gear is shot in use rather than on white backgrounds, and the page is built to send people to the store rather than to collect followers. Product shoots and Reels come from the same shoot days. We’ve worked with PraGo since 10 October 2025. Since July 2026 the account has gone from 14K to 41.2K followers and from 3.1M to over 6M views a month.',
+      'The brief is sales, so gear is shot in use rather than on white backgrounds, and the page is built to send people to the store rather than to collect followers. Product shoots and Reels come from the same shoot days. We started on 10 October 2025, when the page had about 4.4K followers and very little reach. By 1 July 2026 it had 14K followers and 3.1M views a month; on 3 December 2026 it had 41.2K followers, after passing 6M views in 30 days on 19 November.',
     asOf: '2026-12-03',
     metrics: [
       { value: '6M+', label: 'Views in 30 days (19 Nov 2026)' },
       { value: '41.2K', label: 'Instagram followers' },
     ],
     growth: [
-      { label: 'Followers', from: 14_000, to: 41_200, fromText: '14K', toText: '41.2K', period: 'Jul → Dec 2026' },
+      { label: 'Followers', from: 4_400, to: 41_200, fromText: '4.4K', toText: '41.2K', period: 'Oct 2025 → Dec 2026' },
       { label: 'Views in 30 days', from: 3_100_000, to: 6_000_000, fromText: '3.1M', toText: '6M+', period: 'Jul → Nov 2026' },
     ],
     services: ['instagram-marketing', 'reels-production', 'product-shoots'],
     story: {
-      start: 'We started with PraGo on 10 October 2025. On 1 July 2026 the page had 14K followers and 3.1M views a month.',
+      start: 'When we started on 10 October 2025, the page had about 4.4K followers and very little reach. On 1 July 2026 it had 14K followers and 3.1M views a month.',
       job: 'Sell camping, trekking and riding gear, not collect likes.',
       did: ['We shoot the gear in use, not on white backgrounds.', 'We get product shoots and Reels from the same shoot days.', 'We build the page to send people to the store.'],
       outcome: 'On 19 November 2026 the page passed 6M views in 30 days. On 3 December 2026 it had 41.2K followers.',
@@ -1167,7 +1167,7 @@ export const STATS: Metric[] = [
 export const RESULTS_FAQS: Faq[] = [
   {
     q: 'Can a social media agency really increase Instagram followers and sales?',
-    a: 'Yes, but not on a promise. Saini Telecom went from 400 to 16.3K followers between May and December 2026, Big Discount Mart from 800 to 10.8K between 4 May and 14 July 2026, and PraGo Outdoors from 14K to 41.2K while passing 6M views a month. Results depend on your product, content and consistency, so we don’t guarantee numbers.',
+    a: 'Yes, but not on a promise. Saini Telecom went from 400 to 16.3K followers between May and December 2026, Big Discount Mart from 800 to 10.8K between 4 May and 14 July 2026, and PraGo Outdoors from about 4.4K (October 2025) to 41.2K while passing 6M views a month. Results depend on your product, content and consistency, so we don’t guarantee numbers.',
   },
   {
     q: 'How long does it take to see results on Instagram?',
@@ -1175,7 +1175,7 @@ export const RESULTS_FAQS: Faq[] = [
   },
   {
     q: 'Where do these numbers come from?',
-    a: 'From each client’s own Instagram professional dashboard or YouTube Studio, recorded on 30 September 2026 (PraGo Outdoors and Saini Telecom: views on 19 November 2026, followers on 3 December 2026) and shared with permission. Follower and subscriber counts were checked against the public profiles. The “before” figures are the ones this site published on 1 July 2026, or the follower count when we took an account over.',
+    a: 'From each client’s own Instagram professional dashboard or YouTube Studio, recorded on 30 September 2026 (PraGo Outdoors and Saini Telecom: views on 19 November 2026, followers on 3 December 2026) and shared with permission. Follower and subscriber counts were checked against the public profiles. The “before” figures are the follower count when we started with an account, or the ones this site published on 1 July 2026.',
   },
   {
     q: 'Do you work with influencers and content creators?',

@@ -2217,7 +2217,7 @@ export const GUIDES: Guide[] = [
     summary:
       'Instagram grows accounts whose Reels people watch, share and like. Post original Reels with a strong opening, make content people send to friends, test new formats with Trial Reels, and keep your account eligible for recommendations. Bought followers, likes and comments can be removed by Instagram and can stop it recommending your account at all.',
     published: '2026-09-30',
-    updated: '2026-10-15',
+    updated: '2026-12-03',
     author: 'Social ScaleX team',
     authorIndex: 0,
     blocks: [
@@ -2268,10 +2268,10 @@ export const GUIDES: Guide[] = [
         t: 'p',
         text: 'Give people a reason to comment: a keyword that gets them something (a price list, a guide, a discount), a choice between two options, or a question only your audience can answer. Reply to the first comments quickly to start the thread.',
       },
-      { t: 'h2', text: 'Real numbers from accounts we manage' },
+      { t: 'h2', text: 'What to check every week' },
       {
         t: 'p',
-        text: 'prago.outdoors passed 6M views in 30 days with 39.7K followers, and saini_telecom__ passed 5.5M views in 30 days with 15.7K followers (19 Nov 2026): reach far beyond the following, driven by Reels. See the details in our [client results](/case-studies).',
+        text: 'Open your professional dashboard once a week and look at four numbers: accounts reached that don’t follow you, shares, saves and profile visits. If those climb, followers follow. To see what this looks like on real accounts, browse our [client results](/case-studies).',
       },
     ],
     faqs: [
@@ -2310,7 +2310,7 @@ export const GUIDES: Guide[] = [
       '**Post original footage.** Reposts and other apps’ watermarks lose reach.',
     ],
     published: '2026-09-30',
-    updated: '2026-10-23',
+    updated: '2026-12-03',
     author: 'Social ScaleX team',
     authorIndex: 0,
     blocks: [
@@ -2448,7 +2448,7 @@ export const GUIDES: Guide[] = [
       },
       {
         t: 'p',
-        text: 'Reels can reach far beyond your followers. prago.outdoors passed 6M views in 30 days with 39.7K followers, and saini_telecom__ passed 5.5M views in 30 days with 15.7K followers (19 Nov 2026). See the details in our [client results](/case-studies).',
+        text: 'Reels can reach far beyond your followers, because Instagram recommends them to people who don’t follow you yet, as the rules above show. To see what that looks like on real accounts, browse our [client results](/case-studies).',
       },
       {
         t: 'p',

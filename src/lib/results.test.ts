@@ -29,7 +29,7 @@ for (const p of PORTFOLIO) for (const g of p.growth) {
   check(`${p.id} ${g.label}: from/to text matches numbers`, Math.abs(num(g.fromText) - g.from) < 1 && Math.abs(num(g.toText) - g.to) < 1, `${g.fromText}/${g.from} ${g.toText}/${g.to}`);
   check(`${p.id} ${g.label}: grew`, g.to > g.from);
 }
-check('PraGo followers 2.9×', growthChange(by('prago').growth[0]!) === '2.9×', growthChange(by('prago').growth[0]!));
+check('PraGo followers 9.3× (4.4K → 41.2K)', growthChange(by('prago').growth[0]!) === '9.3×', growthChange(by('prago').growth[0]!));
 check('Big Discount Mart 13.5×', growthChange(by('big-discount-mart').growth[0]!) === '13.5×');
 check('Subh +61% (rounded down)', growthChange(by('subh').growth[0]!) === '+61%', growthChange(by('subh').growth[0]!));
 
