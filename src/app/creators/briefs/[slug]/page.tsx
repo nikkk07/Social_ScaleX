@@ -10,7 +10,7 @@ import { breadcrumbNode, graph, webPageNode } from '@/lib/schema';
 import { abs, socialMeta } from '@/lib/site';
 import { CONTENT_TYPES, fmtDate, getBrief, getBriefs, isOpen, jobPostingNode, payText, placeText } from '@/lib/creators';
 
-export const revalidate = 300;
+export const dynamic = 'force-static'; // built once and served as a file (free 10 ms CPU limit, 5 Dec 2026); the daily rebuild refreshes it
 export const dynamicParams = true;
 
 export async function generateStaticParams() {

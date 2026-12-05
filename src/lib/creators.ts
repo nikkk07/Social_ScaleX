@@ -39,7 +39,7 @@ export async function getBriefs(): Promise<Brief[]> {
   try {
     const r = await fetch(`${url}/rest/v1/rpc/creator_briefs_public`, {
       method: 'POST', headers: { apikey: key, authorization: `Bearer ${key}`, 'content-type': 'application/json' }, body: '{}',
-      next: { revalidate: 300, tags: ['creator-briefs'] },
+      cache: 'force-cache', next: { tags: ['creator-briefs'] },
     });
     if (!r.ok) return [];
     const rows = (await r.json()) as Brief[];

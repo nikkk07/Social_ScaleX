@@ -10,7 +10,7 @@ import { breadcrumbNode, faqNode, graph, itemListNode, webPageNode } from '@/lib
 import { socialMeta } from '@/lib/site';
 import { CONTENT_TYPES, CREATOR_FAQS, HOW_IT_WORKS, HUB_DESCRIPTION, HUB_H1, HUB_INTRO, HUB_TITLE, fmtDate, getBriefs, isOpen, payText, placeText } from '@/lib/creators';
 
-export const revalidate = 300;
+export const dynamic = 'force-static'; // built once and served as a file (free 10 ms CPU limit, 5 Dec 2026); the daily rebuild refreshes it
 
 const CRUMBS = [
   { name: 'Home', path: '/' },

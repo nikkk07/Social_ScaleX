@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SITE_NAME, SITE_TAGLINE } from '@/lib/site';
+export const dynamic = 'force-static'; // built once and served as a file (free 10 ms CPU limit, 5 Dec 2026); the daily rebuild refreshes it
 
 /** Web app manifest: name, colours and icons for home-screen installs. */
 export default function manifest(): MetadataRoute.Manifest {

@@ -8,7 +8,7 @@ import { abs } from '@/lib/site';
 import { getBriefs, isOpen } from '@/lib/creators';
 import { getOpenings, isOpenNow } from '@/lib/careers';
 
-export const revalidate = 300;
+export const dynamic = 'force-static'; // built once and served as a file (free 10 ms CPU limit, 5 Dec 2026); the daily rebuild refreshes it
 
 /** Public pages only. /crm and /login are disallowed in robots.ts and must never appear here. */
 /**

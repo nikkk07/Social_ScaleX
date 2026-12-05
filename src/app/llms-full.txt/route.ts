@@ -14,7 +14,7 @@ import { AREAS_SERVED, CONTACTS, FOUNDING_YEAR, SITE_NAME, SITE_TAGLINE, abs } f
  * from the same data the pages render, so an assistant can read and cite
  * everything in a single fetch. Every section links to its canonical page.
  */
-export const revalidate = 300;
+export const dynamic = 'force-static'; // built once and served as a file (free 10 ms CPU limit, 5 Dec 2026); the daily rebuild refreshes it
 
 /** Site-relative Markdown links become absolute so they stay valid out of context. */
 const absLinks = (s: string) => s.replace(/\]\((\/[^)]*)\)/g, (_, p: string) => `](${abs(p)})`);

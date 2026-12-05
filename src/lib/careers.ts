@@ -42,7 +42,7 @@ export async function getOpenings(): Promise<Opening[]> {
   try {
     const r = await fetch(`${url}/rest/v1/rpc/job_openings_public`, {
       method: 'POST', headers: { apikey: key, authorization: `Bearer ${key}`, 'content-type': 'application/json' }, body: '{}',
-      next: { revalidate: 300, tags: ['job-openings'] },
+      cache: 'force-cache', next: { tags: ['job-openings'] },
     });
     if (!r.ok) return [];
     const rows = (await r.json()) as Opening[];

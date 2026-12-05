@@ -11,7 +11,7 @@ import { abs, socialMeta } from '@/lib/site';
 import { ageText, EMPLOYMENT_LABEL, getOpening, getOpenings, isOpenNow, openingJobNode, placeOf } from '@/lib/careers';
 import { fmtDate } from '@/lib/creators';
 
-export const revalidate = 86400; // job openings from the CRM: once a day
+export const dynamic = 'force-static'; // built once and served as a file (free 10 ms CPU limit, 5 Dec 2026); the daily rebuild refreshes it
 export const dynamicParams = true;
 
 export async function generateStaticParams() {

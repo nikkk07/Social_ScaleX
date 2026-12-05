@@ -12,7 +12,7 @@ import { breadcrumbNode, faqNode, graph, itemListNode, webPageNode } from '@/lib
 import { abs, socialMeta } from '@/lib/site';
 import { CAREER_FAQS, CAREER_STEPS, CAREERS_DESCRIPTION, CAREERS_INTRO, CAREERS_TITLE, EMPLOYMENT_LABEL, getOpenings, isOpenNow, placeOf } from '@/lib/careers';
 
-export const revalidate = 86400; // job openings from the CRM: once a day
+export const dynamic = 'force-static'; // built once and served as a file (free 10 ms CPU limit, 5 Dec 2026); the daily rebuild refreshes it
 
 const CRUMBS = [{ name: 'Home', path: '/' }, { name: 'Careers', path: '/careers' }];
 

@@ -13,7 +13,7 @@ import { AREAS_SERVED, CONTACTS, FOUNDING_YEAR, SITE_NAME, SITE_TAGLINE, abs, sa
  * it doesn't need this file; other assistants may read it, and it costs
  * nothing.
  */
-export const revalidate = 300;
+export const dynamic = 'force-static'; // built once and served as a file (free 10 ms CPU limit, 5 Dec 2026); the daily rebuild refreshes it
 
 function careersMd(openings: Opening[]): string {
   const open = openings.filter(isOpenNow);
