@@ -105,7 +105,7 @@ export default async function OpeningPage({ params }: { params: Promise<{ slug: 
                 <h2 id="apply-title" className="text-3xl text-ink sm:text-4xl">Apply for this job</h2>
                 <p className="mt-3 text-ink-2">Three short steps, about two minutes. No account and no fee. We reply to every application.</p>
                 <div className="mt-8 rounded-3xl border border-line bg-surface p-5 sm:p-8">
-                  <CareerApplyForm opening={o.slug} openingTitle={o.title} ageMin={o.age_min} ageMax={o.age_max} returnUrl={abs(path)} />
+                  <CareerApplyForm opening={o.slug} openingTitle={o.title} ageMin={o.age_min} ageMax={o.age_max} askLinks={o.ask_links} returnUrl={abs(path)} />
                 </div>
               </div>
             </section>

@@ -19,6 +19,8 @@ export interface Opening {
   work_mode: 'onsite' | 'remote' | 'hybrid'; street_address: string | null; locality: string | null; city: string | null; state: string | null;
   postal_code: string | null; summary: string; description: string; responsibilities: string[]; requirements: string[]; hours: string | null;
   salary_text: string; salary_min: number | null; salary_max: number | null; age_min: number | null; age_max: number | null; positions: number;
+  /** Tech jobs: the form asks for LinkedIn, GitHub and portfolio links (all optional). */
+  ask_links?: boolean;
   apply_by: string | null; published_at: string; updated_at: string; closed_at: string | null; status: 'open' | 'closed';
   /** Recruiting for a client. `employer` is what may be shown: the client's name when `employer_named`, else a description. */
   for_client?: boolean; employer?: string; employer_named?: boolean;

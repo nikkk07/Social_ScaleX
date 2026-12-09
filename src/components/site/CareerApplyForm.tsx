@@ -14,38 +14,62 @@ import { careersInput, saveBackup, unanswered } from './apply/backup';
 
 const pad = (n: string) => n.padStart(2, '0');
 
-function CvField() {
+/** Tech jobs: profile links, all optional (the CRM checks each one). */
+function LinkFields() {
+  const id = useId();
+  return (<>
+    <Field id={`${id}-li`} title="LinkedIn profile" opt><input id={`${id}-li`} name="linkedin" type="url" inputMode="url" maxLength={200} autoComplete="url" placeholder="https://www.linkedin.com/in/your-name" className="field" /></Field>
+    <Field id={`${id}-gh`} title="GitHub profile" opt><input id={`${id}-gh`} name="github" type="url" inputMode="url" maxLength={200} placeholder="https://github.com/your-username" className="field" /></Field>
+    <Field id={`${id}-pf`} title="Portfolio or a live project" opt wide hint="A website you built or worked on."><input id={`${id}-pf`} name="portfolio" type="url" inputMode="url" maxLength={200} placeholder="https://" className="field" /></Field>
+  </>);
+}
+
+function CvField({ resume }: { resume?: boolean }) {
   const id = useId();
   const [file, setFile] = useState<File | null>(null);
   const [err, setErr] = useState('');
+  const [over, setOver] = useState(false);
+  const word = resume ? 'resume' : 'CV';
+  // checks one chosen or dropped file; a dropped file is put into the real <input> so the form sends it
+  const take = (input: HTMLInputElement, f: File | null) => {
+    input.setCustomValidity(''); setErr('');
+    if (f && !/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') { setErr(`Please choose a PDF file, or paste a link below.`); input.value = ''; setFile(null); return; }
+    if (f && f.size > CV_MAX_MB * 1024 * 1024) { setErr(`That file is over ${CV_MAX_MB} MB. Please choose a smaller PDF, or paste a link below.`); input.value = ''; setFile(null); return; }
+    setFile(f);
+  };
   return (
     <div className="grid gap-4 sm:col-span-2">
       <div>
-        <p className="mb-1.5 block text-sm font-semibold text-ink">CV <span className="font-normal text-ink-3">(optional: a PDF or a link)</span></p>
-        <label htmlFor={`${id}-cv`} className="flex min-h-24 cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-line-strong bg-paper px-4 py-5 text-center hover:border-ink has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-coral/40">
+        <p className="mb-1.5 block text-sm font-semibold text-ink">{resume ? 'Resume' : 'CV'} <span className="font-normal text-ink-3">(optional: a PDF or a link)</span></p>
+        <label htmlFor={`${id}-cv`}
+          onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
+          onDrop={(e) => {
+            e.preventDefault(); setOver(false);
+            const input = e.currentTarget.querySelector('input[type=file]') as HTMLInputElement | null;
+            const f = e.dataTransfer.files?.[0] ?? null;
+            if (!input || !f) return;
+            const dt = new DataTransfer(); dt.items.add(f); input.files = dt.files;
+            take(input, f);
+          }}
+          className={`flex min-h-28 cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed px-4 py-5 text-center transition-colors hover:border-ink has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-coral/40 ${over ? 'border-coral bg-coral/5' : 'border-line-strong bg-paper'}`}>
           <FileText className="size-6 text-ink-3" aria-hidden />
-          <span className="text-sm font-semibold text-ink">{file ? file.name : 'Choose your CV (PDF)'}</span>
+          <span className="text-sm font-semibold text-ink">{file ? file.name : `Drop your ${word} here, or tap to choose`}</span>
           <span className="text-xs text-ink-3">{file ? `${(file.size / 1024 / 1024).toFixed(1)} MB` : `PDF only, up to ${CV_MAX_MB} MB`}</span>
           <input id={`${id}-cv`} name="cv" type="file" accept="application/pdf,.pdf" className="sr-only"
-            onChange={(e) => {
-              const t = e.currentTarget; const f = t.files?.[0] ?? null; t.setCustomValidity(''); setErr('');
-              if (f && !/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') { setErr('Please choose a PDF file, or paste a link below.'); t.value = ''; setFile(null); return; }
-              if (f && f.size > CV_MAX_MB * 1024 * 1024) { setErr(`That file is over ${CV_MAX_MB} MB. Please choose a smaller PDF, or paste a link below.`); t.value = ''; setFile(null); return; }
-              setFile(f);
-            }} />
+            onChange={(e) => take(e.currentTarget, e.currentTarget.files?.[0] ?? null)} />
         </label>
         {file ? <button type="button" className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm text-ink-2 hover:text-ink"
           onClick={(e) => { const inp = (e.currentTarget.parentElement?.querySelector('input[type=file]') as HTMLInputElement | null); if (inp) inp.value = ''; setFile(null); }}>
           <X className="size-4" aria-hidden />Remove file</button> : null}
         <p role="alert" className="mt-1.5 text-sm text-critical">{err}</p>
       </div>
-      <Field id={`${id}-link`} title="Or a link to your CV" opt hint="Google Drive, LinkedIn or any public link.">
+      <Field id={`${id}-link`} title={`Or a link to your ${word}`} opt hint="Google Drive, Dropbox or any public link.">
         <input id={`${id}-link`} name="cv_link" type="url" inputMode="url" maxLength={300} placeholder="https://drive.google.com/…" className="field" /></Field>
     </div>
   );
 }
 
-export function CareerApplyForm({ opening, openingTitle, ageMin, ageMax, returnUrl }: { opening?: string; openingTitle?: string; ageMin?: number | null; ageMax?: number | null; returnUrl: string }) {
+export function CareerApplyForm({ opening, openingTitle, ageMin, ageMax, askLinks, returnUrl }: { opening?: string; openingTitle?: string; ageMin?: number | null; ageMax?: number | null; askLinks?: boolean; returnUrl: string }) {
   const id = useId();
   const f = (n: string) => `${id}-${n}`;
 
@@ -87,7 +111,7 @@ export function CareerApplyForm({ opening, openingTitle, ageMin, ageMax, returnU
         <Chips legend="Work experience" name="experience" type="radio" options={EXPERIENCE} min={1} msg="Please choose your experience." />
         <Chips legend="Languages you speak well" name="languages" options={JOB_LANGUAGES.map((l) => [l, l])} min={1} otherName="other_language" otherPlaceholder="Which language?" msg="Please tick at least one language." />
         <Field id={f('skills')} title="Your skills" opt wide hint="Separate with commas.">
-          <input id={f('skills')} name="skills" maxLength={400} className="field" placeholder="e.g. MS Excel, typing, customer service, Canva" /></Field>
+          <input id={f('skills')} name="skills" maxLength={400} className="field" placeholder={askLinks ? 'e.g. React, Next.js, Node.js, MongoDB, SEO' : 'e.g. MS Excel, typing, customer service, Canva'} /></Field>
         <Select id={f('avail')} name="available" title="When can you join?" required options={AVAILABLE} />
         <Field id={f('sal')} title="Expected salary (₹ a month)" opt>
           <input id={f('sal')} name="expected_salary" inputMode="numeric" pattern="[0-9]*" maxLength={8} className="field" placeholder="e.g. 15000"
@@ -95,9 +119,11 @@ export function CareerApplyForm({ opening, openingTitle, ageMin, ageMax, returnU
       </>),
     },
     {
-      id: 'cv', title: 'CV and finish', hint: 'Almost done. A CV helps, but you can apply without one.',
+      id: 'cv', title: askLinks ? 'Resume, links and finish' : 'CV and finish',
+      hint: askLinks ? 'Almost done. Your work speaks loudest: add your links or resume if you have them. All optional.' : 'Almost done. A CV helps, but you can apply without one.',
       content: (<>
-        <CvField />
+        {askLinks ? <LinkFields /> : null}
+        <CvField resume={askLinks} />
         <Field id={f('about')} title={opening ? 'Why you’d be great at this job' : 'Tell us about yourself'} opt wide>
           <textarea id={f('about')} name="about" maxLength={1500} rows={4} className="field" /></Field>
         <Select id={f('heard')} name="heard_from" title="How did you hear about us?" opt options={HEARD_FROM.map((h) => [h, h])} />
