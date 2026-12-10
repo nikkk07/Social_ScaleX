@@ -1,0 +1,5 @@
+# Cloudflare static assets (OpenNext): the Worker does not set headers for these, and the default is max-age=0 +
+# must-revalidate, so every page load re-checked every script. Build files have content hashes in their names, so
+# they never change: cache them for a year (opennext.js.org/cloudflare/caching).
+/_next/static/*
+  Cache-Control: public,max-age=31536000,immutable
