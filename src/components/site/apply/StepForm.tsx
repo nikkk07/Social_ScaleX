@@ -15,6 +15,7 @@ const TURNSTILE = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '';
 const FIELD_OF: Record<string, string> = {
   invalid_phone: 'phone', invalid_whatsapp: 'whatsapp', invalid_name: 'full_name', bad_email: 'email', bad_date: 'birth_d', under_18: 'birth_d',
   age_out_of_range: 'birth_d', bad_instagram: 'instagram', bad_url: 'samples', cv_too_big: 'cv', cv_not_pdf: 'cv', no_consent: 'consent',
+  need_qual_status: 'qualification_status', need_qual_other: 'qualification_other',
 };
 
 /** How much of each step is filled in: every required box, required group ("tick at least one"), required link list
@@ -52,6 +53,12 @@ function checkStep(step: HTMLElement): boolean {
   for (const g of Array.from(step.querySelectorAll<HTMLFieldSetElement>('fieldset[data-min]'))) {
     const boxes = Array.from(g.querySelectorAll<HTMLInputElement>('input[type=checkbox], input[type=radio]'));
     if (boxes.length && !boxes.some((b) => b.checked)) boxes[0]!.setCustomValidity(g.dataset.msg ?? 'Please choose at least one.');
+  }
+  // a follow-up choice that appears only after an answer (education: Pursuing / Passed) must be answered while shown
+  for (const g of Array.from(step.querySelectorAll<HTMLElement>('[data-sub-required]'))) {
+    if (g.offsetParent === null) continue;
+    const boxes = Array.from(g.querySelectorAll<HTMLInputElement>('input[type=radio], input[type=checkbox]'));
+    if (boxes.length && !boxes.some((b) => b.checked)) boxes[0]!.setCustomValidity(g.dataset.msg ?? 'Please choose one.');
   }
   // "Other" ticked → its text box must say what
   for (const t of Array.from(step.querySelectorAll<HTMLInputElement>('input[data-other-for]'))) {

@@ -87,6 +87,32 @@ export function Chips({ legend, name, options, type = 'checkbox', min, otherName
   );
 }
 
+/** Highest education. 12th to Post-Graduate then ask "Pursuing or passed?"; Other asks what. Both are revealed with CSS,
+ *  so the form works before JavaScript loads; the server ignores whichever part doesn't apply. */
+export function Education({ options }: { options: [string, string][] }) {
+  const id = useId();
+  return (
+    <fieldset className="min-w-0 sm:col-span-2" data-min={1} data-msg="Please choose your education.">
+      <legend className={label}>Highest education</legend>
+      <div className="flex flex-wrap gap-2">
+        {options.map(([v, l]) => (
+          <label key={v} className={chip}><input type="radio" name="qualification" value={v} className="size-4 accent-[#C23A22]" />{l}</label>
+        ))}
+      </div>
+      <div role="group" aria-labelledby={`${id}-st`} data-sub-required data-msg="Please choose Pursuing or Passed."
+        className="mt-3 hidden [fieldset:has(input[name=qualification]:checked:not([value=other]))_&]:block">
+        <p id={`${id}-st`} className="mb-1.5 text-sm text-ink-2">Pursuing or passed?</p>
+        <div className="flex flex-wrap gap-2">
+          {([['pursuing', 'Pursuing'], ['passed', 'Passed']] as const).map(([v, l]) => (
+            <label key={v} className={chip}><input type="radio" name="qualification_status" value={v} className="size-4 accent-[#C23A22]" />{l}</label>
+          ))}
+        </div>
+      </div>
+      <OtherBox id={`${id}-other`} name="qualification_other" forName="qualification" forValue="other" placeholder="Your qualification, e.g. 10th, B.Voc, a certificate course" />
+    </fieldset>
+  );
+}
+
 function OtherBox({ id, name, forName, forValue, placeholder }: { id: string; name: string; forName: string; forValue: string; placeholder?: string }) {
   return (
     <div className="mt-3 hidden max-w-md [fieldset:has(input[value=Other]:checked)_&]:block [fieldset:has(input[value=other]:checked)_&]:block">

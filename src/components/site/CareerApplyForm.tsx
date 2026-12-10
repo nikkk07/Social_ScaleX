@@ -4,11 +4,11 @@
 // (the CRM redirects to /careers/thanks). With JavaScript it checks each step, sends with fetch and answers in place.
 import React, { useId, useState } from 'react';
 import { FileText, X } from 'lucide-react';
-import { AVAILABLE, CAREERS_CONSENT, CAREERS_INTAKE, CV_MAX_MB, EXPERIENCE, JOB_LANGUAGES, QUALIFICATIONS } from '@/lib/careers';
+import { AVAILABLE, CAREERS_CONSENT, CAREERS_INTAKE, CV_MAX_MB, EXPERIENCE, QUALIFICATIONS } from '@/lib/careers';
 import { HEARD_FROM } from '@/lib/creators';
 import { trackJobApply } from '@/lib/track';
 import { StepForm, type SendResult } from './apply/StepForm';
-import { Chips, Consent, Dob, Field, PhoneFields, Select } from './apply/fields';
+import { Chips, Consent, Dob, Education, Field, PhoneFields, Select } from './apply/fields';
 import { Success } from './apply/Success';
 import { careersInput, saveBackup, unanswered } from './apply/backup';
 
@@ -107,9 +107,8 @@ export function CareerApplyForm({ opening, openingTitle, ageMin, ageMax, askLink
     {
       id: 'exp', title: 'Education & experience', hint: 'Freshers are welcome: choose “Fresher”.',
       content: (<>
-        <Chips legend="Highest education" name="qualification" type="radio" options={QUALIFICATIONS} min={1} msg="Please choose your education." />
+        <Education options={QUALIFICATIONS} />
         <Chips legend="Work experience" name="experience" type="radio" options={EXPERIENCE} min={1} msg="Please choose your experience." />
-        <Chips legend="Languages you speak well" name="languages" options={JOB_LANGUAGES.map((l) => [l, l])} min={1} otherName="other_language" otherPlaceholder="Which language?" msg="Please tick at least one language." />
         <Field id={f('skills')} title="Your skills" opt wide hint="Separate with commas.">
           <input id={f('skills')} name="skills" maxLength={400} className="field" placeholder={askLinks ? 'e.g. React, Next.js, Node.js, MongoDB, SEO' : 'e.g. MS Excel, typing, customer service, Canva'} /></Field>
         <Select id={f('avail')} name="available" title="When can you join?" required options={AVAILABLE} />

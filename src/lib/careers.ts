@@ -123,7 +123,7 @@ export const CAREER_FAQS: Faq[] = [
   { q: 'What happens to my details?', a: 'A person on our team uses them to consider you for roles and to contact you. We don’t sell or share them. They’re deleted 12 months after your last application, or sooner if you ask on WhatsApp or by e-mail.' },
 ];
 
-export const QUALIFICATIONS: [string, string][] = [['10th', '10th pass'], ['12th', '12th pass'], ['diploma', 'Diploma / ITI'], ['graduate', 'Graduate'], ['postgraduate', 'Post-graduate'], ['below_10th', 'Below 10th'], ['other', 'Other']];
+// 12th to Post-Graduate then ask Pursuing / Passed; Other asks what (owner, 10 Dec 2026). The CRM still reads older 10th codes.
+export const QUALIFICATIONS: [string, string][] = [['12th', '12th'], ['diploma', 'Diploma / ITI'], ['graduate', 'Graduate'], ['postgraduate', 'Post-Graduate'], ['other', 'Other']];
 export const EXPERIENCE: [string, string][] = [['fresher', 'Fresher'], ['lt_1', 'Under 1 year'], ['1_3', '1–3 years'], ['3_5', '3–5 years'], ['5_plus', '5+ years']];
 export const AVAILABLE: [string, string][] = [['immediately', 'Immediately'], ['15_days', 'Within 15 days'], ['30_days', 'Within 30 days'], ['later', 'Later']];
-export const JOB_LANGUAGES = ['Hindi', 'English', 'Punjabi', 'Other'];
