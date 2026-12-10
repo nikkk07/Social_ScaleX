@@ -10,6 +10,7 @@
 //  * applicants never pay anything
 import { SITE_NAME, SITE_URL, abs } from './site';
 import type { Faq } from './content';
+import { BUILD_STAMP } from './build-stamp';
 
 export const CAREERS_INTAKE = process.env.NEXT_PUBLIC_CAREERS_INTAKE_URL || 'https://crm.socialscalex.in/api/intake/careers';
 export const CV_MAX_MB = 4;
@@ -43,7 +44,7 @@ export async function getOpenings(): Promise<Opening[]> {
   if (!url || !key) return [];
   try {
     const r = await fetch(`${url}/rest/v1/rpc/job_openings_public`, {
-      method: 'POST', headers: { apikey: key, authorization: `Bearer ${key}`, 'content-type': 'application/json' }, body: '{}',
+      method: 'POST', headers: { apikey: key, authorization: `Bearer ${key}`, 'content-type': 'application/json', 'x-ssx-build': BUILD_STAMP }, body: '{}',
       cache: 'force-cache', next: { tags: ['job-openings'] },
     });
     if (!r.ok) return [];

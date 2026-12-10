@@ -9,6 +9,7 @@
 //  * applicants never pay anything
 import { SITE_NAME, SITE_URL, abs } from './site';
 import type { Faq } from './content';
+import { BUILD_STAMP } from './build-stamp';
 
 export const CRM_INTAKE = process.env.NEXT_PUBLIC_CREATOR_INTAKE_URL || 'https://crm.socialscalex.in/api/intake/creators';
 export const RETENTION_MONTHS = 12;
@@ -38,7 +39,7 @@ export async function getBriefs(): Promise<Brief[]> {
   if (!url || !key) return [];
   try {
     const r = await fetch(`${url}/rest/v1/rpc/creator_briefs_public`, {
-      method: 'POST', headers: { apikey: key, authorization: `Bearer ${key}`, 'content-type': 'application/json' }, body: '{}',
+      method: 'POST', headers: { apikey: key, authorization: `Bearer ${key}`, 'content-type': 'application/json', 'x-ssx-build': BUILD_STAMP }, body: '{}',
       cache: 'force-cache', next: { tags: ['creator-briefs'] },
     });
     if (!r.ok) return [];
