@@ -87,9 +87,9 @@ export function CareerApplyForm({ opening, openingTitle, ageMin, ageMax, askLink
       trackJobApply(opening ? 'opening' : 'profile');
       return { ok: true, name, saved: true, cvDropped };
     }
-    const j = (await r!.json().catch(() => ({ ok: false, message: r!.status === 413 ? `Your CV is larger than ${CV_MAX_MB} MB. Please upload a smaller PDF, or paste a link instead.` : undefined }))) as SendResult;
+    const j = (await r!.json().catch(() => ({ ok: false, message: r!.status === 413 ? `Your CV is larger than ${CV_MAX_MB} MB. Please upload a smaller PDF, or paste a link instead.` : undefined }))) as SendResult & { cv_missed?: boolean };
     if (j.ok) trackJobApply(opening ? 'opening' : 'profile');
-    return j.ok ? { ok: true, ref: j.ref, again: j.again, name } : { ok: false, error: j.error, message: j.message };
+    return j.ok ? { ok: true, ref: j.ref, again: j.again, name, cvDropped: j.cv_missed === true } : { ok: false, error: j.error, message: j.message };
   }
 
   const steps = [
@@ -149,7 +149,7 @@ export function CareerApplyForm({ opening, openingTitle, ageMin, ageMax, askLink
           againLabel={opening ? 'See other jobs and send your profile' : 'Send another application'} {...(opening ? { againHref: '/careers#profile' } : { onAgain: reset })}
           footnote={r.saved
             ? `${r.cvDropped ? 'Your CV file didn’t come through this time, so keep it ready: we’ll ask for it on WhatsApp. ' : ''}Your details are saved. If you gave an e-mail, the confirmation may take a few hours. Keep your phone handy: we usually call or WhatsApp.`
-            : 'If you gave an e-mail, a confirmation is on its way. Keep your phone handy: we usually call or WhatsApp.'}
+            : `${r.cvDropped ? 'Your application is saved, but your resume didn’t upload. Apply again with the same phone number to add it, or keep it ready for our call. ' : ''}If you gave an e-mail, a confirmation is on its way. Keep your phone handy: we usually call or WhatsApp.`}
         />
       )}
     />
