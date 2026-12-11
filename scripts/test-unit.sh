@@ -14,6 +14,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 
 SUITES=(
+  src/components/site/apply/backup.test.ts
   src/components/site/enquiry.test.ts
   src/lib/areas.test.ts
   src/lib/results.test.ts

@@ -5,9 +5,10 @@
 
 type Form = 'careers' | 'creators';
 
-/** True when the intake gave no usable answer: no response at all, or a page that isn't the intake's JSON. */
+/** True when the intake gave no usable answer: no response at all, a page that isn't the intake's JSON, or a server
+ *  error (5xx: the CRM or its database is down, 11 Dec 2026). A 4xx answer is the intake judging the form, and is shown. */
 export function unanswered(r: Response | null): boolean {
-  return !r || !(r.headers.get('content-type') ?? '').includes('application/json');
+  return !r || r.status >= 500 || !(r.headers.get('content-type') ?? '').includes('application/json');
 }
 
 export async function saveBackup(form: Form, payload: Record<string, unknown>, cvDropped = false): Promise<boolean> {
