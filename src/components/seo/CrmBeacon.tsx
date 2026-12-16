@@ -11,7 +11,7 @@ import { CRM_COLLECT } from '@/lib/crm-collect';
 export function CrmBeacon() {
   const pathname = usePathname();
   useEffect(() => {
-    if (!pathname || /^\/(crm|login)(\/|$)/.test(pathname) || typeof navigator.sendBeacon !== 'function') return;
+    if (!pathname || !/(^|\.)socialscalex\.in$/.test(location.hostname) || /^\/(crm|login)(\/|$)/.test(pathname) || typeof navigator.sendBeacon !== 'function') return;
     const u = new URLSearchParams(location.search).get('utm_source') ?? undefined;
     const body = JSON.stringify({ h: location.hostname, p: pathname, r: document.referrer || undefined, u, w: innerWidth });
     try { navigator.sendBeacon(CRM_COLLECT, new Blob([body], { type: 'text/plain' })); } catch { /* never break the page */ }
