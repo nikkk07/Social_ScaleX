@@ -2690,11 +2690,11 @@ export const GUIDES: Guide[] = [
     description:
       'Free domain and hosting is the easy part. Ask these 10 questions before you pay for a website: ownership, AI search, mobile, SEO, admin panel and maintenance.',
     summary:
-      'Before you pay for a website, get ten answers in writing: who owns the domain and code, whether it can show up in Google and AI answers, whether it works on every screen, who writes the content, whether you can edit it yourself, where enquiries go, whether a chatbot is included, what maintenance covers, and how it is secured and backed up.',
+      'Ask who will own the domain and logins, whether the site can appear in Google and AI answers, and whether it works on every screen. Then get SEO, content, an admin panel, instant lead alerts, a chatbot, maintenance and backups confirmed in writing. A free domain, worth about ₹600–800 a year, is the least important part.',
     keyPoints: [
       '**Ownership comes first.** If the domain and logins are in the developer’s name, the website isn’t really yours.',
-      '**Being found is not automatic.** Google ranks the mobile version of your site, and AI answers only use pages Google can index.',
-      '**Free domain and hosting is the cheapest part.** A .in domain costs about ₹600–800 a year; the questions below decide whether the site brings customers.',
+      '**Being found isn’t automatic.** Google ranks the mobile version of your site, and AI answers only use pages Google has indexed.',
+      '**Get it in writing.** Content, admin panel, chatbot and maintenance are where cheap quotes quietly leave things out.',
     ],
     published: '2026-12-22',
     updated: '2026-12-22',
@@ -2703,73 +2703,130 @@ export const GUIDES: Guide[] = [
     authorRole: 'Founder',
     blocks: [
       {
-        t: 'callout',
-        tone: 'warn',
-        title: 'The problems don’t show on launch day',
-        text: 'They show months later: the developer stops replying and the domain is in their name, a price change needs a paid visit, the site breaks on phones, or customers ask ChatGPT about your service and your business never comes up. By then, fixing it can cost more than the website did.',
+        t: 'flow',
+        label: 'A story many business owners know too well',
+        steps: [
+          { title: 'Launch day', text: 'The website looks great. You share it with family, put it on your visiting card, and feel proud.' },
+          { title: 'Month 2', text: 'You want to change one price. The developer takes four days to reply and asks to be paid for it.' },
+          { title: 'Month 4', text: 'A customer says your site looks broken on her phone. You never checked it there.' },
+          { title: 'Month 6', text: 'The developer stops replying. Then you find out the domain was registered in his name.' },
+        ],
       },
       {
         t: 'p',
-        text: 'We’re a marketing agency, not a web developer. Our own website, CRM and client Studio were built by [CodeMindset](https://www.codemindset.in/work/social-scalex/), our sister company, so read this knowing that. These are the questions we’d ask any developer, them included.',
+        text: 'None of this shows on launch day. All of it can be avoided with ten questions asked before you pay. We’re a marketing agency, not a web developer: our own website, CRM and client Studio were built by [CodeMindset](https://www.codemindset.in/work/social-scalex/), our sister company, so read this knowing that. These are the questions we’d ask any developer, them included.',
       },
       { t: 'h2', text: '1. Who will own the domain, the code and the logins?' },
       {
         t: 'p',
-        text: 'You should. The domain must be registered in your name, with your email, and you should hold the hosting and admin logins. The registrant of a domain is the one responsible for it, and the one who can manage, renew or move it. [ICANN](https://www.icann.org/resources/pages/benefits-2013-09-16-en) If a developer keeps these, leaving them can mean losing your website address.',
+        text: 'You should. The domain must be registered in your name and email, and you should hold the hosting and admin logins. The registrant of a domain is the one responsible for it and the one who can manage, renew or move it. [ICANN](https://www.icann.org/resources/pages/benefits-2013-09-16-en) Your website address is your shop’s address online. Don’t rent it from your developer.',
+      },
+      {
+        t: 'callout',
+        tone: 'tip',
+        title: 'Check yours in one minute',
+        text: 'Log in to the account where your domain is registered. If you don’t have that login, or it belongs to your developer’s email, ask them to move the domain to your own account today, while you’re still on good terms.',
       },
       { t: 'h2', text: '2. Will my website show up in Google and AI answers?' },
       {
         t: 'p',
-        text: 'Ask how they make your pages findable in Google, Google’s AI Overviews and AI assistants like ChatGPT and Gemini. Google says a page must be indexed and eligible to show with a snippet to appear in its AI features, and that no special AI files or markup are needed. [Google Search Central](https://developers.google.com/search/docs/appearance/ai-features)',
+        text: 'Customers can now ask ChatGPT, Gemini or Google’s AI Overviews and get a short answer instead of a list of websites. Google says a page must be indexed and eligible to show with a snippet to appear in its AI features, and that no special AI files or markup are needed. [Google Search Central](https://developers.google.com/search/docs/appearance/ai-features)',
+      },
+      {
+        t: 'chat',
+        question: 'Which company can build a business website with an admin panel in Delhi?',
+        intro: 'Here are a few options that mention admin panels and business websites:',
+        answer: [
+          { name: 'Company A', note: 'Business websites · admin panel included · maintenance plans' },
+          { name: 'Company B', note: 'Custom websites · SEO from launch' },
+          { name: 'Company C', note: 'Small business websites · WhatsApp integration' },
+        ],
+        missing: 'Your business isn’t in the answer.',
+        caption: 'Made-up example to show the idea. Real answers depend on what the customer asks and where they are.',
       },
       {
         t: 'p',
-        text: 'So the real work is the same for SEO, AEO, GEO and LLMO: pages Google can crawl, clear headings, accurate facts, and content based on your own experience rather than summaries of other sites. Our guide on [getting recommended by ChatGPT and Gemini](/guides/get-recommended-by-chatgpt-gemini-ai-mode) covers the rest.',
+        text: 'So the real work is the same for SEO, AEO, GEO and LLMO: pages Google can crawl, clear headings, accurate facts, and content from your own experience rather than summaries of other sites. Our guide on [getting recommended by ChatGPT and Gemini](/guides/get-recommended-by-chatgpt-gemini-ai-mode) shows how to check where you stand.',
       },
       { t: 'h2', text: '3. Will it work properly on every screen?' },
       {
         t: 'p',
-        text: 'Check it on a phone, a tablet, a laptop and a large monitor before you pay the final amount. This matters for rankings, not just looks: Google uses the mobile version of a site’s content for indexing and ranking. [Google Search Central](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing) A site that breaks on phones loses customers and rankings at the same time.',
+        text: 'Most of your customers will see your website on a phone first. Google uses the mobile version of a site’s content for indexing and ranking, [Google Search Central](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing) so a site that breaks on phones loses customers and rankings at the same time.',
+      },
+      {
+        t: 'callout',
+        tone: 'tip',
+        title: 'Test it before the final payment',
+        text: 'Open the site on your phone, a family member’s older phone, a tablet and a laptop. Tap every button, fill every form, and turn the phone sideways. If anything looks off, it gets fixed before you pay the balance.',
       },
       { t: 'h2', text: '4. Is SEO built in from day one?' },
       {
         t: 'p',
-        text: 'Ask what is included at launch: a title and description for every page, one main heading per page, a sitemap submitted to Google Search Console, a Google Business Profile link, fast loading and clean page addresses. If SEO is “a separate package later”, you pay twice: once for the website and again to make it findable.',
+        text: 'Ask for the list, not the promise: a title and description for every page, one main heading per page, a sitemap submitted to Google Search Console, a link to your Google Business Profile, fast loading and clean page addresses. If SEO is “a separate package later”, you pay twice: once for the website, again to make it findable.',
       },
       { t: 'h2', text: '5. Who writes the content?' },
       {
         t: 'p',
-        text: 'Many quotes cover design only and expect you to send all the text. Ask who writes the service pages, the About page and the first blog posts, and whether it is written for your customers’ real questions. Empty pages, filler text or copied content won’t rank and won’t convince anyone.',
+        text: 'Many quotes cover design only and expect you to send every word. Then the site waits for weeks, or goes live with “Lorem ipsum” and copied text. Ask who writes the service pages, the About page and the first blog posts, and whether they answer the questions your customers actually ask.',
       },
       { t: 'h2', text: '6. Can I update it myself with an admin panel?' },
       {
         t: 'p',
-        text: 'You should be able to change text, prices, photos, offers, blog posts and job openings yourself, from a simple admin panel, without calling the developer. If every small change needs them, the site goes out of date and each update becomes a bill.',
+        text: 'You should be able to change text, prices, photos, offers, blog posts and job openings yourself, in a few minutes, without calling anyone. If every small change needs the developer, the site slowly goes out of date, and each update becomes a bill.',
       },
       { t: 'h2', text: '7. Where will my enquiries go?' },
       {
         t: 'p',
-        text: 'Ask where a filled form ends up and how fast you’ll see it. Enquiries should reach you instantly, by email, WhatsApp or a CRM, and nothing should be lost if one service has a bad day. The site also needs one-tap Call and WhatsApp buttons on phones. A form that drops leads into an inbox nobody checks loses customers silently.',
+        text: 'A customer fills your form at 9 pm and hears nothing. By morning, they’ve called someone else. Ask where every enquiry lands and how fast you’ll see it: email, WhatsApp or a CRM, instantly. On phones, the site also needs one-tap Call and WhatsApp buttons.',
       },
       { t: 'h2', text: '8. Is a chatbot included, and what does it answer?' },
       {
         t: 'p',
-        text: 'A good chatbot answers your customers’ real questions about your services, timings and prices, and hands over to you on WhatsApp or a call when it can’t. Ask whether it is included or an extra, and who keeps its answers up to date. People who message at night and hear nothing back usually go elsewhere.',
+        text: 'A good chatbot answers real questions about your services, timings and prices at any hour, and hands over to you on WhatsApp or a call when it can’t. Ask whether it is included or an extra, and who keeps its answers up to date.',
       },
       { t: 'h2', text: '9. What happens after launch?' },
       {
         t: 'p',
-        text: 'Ask, in writing, how long maintenance lasts, what it covers and what it costs after that. It should include fixes, security and software updates, small content changes and help when something breaks. Many cheap websites come with support that ends a few weeks after launch.',
+        text: 'Ask, in writing, how long maintenance lasts, what it covers and what it costs after that. It should include fixes, security and software updates, small content changes and help when something breaks. Many cheap websites come with support that ends a few weeks after launch, right when you need it.',
       },
       { t: 'h2', text: '10. Is it secure and backed up?' },
       {
         t: 'p',
-        text: 'Your site needs HTTPS, spam protection on every form, and regular backups kept somewhere other than the website itself. Ask how a restore works and how long it takes. Without backups, one hack or crash can mean building the website again from zero.',
+        text: 'Your site needs HTTPS, spam protection on every form, and regular backups kept somewhere other than the website itself. Ask how a restore works and how long it takes. Without backups, one hack or crash can mean building everything again from zero.',
       },
       { t: 'h2', text: 'Don’t stop at “free domain and hosting”' },
       {
         t: 'p',
-        text: 'It sounds like a good deal, but it’s the cheapest part of a website: a .in domain usually costs about ₹600–800 a year. What decides whether the site brings you customers is everything else on this list.',
+        text: 'It sounds generous, but it’s the cheapest part of a website: a .in domain usually costs about ₹600–800 a year. Here’s how two quotes can look on paper.',
+      },
+      {
+        t: 'verdict',
+        sides: [
+          {
+            label: 'Looks cheaper',
+            tone: 'bad',
+            title: '“Free domain and hosting, 5 pages”',
+            points: [
+              'Domain registered in the developer’s name',
+              'You write all the text yourself',
+              'Every change goes through the developer',
+              '“SEO-friendly”, with no list of what that means',
+              'Support ends a few weeks after launch',
+            ],
+          },
+          {
+            label: 'Worth more',
+            tone: 'good',
+            title: 'Everything you need to get customers',
+            points: [
+              'Domain and logins in your name',
+              'Content written for your customers’ questions',
+              'An admin panel you can use yourself',
+              'SEO, AEO and GEO set up from launch',
+              'Maintenance and backups confirmed in writing',
+            ],
+          },
+        ],
       },
       {
         t: 'table',
@@ -2787,6 +2844,22 @@ export const GUIDES: Guide[] = [
         ],
         highlight: 2,
       },
+      { t: 'h2', text: 'Copy these 10 questions for your next developer call' },
+      {
+        t: 'ol',
+        items: [
+          'Will the domain, hosting and admin logins be in my name?',
+          'How will my website show up in Google and in AI answers?',
+          'Will it work on every phone, tablet and screen size?',
+          'What SEO is done at launch, exactly?',
+          'Who writes the content?',
+          'Can I change text, prices and photos myself?',
+          'Where do enquiries go, and how fast will I see them?',
+          'Is a chatbot included?',
+          'How long is maintenance, what does it cover, and what does it cost after?',
+          'How is the site secured and backed up?',
+        ],
+      },
       { t: 'h2', text: 'Who built ours, and what it included' },
       {
         t: 'p',
@@ -2794,19 +2867,7 @@ export const GUIDES: Guide[] = [
       },
       {
         t: 'p',
-        text: 'Whoever you choose, ask all ten questions and get the answers in writing.',
-      },
-      { t: 'h2', text: 'Red flags in one list' },
-      {
-        t: 'ul',
-        items: [
-          'The domain or hosting registered in the developer’s name.',
-          'No admin panel, so every change needs the developer.',
-          '“SEO” with no list of what is actually done.',
-          'You are expected to write all the content.',
-          'No written answer on maintenance after launch.',
-          'No backups, or nobody can say where they are kept.',
-        ],
+        text: 'Whoever you choose, ask all ten questions and get the answers in writing. Your future self will thank you.',
       },
     ],
     faqs: [
