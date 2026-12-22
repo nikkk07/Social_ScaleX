@@ -313,6 +313,8 @@ const S = {
   linkdmPricing: { label: 'LinkDM: pricing', url: 'https://linkdm.com/pricing' },
   instantdmPlans: { label: 'InstantDM: which plan do I need', url: 'https://instantdm.com/how-to/which-plan-do-i-need' },
   superprofilePricing: { label: 'SuperProfile: plans and pricing (India)', url: 'https://superprofile.bio/in/pricing' },
+  icannRegistrant: { label: 'ICANN: Registrants’ benefits and responsibilities', url: 'https://www.icann.org/resources/pages/benefits-2013-09-16-en' },
+  gMobileFirst: { label: 'Google Search Central: Mobile-first indexing best practices', url: 'https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing' },
   rbiRate: { label: 'Metropolitan Stock Exchange: RBI reference rate archive (USD 92.9139 on 27 Nov 2026)', url: 'https://www.msei.in/markets/Currency/Historical-Data/RBIReferenceRateArchives.aspx' },
 } satisfies Record<string, Source>;
 
@@ -2679,6 +2681,158 @@ export const GUIDES: Guide[] = [
     ],
     sources: [S.mPartners, S.gThirdParty, S.igTerms, S.gThirdPartyPolicy, S.igApps, S.recGuidelines, S.originality2026, S.asci, S.doca, S.asciReport, S.gAccess],
     services: ['social-media-strategy', 'instagram-marketing', 'influencer-marketing'],
+  },
+  {
+    slug: 'website-development-checklist-india',
+    title: 'Building a Website in India? 10 Things to Ask Before You Pay',
+    metaTitle: 'Website in India? 10 Questions Before You Pay',
+    navTitle: 'Website checklist',
+    description:
+      'Free domain and hosting is the easy part. Ask these 10 questions before you pay for a website: ownership, AI search, mobile, SEO, admin panel and maintenance.',
+    summary:
+      'Before you pay for a website, get ten answers in writing: who owns the domain and code, whether it can show up in Google and AI answers, whether it works on every screen, who writes the content, whether you can edit it yourself, where enquiries go, whether a chatbot is included, what maintenance covers, and how it is secured and backed up.',
+    keyPoints: [
+      '**Ownership comes first.** If the domain and logins are in the developer’s name, the website isn’t really yours.',
+      '**Being found is not automatic.** Google ranks the mobile version of your site, and AI answers only use pages Google can index.',
+      '**Free domain and hosting is the cheapest part.** A .in domain costs about ₹600–800 a year; the questions below decide whether the site brings customers.',
+    ],
+    published: '2026-12-22',
+    updated: '2026-12-22',
+    author: 'Nikhil Bisht',
+    authorIndex: 0,
+    authorRole: 'Founder',
+    blocks: [
+      {
+        t: 'callout',
+        tone: 'warn',
+        title: 'The problems don’t show on launch day',
+        text: 'They show months later: the developer stops replying and the domain is in their name, a price change needs a paid visit, the site breaks on phones, or customers ask ChatGPT about your service and your business never comes up. By then, fixing it can cost more than the website did.',
+      },
+      {
+        t: 'p',
+        text: 'We’re a marketing agency, not a web developer. Our own website, CRM and client Studio were built by [CodeMindset](https://www.codemindset.in/work/social-scalex/), our sister company, so read this knowing that. These are the questions we’d ask any developer, them included.',
+      },
+      { t: 'h2', text: '1. Who will own the domain, the code and the logins?' },
+      {
+        t: 'p',
+        text: 'You should. The domain must be registered in your name, with your email, and you should hold the hosting and admin logins. The registrant of a domain is the one responsible for it, and the one who can manage, renew or move it. [ICANN](https://www.icann.org/resources/pages/benefits-2013-09-16-en) If a developer keeps these, leaving them can mean losing your website address.',
+      },
+      { t: 'h2', text: '2. Will my website show up in Google and AI answers?' },
+      {
+        t: 'p',
+        text: 'Ask how they make your pages findable in Google, Google’s AI Overviews and AI assistants like ChatGPT and Gemini. Google says a page must be indexed and eligible to show with a snippet to appear in its AI features, and that no special AI files or markup are needed. [Google Search Central](https://developers.google.com/search/docs/appearance/ai-features)',
+      },
+      {
+        t: 'p',
+        text: 'So the real work is the same for SEO, AEO, GEO and LLMO: pages Google can crawl, clear headings, accurate facts, and content based on your own experience rather than summaries of other sites. Our guide on [getting recommended by ChatGPT and Gemini](/guides/get-recommended-by-chatgpt-gemini-ai-mode) covers the rest.',
+      },
+      { t: 'h2', text: '3. Will it work properly on every screen?' },
+      {
+        t: 'p',
+        text: 'Check it on a phone, a tablet, a laptop and a large monitor before you pay the final amount. This matters for rankings, not just looks: Google uses the mobile version of a site’s content for indexing and ranking. [Google Search Central](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing) A site that breaks on phones loses customers and rankings at the same time.',
+      },
+      { t: 'h2', text: '4. Is SEO built in from day one?' },
+      {
+        t: 'p',
+        text: 'Ask what is included at launch: a title and description for every page, one main heading per page, a sitemap submitted to Google Search Console, a Google Business Profile link, fast loading and clean page addresses. If SEO is “a separate package later”, you pay twice: once for the website and again to make it findable.',
+      },
+      { t: 'h2', text: '5. Who writes the content?' },
+      {
+        t: 'p',
+        text: 'Many quotes cover design only and expect you to send all the text. Ask who writes the service pages, the About page and the first blog posts, and whether it is written for your customers’ real questions. Empty pages, filler text or copied content won’t rank and won’t convince anyone.',
+      },
+      { t: 'h2', text: '6. Can I update it myself with an admin panel?' },
+      {
+        t: 'p',
+        text: 'You should be able to change text, prices, photos, offers, blog posts and job openings yourself, from a simple admin panel, without calling the developer. If every small change needs them, the site goes out of date and each update becomes a bill.',
+      },
+      { t: 'h2', text: '7. Where will my enquiries go?' },
+      {
+        t: 'p',
+        text: 'Ask where a filled form ends up and how fast you’ll see it. Enquiries should reach you instantly, by email, WhatsApp or a CRM, and nothing should be lost if one service has a bad day. The site also needs one-tap Call and WhatsApp buttons on phones. A form that drops leads into an inbox nobody checks loses customers silently.',
+      },
+      { t: 'h2', text: '8. Is a chatbot included, and what does it answer?' },
+      {
+        t: 'p',
+        text: 'A good chatbot answers your customers’ real questions about your services, timings and prices, and hands over to you on WhatsApp or a call when it can’t. Ask whether it is included or an extra, and who keeps its answers up to date. People who message at night and hear nothing back usually go elsewhere.',
+      },
+      { t: 'h2', text: '9. What happens after launch?' },
+      {
+        t: 'p',
+        text: 'Ask, in writing, how long maintenance lasts, what it covers and what it costs after that. It should include fixes, security and software updates, small content changes and help when something breaks. Many cheap websites come with support that ends a few weeks after launch.',
+      },
+      { t: 'h2', text: '10. Is it secure and backed up?' },
+      {
+        t: 'p',
+        text: 'Your site needs HTTPS, spam protection on every form, and regular backups kept somewhere other than the website itself. Ask how a restore works and how long it takes. Without backups, one hack or crash can mean building the website again from zero.',
+      },
+      { t: 'h2', text: 'Don’t stop at “free domain and hosting”' },
+      {
+        t: 'p',
+        text: 'It sounds like a good deal, but it’s the cheapest part of a website: a .in domain usually costs about ₹600–800 a year. What decides whether the site brings you customers is everything else on this list.',
+      },
+      {
+        t: 'table',
+        caption: 'What a quote often highlights vs what decides results',
+        head: ['', 'Often highlighted', 'Worth asking for'],
+        rows: [
+          ['Domain', 'Free for the first year', 'Registered in your name, with your email'],
+          ['Hosting', 'Free hosting', 'Fast, secure, backed up, and logins you hold'],
+          ['Design', 'A set number of pages', 'Works properly on every screen'],
+          ['Search', '“SEO-friendly”', 'SEO, AEO and GEO set up from launch'],
+          ['Content', 'You send the text', 'Content written for your customers’ questions'],
+          ['Updates', 'Ask the developer', 'An admin panel you can use yourself'],
+          ['Leads', 'A contact form', 'Instant alerts, WhatsApp and Call buttons, a chatbot'],
+          ['After launch', 'Support for a few weeks', 'Maintenance in writing, with what it covers'],
+        ],
+        highlight: 2,
+      },
+      { t: 'h2', text: 'Who built ours, and what it included' },
+      {
+        t: 'p',
+        text: 'Our website, our CRM and the Studio our clients use were built by CodeMindset, our sister company. With its websites it includes one year of free maintenance, chatbot integration and the content, along with an admin panel, mobile-first design and SEO, AEO and GEO from launch. You can see [how our website was built](https://www.codemindset.in/work/social-scalex/), or read its guide to [hidden charges in website development](https://www.codemindset.in/knowledge/guides/website-hidden-charges/).',
+      },
+      {
+        t: 'p',
+        text: 'Whoever you choose, ask all ten questions and get the answers in writing.',
+      },
+      { t: 'h2', text: 'Red flags in one list' },
+      {
+        t: 'ul',
+        items: [
+          'The domain or hosting registered in the developer’s name.',
+          'No admin panel, so every change needs the developer.',
+          '“SEO” with no list of what is actually done.',
+          'You are expected to write all the content.',
+          'No written answer on maintenance after launch.',
+          'No backups, or nobody can say where they are kept.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is a free domain and hosting a good deal?',
+        a: 'It helps, but it is the cheapest part of a website: a .in domain usually costs about ₹600–800 a year. Check that the domain is registered in your name, and judge the offer on ownership, mobile design, SEO, content, an admin panel and maintenance.',
+      },
+      {
+        q: 'Can I update my website myself?',
+        a: 'You should be able to. Ask for an admin panel that lets you change text, prices, photos, blog posts and job openings without the developer. If every change needs them, the site goes out of date and updates become a recurring cost.',
+      },
+      {
+        q: 'What are SEO, AEO, GEO and LLMO?',
+        a: 'SEO helps your pages rank in Google. AEO and GEO help them get used in AI answers, such as Google’s AI Overviews, and LLMO does the same for assistants like ChatGPT. In practice, they need the same basics: pages Google can index, clear structure and accurate, first-hand content.',
+      },
+      {
+        q: 'What should website maintenance include?',
+        a: 'Fixes when something breaks, security and software updates, small content changes, backups and help with problems. Get the length, what is covered and the price after it ends in writing before you pay for the website.',
+      },
+      {
+        q: 'Do I need a chatbot on my website?',
+        a: 'It helps when customers ask the same questions often or message outside working hours. A good one answers questions about your services, timings and prices, and passes the conversation to you on WhatsApp or a call when it can’t answer.',
+      },
+    ],
+    sources: [S.icannRegistrant, S.gAiFeatures, S.gMobileFirst],
+    services: [],
   },
   {
     slug: 'diwali-social-media-plan',
