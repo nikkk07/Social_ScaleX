@@ -40,7 +40,13 @@ const crmRedirects = [
 const nextConfig = {
   reactStrictMode: true,
   async redirects() {
-    return [...hostRedirects, ...crmRedirects];
+    return [
+      ...hostRedirects,
+      ...crmRedirects,
+      // Short links for the Instagram bio, Stories and WhatsApp.
+      { source: '/all-in-one', destination: '/guides/social-media-management?utm_source=short&utm_medium=social&utm_campaign=all-in-one', permanent: false },
+      { source: '/start', destination: 'https://studio.socialscalex.in/?start=smm&utm_source=short&utm_medium=social&utm_campaign=all-in-one', permanent: false },
+    ];
   },
   // Vercel already advertises itself; one less response header on every request.
   poweredByHeader: false,

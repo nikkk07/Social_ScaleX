@@ -8,6 +8,8 @@
 // ─────────────────────────────────────────────────────────────────────
 
 export const STUDIO_URL = 'https://studio.socialscalex.in/';
+/** Opens the Studio with Social Media Management ready to request after sign-in. */
+export const STUDIO_START_URL = 'https://studio.socialscalex.in/?start=smm&utm_source=socialscalex.in&utm_medium=guide&utm_campaign=all-in-one';
 export const STUDIO_TERMS_URL = 'https://studio.socialscalex.in/terms';
 export const STUDIO_PRIVACY_URL = 'https://studio.socialscalex.in/privacy';
 

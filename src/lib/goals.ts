@@ -64,7 +64,7 @@ export const GOALS: Goal[] = [
     ],
     caseIds: ['saini-telecom', 'prago', 'big-discount-mart'],
     caseTitle: 'Stores where Instagram is a sales channel',
-    guides: ['boost-post-vs-click-to-whatsapp-ads', 'free-instagram-comment-to-dm-automation', 'meta-ads-vs-google-ads'],
+    guides: ['social-media-management', 'boost-post-vs-click-to-whatsapp-ads', 'meta-ads-vs-google-ads'],
     faqs: [
       {
         q: 'Should I use Meta ads or Google Ads for leads?',
@@ -75,7 +75,7 @@ export const GOALS: Goal[] = [
         a: 'Use a different keyword or offer per post, ask new customers how they found you, and connect the Meta Pixel and Conversions API so Ads Manager reports leads and purchases.',
       },
       {
-        q: 'Can social media really increase sales for a small business?',
+        q: 'Can social media really increase sales for my business?',
         a: 'Yes, when every post and ad leads somewhere you can sell: a DM, a WhatsApp chat or a product page. prago.outdoors, an outdoor-gear store we manage, uses Instagram to send people to its store rather than to collect followers.',
       },
       {
@@ -119,7 +119,7 @@ export const GOALS: Goal[] = [
     ],
     caseIds: ['wanna-party', 'acdelhivlogs', 'subh'],
     caseTitle: 'Accounts built on reach and recognition',
-    guides: ['instagram-reels-reach', 'increase-instagram-followers', 'choose-social-media-agency'],
+    guides: ['social-media-management', 'instagram-reels-reach', 'increase-instagram-followers'],
     faqs: [
       {
         q: 'Do I need ads for brand awareness?',

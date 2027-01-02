@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Script from 'next/script';
 import { usePathname } from 'next/navigation';
-import { contactMethod, trackContact } from '@/lib/track';
+import { contactMethod, trackContact, isStudioLink, trackStudio } from '@/lib/track';
 
 /**
  * GA4 and Meta Pixel, loaded on the visitor's first interaction (scroll, tap,
@@ -56,6 +56,7 @@ export function Analytics({ gaId, pixelId }: { gaId: string; pixelId: string }) 
       const link = e.target instanceof Element ? e.target.closest('a[href]') : null;
       const method = link ? contactMethod(link.getAttribute('href') ?? '') : null;
       if (method) trackContact(method);
+      else if (link && isStudioLink(link.getAttribute('href') ?? '')) trackStudio();
     };
     document.addEventListener('click', onClick, { capture: true });
     return () => document.removeEventListener('click', onClick, { capture: true });

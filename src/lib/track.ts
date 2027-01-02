@@ -44,6 +44,14 @@ export function trackContact(method: ContactMethod): void {
   window.fbq?.('track', 'Contact', { content_category: method });
 }
 
+/** A link to the Studio, where a business signs up by itself. */
+export const isStudioLink = (href: string) => /^https:\/\/studio\.socialscalex\.in\//i.test(href.trim());
+
+export function trackStudio(): void {
+  if (typeof window === 'undefined') return;
+  window.gtag?.('event', 'studio_click', { page_path: pagePath() });
+}
+
 /** Call only after the enquiry was actually stored. */
 export function trackLead(): void {
   if (typeof window === 'undefined') return;

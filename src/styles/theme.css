@@ -685,6 +685,14 @@ html.lenis, html.lenis body { height: auto; }
  * Everything is visible by default. `.is-playing` is added by JS only when the
  * reader allows motion and the figure is on screen; only transform/opacity move. */
 @layer components {
+  /* five helpers become one team: the lines are always drawn; motion only sends a pulse along them */
+  .aio-lines path { fill: none; stroke: var(--color-coral); stroke-width: 2; vector-effect: non-scaling-stroke; opacity: 0.85; }
+  .aio-core { box-shadow: 0 0 0 1px rgb(224 70 43 / 0.5), 0 0 3.5rem rgb(224 70 43 / 0.35); }
+  @media (prefers-reduced-motion: no-preference) {
+    .aio.is-playing .aio-lines path { stroke-dasharray: 0.12 0.06; animation: aio-flow 2.4s linear infinite; }
+  }
+  @keyframes aio-flow { to { stroke-dashoffset: -0.72; } }
+
   .dmflow-glow {
     position: absolute; inset: 0; pointer-events: none;
     background:

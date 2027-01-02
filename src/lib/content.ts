@@ -1355,7 +1355,7 @@ export const FAQS: Faq[] = [
     a: 'The first 30 days are setup and testing: audit, content pillars and finding what your audience responds to. After that, we judge progress month by month in your own Insights; how fast it comes depends on your product, your content and how often you post. Anyone promising viral results in week one is guessing with your money.',
   },
   {
-    q: 'Do you work with small businesses or only creators?',
+    q: 'Do you work with businesses or only creators?',
     a: 'Both. Our published work includes travel creators and an outdoor-gear store whose Instagram now drives product sales. If your customers are on Instagram, Facebook or YouTube, the same approach applies.',
   },
   {

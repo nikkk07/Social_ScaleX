@@ -61,6 +61,8 @@ function blockMd(b: Block): string {
       return `${b.label}:\n${b.frames.map((x, n) => `${n + 1}. ${x.time} ${x.title}. On screen: ${absLinks(x.visual)} Voice-over: “${x.voice}”`).join('\n')}\n${b.caption}`;
     case 'checklist':
       return b.items.map((x, n) => `${n + 1}. **${x.title}**${x.time ? ` (${x.time})` : ''}: ${absLinks(x.text)}${x.points?.length ? `\n${x.points.map((pt) => `   - ${absLinks(pt)}`).join('\n')}` : ''}`).join('\n');
+    case 'allinone':
+      return `${b.before.title}: ${b.before.items.join(', ')}. ${b.before.note}\n${b.after.title}: one team for ${b.after.items.join(', ')}. ${b.after.note}`;
     case 'dmflow':
       return `${b.label} (example). Post caption: “${b.caption}” Comment: “${b.comment}” Automatic DM: “${b.dm}” [${b.button}]\n${b.steps.map((x, n) => `${n + 1}. ${x.title}: ${x.text}`).join('\n')}`;
     case 'replywindow':

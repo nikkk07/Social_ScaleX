@@ -2,7 +2,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Heart, MessageCircle, Send, Bookmark, ArrowUpRight, Check, X, Clock } from 'lucide-react';
 import { Rich } from '@/components/site/Rich';
-import type { DmFlowBlock, ReplyWindowBlock } from '@/lib/guides';
+import type { AllInOneBlock, DmFlowBlock, ReplyWindowBlock } from '@/lib/guides';
 import { AUTO_DM_COSTS, fmtInr, RIVALS, rivalInr, type Rival } from '@/lib/auto-dm-costs';
 
 // Guide visuals for the auto-DM cost guide. Everything is in the server HTML and fully visible without JavaScript;
@@ -234,5 +234,31 @@ export function RivalsTable({ caption }: { caption: string }) {
       </table>
       <p className="mt-3 text-[0.75rem] text-ink-3">All five include story replies and lead capture. Prices are each company’s own, billed monthly, checked on 1 December 2026.</p>
     </div>
+  );
+}
+
+/** Five separate helpers flow into one team, which posts to three platforms. */
+export function AllInOne({ b }: { b: AllInOneBlock }) {
+  const play = usePlayInView<HTMLElement>();
+  const n = b.before.items.length;
+  return (
+    <figure ref={play} aria-label={b.label} className="aio not-prose my-10 overflow-hidden rounded-card bg-night px-5 py-8 text-on-night shadow-lift sm:px-9 sm:py-10">
+      <p className="text-center text-xs font-bold uppercase tracking-[0.14em] text-on-night-2">{b.before.title}</p>
+      <ul className="mt-4 flex flex-wrap justify-center gap-2 sm:grid sm:grid-cols-5">
+        {b.before.items.map((t) => <li key={t} className="aio-chip rounded-xl border border-dashed border-on-night/35 px-3 py-2.5 text-center text-sm leading-tight text-on-night">{t}</li>)}
+      </ul>
+      <p className="mt-3 text-center text-sm text-on-night-2">{b.before.note}</p>
+      <svg aria-hidden="true" viewBox="0 0 500 70" preserveAspectRatio="none" className="aio-lines mt-3 h-12 w-full sm:h-16">
+        {b.before.items.map((t, i) => { const x = (500 / n) * (i + 0.5); return <path key={t} d={`M${x} 0 C ${x} 42, 250 28, 250 70`} pathLength={1} style={{ animationDelay: `${i * 0.18}s` }} />; })}
+      </svg>
+      <div className="aio-core mx-auto max-w-sm rounded-2xl bg-paper px-5 py-5 text-center text-ink">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-coral-text">{b.after.title}</p>
+        <p className="mt-1 font-display text-3xl leading-tight">One team</p>
+        <p className="mt-1 text-base text-ink-2">{b.after.note}</p>
+        <ul className="mt-4 flex flex-wrap justify-center gap-2 text-sm font-semibold">
+          {b.after.items.map((t) => <li key={t} className="inline-flex items-center gap-1.5 rounded-full bg-paper-2 px-3 py-1"><Check className="size-3.5 text-positive" aria-hidden="true" />{t}</li>)}
+        </ul>
+      </div>
+    </figure>
   );
 }

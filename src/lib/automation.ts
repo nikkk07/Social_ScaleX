@@ -186,7 +186,7 @@ export const AUTOMATIONS: Automation[] = [
       { title: 'Linked to Meta Business Suite', desc: 'Answer WhatsApp, Instagram and Facebook messages from one inbox.' },
     ],
     steps: [
-      { title: 'Choose app or platform', desc: 'The free WhatsApp Business app suits most small businesses. We tell you honestly if you need more.' },
+      { title: 'Choose app or platform', desc: 'The free WhatsApp Business app suits most businesses starting out. We tell you honestly if you need more.' },
       { title: 'Set up the profile', desc: 'Business profile, hours, catalogue, greeting, away message and quick replies.' },
       { title: 'Connect ads', desc: 'Link WhatsApp to your Facebook Page or business portfolio and run Click-to-WhatsApp ads.' },
       { title: 'Measure chats', desc: 'Track how many chats each ad starts and how many turn into sales.' },

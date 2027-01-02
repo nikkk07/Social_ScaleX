@@ -13,7 +13,8 @@ import { FaqList } from '@/components/site/FaqList';
 import { CompareTable, OfferBox } from '@/components/site/Offer';
 import { Callout, ChatExample, Checklist, DataTable, Flow, GuideCta, Plans, SourceMap, Stats, Storyboard, Verdict } from '@/components/site/GuideBlocks';
 import { DmDemo, UseCases, Workflow } from '@/components/site/GuideInteractive';
-import { DmFlow, PriceRace, ReplyWindow, RivalsTable } from '@/components/site/GuideVisuals';
+import { AllInOne, DmFlow, PriceRace, ReplyWindow, RivalsTable } from '@/components/site/GuideVisuals';
+import { QuickForm } from '@/components/site/QuickForm';
 import { Check } from 'lucide-react';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { GUIDES, getGuide, guideWordCount, type Block } from '@/lib/guides';
@@ -92,6 +93,8 @@ function BlockView({ b }: { b: Block }) {
       return <ReplyWindow b={b} />;
     case 'pricerace':
       return <PriceRace label={b.label} title={b.title} note={b.note} />;
+    case 'allinone':
+      return <AllInOne b={b} />;
     case 'rivals':
       return <RivalsTable caption={b.caption} />;
     case 'figure':
@@ -142,20 +145,20 @@ export default async function GuidePage({ params }: Props) {
           ...(howTo ? [howTo] : []),
         ] as SchemaNode[])}
       />
-      <SiteShell>
+      <SiteShell callHref={g.quick ? '#start' : undefined}>
         <article>
           <header className="border-b border-line">
             <div className="wrap grid max-w-content grid-cols-1 pb-12 pt-8 lg:max-w-wide lg:grid-cols-[14rem_minmax(0,42rem)] lg:justify-center lg:gap-16">
               <div className="lg:col-start-2">
               <Breadcrumbs crumbs={crumbs} />
-              <p className="eyebrow mt-10">Guide</p>
-              <h1 className="mt-4 text-5xl text-ink">{g.title}</h1>
-              <p className="mt-5 text-sm text-ink-3">
+              <p className={g.quick ? 'eyebrow mt-5 sm:mt-10' : 'eyebrow mt-10'}>{g.quick ? g.quick.service : 'Guide'}</p>
+              <h1 className={`${g.quick ? 'mt-3 text-4xl sm:mt-4 sm:text-5xl' : 'mt-4 text-5xl'} text-ink`}>{g.title}</h1>
+              <p className={`${g.quick ? 'mt-3 sm:mt-5' : 'mt-5'} text-sm text-ink-3`}>
                 By {person ? <Link href={`/about#founder-${(g.authorIndex ?? 0) + 1}`} className="font-medium text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink">{person.name}</Link> : g.author}{person ? `, ${g.authorRole ?? person.role}, Social ScaleX` : ''} · Updated <time dateTime={g.updated}>{fmt(g.updated)}</time> · {Math.max(1, Math.round(words / 220))} min read
               </p>
-              <div className="mt-8 rounded-card border-l-4 border-coral bg-surface p-6 ring-1 ring-line">
+              <div className={`${g.quick ? 'mt-5 p-5 sm:mt-8 sm:p-6' : 'mt-8 p-6'} rounded-card border-l-4 border-coral bg-surface ring-1 ring-line`}>
                 <p className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink-3">The short answer</p>
-                <p className="mt-2 text-lg text-ink">{g.summary}</p>
+                <p className={`mt-2 text-ink ${g.quick ? 'text-base sm:text-lg' : 'text-lg'}`}>{g.summary}</p>
                 {g.keyPoints?.length ? (
                   <ul className="mt-4 space-y-2 border-t border-line pt-4">
                     {g.keyPoints.map((k) => (
@@ -167,6 +170,7 @@ export default async function GuidePage({ params }: Props) {
                   </ul>
                 ) : null}
               </div>
+              {g.quick ? <QuickForm q={g.quick} /> : null}
               {g.hero ? (
                 <GuideImage img={g.hero} priority sizes="(min-width: 1024px) 42rem, calc(100vw - 2rem)" className="mt-8 h-auto w-full rounded-card border border-line" />
               ) : null}

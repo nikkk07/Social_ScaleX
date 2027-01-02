@@ -8,7 +8,7 @@
 
 import type { Faq } from './content';
 import type { GuideImg } from '@/components/site/GuideImage';
-import { STUDIO_PLANS, rupees } from './studio';
+import { STUDIO_PLANS, STUDIO_START_URL, rupees } from './studio';
 import { PLAN_99 } from './automation';
 import { AUTO_DM_COSTS, fmtInr, inr, RIVALS, rivalInr } from './auto-dm-costs';
 
@@ -59,7 +59,16 @@ export type Block =
   /** Animated price bars: each market leader's paid plan vs ours, from RIVALS. */
   | { t: 'pricerace'; label: string; title: string; note: string }
   /** Side-by-side table of the market leaders and us, from RIVALS. */
-  | { t: 'rivals'; caption: string };
+  | { t: 'rivals'; caption: string }
+  /** Many separate helpers on one side, one team and its platforms on the other. */
+  | AllInOneBlock;
+
+export interface AllInOneBlock {
+  t: 'allinone';
+  label: string;
+  before: { title: string; items: string[]; note: string };
+  after: { title: string; items: string[]; note: string };
+}
 
 export interface DmFlowBlock {
   t: 'dmflow';
@@ -203,6 +212,8 @@ export interface Guide {
   summary: string;
   /** Up to three one-line takeaways shown inside the short-answer box. */
   keyPoints?: string[];
+  /** A two-field callback form right under the short answer. */
+  quick?: { title: string; button: string; service: string };
   published: string;
   updated: string;
   author: string;
@@ -327,6 +338,113 @@ const MAX_SAVE = Math.max(...RIVALS.map(rivalInr)) - AUTO_DM_COSTS.ours;
 const MIN_SAVE = Math.min(...RIVALS.map(rivalInr)) - AUTO_DM_COSTS.ours;
 
 export const GUIDES: Guide[] = [
+  {
+    slug: 'social-media-management',
+    title: 'No Time to Post? We’ll Handle Your Social Media',
+    metaTitle: 'Social Media Management for Your Business',
+    navTitle: 'Social media management',
+    description:
+      'Scripts, shoots, editing, posting and DM replies for Instagram, Facebook and YouTube, all from one team. See what you get, then ask for a free call.',
+    summary:
+      'Social media management means our team handles your scripts, shoots, editing, posting and replies on Instagram, Facebook and YouTube. You approve. We do the rest.',
+    quick: { title: 'Your plan starts with one free call', button: 'Get my free plan', service: 'Social Media Management' },
+    share: { og: '/guides/social-media-management/og-v1.jpg', alt: 'No time to post? We’ll handle your Instagram, Facebook and YouTube. Social ScaleX' },
+    published: '2027-01-02',
+    updated: '2027-01-02',
+    author: 'Nikhil Bisht',
+    authorIndex: 0,
+    authorRole: 'Founder',
+    blocks: [
+      { t: 'h2', text: 'Why pay separately when one team can do it all?' },
+      { t: 'p', text: 'Because separate people don’t talk to each other. The writer doesn’t know what was shot, the editor waits for clips, and nobody owns the unanswered comments. **You become the manager.** One team means one plan, one chat and one person to ask.' },
+      {
+        t: 'allinone',
+        label: 'Five separate people become one team, posting to three platforms',
+        before: { title: 'Paying separately', items: ['Script writer', 'Video shoot', 'Video editor', 'Someone to post', 'Someone to reply'], note: 'Five chats. Five bills. You chase everyone.' },
+        after: { title: 'All-in-one', items: ['Instagram', 'Facebook', 'YouTube'], note: 'One plan. One chat. You just approve.' },
+      },
+      { t: 'h2', text: 'What do you get in one plan?' },
+      { t: 'p', text: 'Three things every growing brand needs: [videos people stop for](/services/reels-production), posts that go out on time on [Instagram and Facebook](/services/instagram-marketing) and [YouTube](/services/youtube-management), and [an automatic DM reply](/automation/instagram-comment-to-dm) for everyone who asks.' },
+      {
+        t: 'flow',
+        label: 'What social media management includes',
+        steps: [
+          { title: 'We make it', text: 'Ideas, scripts, shoot planning and editing. Reels, graphic posts and Stories.' },
+          { title: 'We post it', text: 'Instagram, Facebook and YouTube, from one calendar you approve.' },
+          { title: 'We answer it', text: 'Comment-to-DM sends your details the moment someone asks.' },
+        ],
+      },
+      { t: 'h2', text: 'What happens when someone comments “price?” at 11 PM?' },
+      { t: 'p', text: 'They get your answer in their DM, while they still want it. That comment is someone ready to buy. Left until morning, they may have asked the next page too. Instagram allows **one private message per comment, within 7 days**, [Meta for Developers](https://developers.facebook.com/docs/instagram-platform/private-replies/) so it pays to be ready.' },
+      {
+        t: 'dmflow',
+        label: 'A comment becomes a conversation',
+        account: 'yourbrand',
+        caption: 'New collection is here ✨ Comment PRICE for details',
+        commenter: 'riya.k',
+        comment: 'PRICE 😍',
+        dm: 'Hi Riya! Here are the details and the order link 👇',
+        button: 'See details',
+        steps: [
+          { title: 'They ask', text: 'A comment lands under your Reel, at any hour.' },
+          { title: 'They get a reply', text: 'Your message reaches their DM by itself.' },
+          { title: 'You get the chance', text: 'They open your page, WhatsApp or price list while they’re interested.' },
+        ],
+      },
+      { t: 'h2', text: 'Separate services or all-in-one: what changes?' },
+      {
+        t: 'table',
+        caption: 'Hiring separately compared with one all-in-one team',
+        head: ['', 'Separate people', 'All-in-one team'],
+        rows: [
+          ['Ideas and scripts', 'You brief a writer', 'Written for your brand, sent for your yes'],
+          ['Shoot and editing', 'Two people, two timelines', 'Planned together, edited by the same team'],
+          ['Posting', 'You remember, or you don’t', 'Scheduled on all three platforms'],
+          ['Comments and DMs', 'Whenever you’re free', 'Comment-to-DM replies day and night'],
+          ['Your time', 'Chasing everyone', 'Approving the plan'],
+        ],
+        highlight: 2,
+      },
+      { t: 'h2', text: 'Is this right for your brand?' },
+      {
+        t: 'verdict',
+        sides: [
+          { label: 'Yes', tone: 'good', title: 'You want it handled', points: ['You have something good to sell, and no time to post it.', 'People message you, and some wait too long.', 'You want one team that answers for all of it.'] },
+          { label: 'Not yet', tone: 'bad', title: 'We’d say no if', points: ['You want a guaranteed number of followers. Nobody honest can promise one.', 'You need just one post for one occasion.'] },
+        ],
+      },
+      { t: 'p', text: 'Want proof first? See [our client results, with dates](/case-studies), or use our [10 checks before you choose any agency](/guides/choose-social-media-agency), us included.' },
+      { t: 'h2', text: 'How do you start?' },
+      {
+        t: 'flow',
+        label: 'How to start',
+        steps: [
+          { title: 'Leave your number', text: 'Just your name and mobile. We usually call within a few hours, during business hours.' },
+          { title: 'Tell us your goal', text: 'We look at your page and suggest a plan made for your brand.' },
+          { title: 'Say yes', text: 'Your plan is ready to read in the Studio. We start when you accept it.' },
+        ],
+      },
+      {
+        t: 'cta',
+        variant: 'end',
+        title: 'Your brand deserves to be seen. Let’s get it handled.',
+        text: 'Create your account in the Social ScaleX Studio, choose Social Media Management, and your plan comes to you there. Nothing to pay until you accept it.',
+        points: ['One team for everything', 'You approve what goes out', 'Your accounts stay yours', 'Free first call'],
+        button: 'Start in the Studio',
+        href: STUDIO_START_URL,
+        whatsapp: 'Hi Social ScaleX, I want social media management for my business.',
+      },
+    ],
+    faqs: [
+      { q: 'What does social media management include?', a: 'With us it includes ideas and scripts, shoot planning, video editing, graphic posts, posting on Instagram, Facebook and YouTube, and Comment-to-DM replies. Paid ads are separate, and the ad budget always goes from your own account.' },
+      { q: 'Do I need to shoot the videos myself?', a: 'You can, or we can. Many brands film short clips on a phone using our script and we edit them. In Delhi NCR our team can also come and shoot. We agree on this in your plan before we start.' },
+      { q: 'Will you need my Instagram password?', a: 'No. Your accounts stay in your name. You give our team access through Meta’s own partner settings and can remove it at any time. [Meta Business Help](https://www.facebook.com/business/help/1717412048538897)' },
+      { q: 'How soon will I see results?', a: 'Replies to comments improve as soon as Comment-to-DM is on. Reach and followers take longer and depend on your content, so we don’t promise a number. You can follow the real figures in your own Insights.' },
+      { q: 'Do you work outside Delhi NCR?', a: 'Yes. Scripts, editing, posting, replies and reports run online, so we work with brands across India. Shoots by our own team are in Delhi NCR.' },
+    ],
+    sources: [S.privateReplies, S.mPartners, S.igTerms],
+    services: ['instagram-marketing', 'reels-production', 'youtube-management'],
+  },
   {
     slug: 'instagram-auto-dm-cost',
     title: 'The Comments You Never Answered Cost More Than ₹99',
@@ -1117,9 +1235,9 @@ export const GUIDES: Guide[] = [
         items: [
           { name: 'Coaching centres', idea: 'One common maths mistake, fixed in under a minute', hook: 'Half the class writes (a + b)² = a² + b². Here’s why it’s wrong.', visuals: 'An animated square splitting into four parts, then the numbers check.', audience: 'Class 9 and 10 students, and their parents', cta: 'Comment NOTES for 10 practice questions' },
           { name: 'Schools and institutes', idea: 'Career paths after Class 12 science', hook: 'Finished PCM? Engineering isn’t your only door.', visuals: 'AI images of each career with its entrance exam written underneath.', audience: 'Class 11 and 12 students and parents choosing a course', cta: 'Comment CAREER for the full list' },
-          { name: 'Digital agencies', idea: 'Why a website gets visits but no enquiries', hook: '500 visitors and zero calls? Check these three things.', visuals: 'A simple website mock-up with arrows on the phone number, form and offer.', audience: 'Small business owners who already have a website', cta: 'Comment AUDIT for a free checklist' },
+          { name: 'Digital agencies', idea: 'Why a website gets visits but no enquiries', hook: '500 visitors and zero calls? Check these three things.', visuals: 'A simple website mock-up with arrows on the phone number, form and offer.', audience: 'Business owners who already have a website', cta: 'Comment AUDIT for a free checklist' },
           { name: 'Consultants', idea: 'One tax or finance choice explained simply', hook: 'Old or new tax regime? Ask yourself two questions first.', visuals: 'Two cards side by side, each question appearing in turn.', audience: 'Salaried professionals at tax-filing time', cta: 'Comment TAX and we’ll send a booking link' },
-          { name: 'IT companies', idea: 'What phishing looks like, using one fake email', hook: 'This email looks real. Can you spot the three clues?', visuals: 'An AI-made sample email with each warning sign highlighted in turn.', audience: 'Office teams and small business owners', cta: 'Comment SAFE for a staff checklist' },
+          { name: 'IT companies', idea: 'What phishing looks like, using one fake email', hook: 'This email looks real. Can you spot the three clues?', visuals: 'An AI-made sample email with each warning sign highlighted in turn.', audience: 'Office teams and business owners', cta: 'Comment SAFE for a staff checklist' },
         ],
         note: 'Sample ideas written for this guide. Check any rule-based topic, such as tax, against the current official source before posting.',
       },
@@ -1699,6 +1817,16 @@ export const GUIDES: Guide[] = [
         text: 'Since August 2025, Reel insights can show when viewers tapped like, down to the second. The peak tells you which moment worked; open the next Reel with something like it. [Republic World, 5 Aug 2025](https://www.republicworld.com/tech/new-instagram-feature-lets-creators-see-exactly-when-viewers-like-their-reels)',
       },
 
+      {
+        t: 'cta',
+        variant: 'mid',
+        title: 'Too busy to check all this yourself?',
+        text: 'Scripts, editing, posting and replies for Instagram, Facebook and YouTube, from one team.',
+        points: ['You approve everything', 'Your account stays yours', 'Free first call'],
+        button: 'See how it works',
+        href: '/guides/social-media-management',
+        whatsapp: 'Hi Social ScaleX, I want social media management for my business.',
+      },
       { t: 'h2', text: 'Minutes 7–9: Compare fairly before you panic' },
       {
         t: 'ul',
@@ -2255,6 +2383,16 @@ export const GUIDES: Guide[] = [
           '**Check Account Status** in settings. If you are not eligible for recommendations, fix that first. [Account Status](https://help.instagram.com/653964212890722)',
         ],
       },
+      {
+        t: 'cta',
+        variant: 'mid',
+        title: 'Rather have a team do all this for you?',
+        text: 'Scripts, editing, posting and replies for Instagram, Facebook and YouTube, from one team.',
+        points: ['You approve everything', 'Your account stays yours', 'Free first call'],
+        button: 'See how it works',
+        href: '/guides/social-media-management',
+        whatsapp: 'Hi Social ScaleX, I want social media management for my business.',
+      },
       { t: 'h2', text: 'How to get more likes on Instagram' },
       {
         t: 'p',
@@ -2387,6 +2525,16 @@ export const GUIDES: Guide[] = [
       {
         t: 'p',
         text: 'If that happens, **none** of the account’s content is recommended to non-followers, though followers still see it. Professional accounts can check this under Account Status in settings and request a review. [Account Status](https://help.instagram.com/653964212890722)',
+      },
+      {
+        t: 'cta',
+        variant: 'mid',
+        title: 'Want this handled, start to finish?',
+        text: 'Scripts, editing, posting and replies for Instagram, Facebook and YouTube, from one team.',
+        points: ['You approve everything', 'Your account stays yours', 'Free first call'],
+        button: 'See how it works',
+        href: '/guides/social-media-management',
+        whatsapp: 'Hi Social ScaleX, I want social media management for my business.',
       },
       { t: 'h2', text: 'Metrics to watch in Insights' },
       {
@@ -2645,7 +2793,7 @@ export const GUIDES: Guide[] = [
       { t: 'h2', text: '7. Who actually does the work?' },
       {
         t: 'p',
-        text: 'Ask who will shoot, edit, write captions and run ads, and whether you can speak to them. Many agencies sell with senior people and deliver with freelancers you never meet.',
+        text: 'Ask who will shoot, edit, write captions and run ads, and whether you can speak to them. Many agencies sell with senior people and deliver with freelancers you never meet. One [all-in-one team](/guides/social-media-management) makes this simpler: one plan and one person to ask.',
       },
       { t: 'h2', text: '8. How do they handle influencer disclosure?' },
       {
@@ -2739,7 +2887,7 @@ export const GUIDES: Guide[] = [
         answer: [
           { name: 'Company A', note: 'Business websites · admin panel included · maintenance plans' },
           { name: 'Company B', note: 'Custom websites · SEO from launch' },
-          { name: 'Company C', note: 'Small business websites · WhatsApp integration' },
+          { name: 'Company C', note: 'Business websites · WhatsApp integration' },
         ],
         missing: 'Your business isn’t in the answer.',
         caption: 'Made-up example to show the idea. Real answers depend on what the customer asks and where they are.',
@@ -2897,8 +3045,8 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'diwali-social-media-plan',
-    title: 'Diwali 2026 social media plan for Delhi NCR small businesses',
-    metaTitle: 'Diwali 2026 Social Media Plan for Small Business',
+    title: 'Diwali 2026 social media plan for Delhi NCR brands',
+    metaTitle: 'Diwali 2026 Social Media Plan for Your Brand',
     navTitle: 'Diwali 2026 plan',
     description:
       'A dated Diwali 2026 plan for Delhi NCR shops, clinics and cafés: what to post each week, Reels ideas by business, WhatsApp and Meta ads setup, what to measure.',
@@ -3043,6 +3191,7 @@ export function blockText(b: Block): string {
     case 'replywindow': return [b.open, b.closed, ...b.rules].join(' ');
     case 'pricerace': return `${b.title} ${b.note}`;
     case 'rivals': return b.caption;
+    case 'allinone': return [b.before.title, ...b.before.items, b.before.note, b.after.title, ...b.after.items, b.after.note].join(' ');
     default: return '';
   }
 }

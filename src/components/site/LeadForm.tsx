@@ -2,30 +2,9 @@
 import React, { useId, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { CheckCircle2 } from 'lucide-react';
-import { submitEnquiry, type SubmitResult } from './submitEnquiry';
+import { submitEnquiry } from './submitEnquiry';
+import { failureText, useReady, validate, type Errors } from './leadRules';
 import { trackLead } from '@/lib/track';
-
-/** Indian mobile: 10 digits starting 6–9, optional +91 / 0 prefix, spaces or hyphens. */
-const INDIAN_MOBILE = /^(?:\+?91|0)?[6-9]\d{9}$/;
-
-type Errors = Partial<Record<'name' | 'phone', string>>;
-
-function validate(name: string, phone: string): Errors {
-  const e: Errors = {};
-  if (name.trim().length < 2) e.name = 'Please enter your name.';
-  if (!INDIAN_MOBILE.test(phone.replace(/[\s-]/g, ''))) e.phone = 'Enter a 10-digit mobile number.';
-  return e;
-}
-
-function failureText(r: Exclude<SubmitResult, { ok: true }>, phone: string): string {
-  if (r.kind === 'throttled') {
-    const mins = Math.ceil(r.retryAfterMs / 60_000);
-    return mins <= 1
-      ? `You’ve just sent us something. Give it a moment, or call ${phone}.`
-      : `You’ve sent a few already. Try again in about ${mins} minutes, or call ${phone}.`;
-  }
-  return `That didn’t send. Please call or WhatsApp ${phone} and we’ll pick it up straight away.`;
-}
 
 export function LeadForm({
   services,
@@ -41,6 +20,7 @@ export function LeadForm({
   const uid = useId();
   const pathname = usePathname();
   const [errors, setErrors] = useState<Errors>({});
+  const ready = useReady();
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
   const [sentTo, setSentTo] = useState<string | null>(null);
@@ -140,7 +120,7 @@ export function LeadForm({
       <div role="status" aria-live="polite">
         {failure ? <p className="rounded-xl bg-coral-tint px-4 py-3 text-sm text-ink">{failure}</p> : null}
       </div>
-      <button type="submit" disabled={busy} className="btn btn-primary btn-lg w-full">
+      <button type="submit" disabled={busy || !ready} className="btn btn-primary btn-lg w-full">
         {busy ? 'Sending…' : 'Book my free strategy call'}
       </button>
       <p id={f('note')} className="text-center text-xs text-ink-3">
