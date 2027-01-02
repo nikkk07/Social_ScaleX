@@ -13,6 +13,8 @@ import '@/styles/index.css';
 // Self-hosted by next/font: no third-party request before first paint.
 const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
 const fraunces = Fraunces({ subsets: ['latin'], display: 'swap', variable: '--font-fraunces' });
+// The owner's-voice lines in the guides and the phone menu. Fetched only on a page that shows one.
+const frauncesItalic = Fraunces({ subsets: ['latin'], style: 'italic', display: 'swap', preload: false, variable: '--font-fraunces-italic' });
 
 // Preview deployments must never compete with production in search.
 const indexable = process.env.VERCEL_ENV === undefined || process.env.VERCEL_ENV === 'production';
@@ -78,7 +80,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${inter.variable} ${fraunces.variable}`}>
+    <html lang="en-IN" className={`${inter.variable} ${fraunces.variable} ${frauncesItalic.variable}`}>
       <head>
         <JsonLd data={graph([organizationNode(), websiteNode(), ...personNodes()])} />
       </head>

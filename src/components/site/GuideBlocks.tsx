@@ -51,19 +51,29 @@ export function DataTable({ b }: { b: TableBlock }) {
   const [corner, ...cols] = b.head;
   return (
     <>
-      <ul className="not-prose my-8 grid gap-3 sm:hidden" aria-label={b.caption}>
-        {b.rows.map(([label, ...cells]) => (
-          <li key={label} className="rounded-card border border-line bg-surface p-4 text-sm">
-            <p className="font-semibold text-ink">{label}</p>
-            {cells.map((c, i) => (
-              <p key={cols[i]} className={`mt-1.5 ${i === b.highlight - 1 ? 'text-ink' : 'text-ink-2'}`}>
-                <span className={`font-medium ${i === b.highlight - 1 ? 'text-positive' : 'text-ink-3'}`}>{cols[i]}: </span>
-                <Rich text={c} />
-              </p>
-            ))}
-          </li>
-        ))}
-      </ul>
+      {/* Phones: two choices sit side by side under one heading row; wider tables become a labelled list. */}
+      <div className="not-prose my-8 sm:hidden">
+        {cols.length === 2 ? (
+          <div aria-hidden="true" className="grid grid-cols-2 gap-5 border-b border-ink pb-3 text-sm font-semibold">
+            {cols.map((c, i) => <span key={c} className={i === b.highlight - 1 ? 'text-coral-text' : 'text-ink-3'}>{c}</span>)}
+          </div>
+        ) : null}
+        <ul aria-label={b.caption}>
+          {b.rows.map(([label, ...cells]) => (
+            <li key={label} className="border-b border-line py-5">
+              <p className="font-display text-xl leading-snug text-ink">{label}</p>
+              <div className={cols.length === 2 ? 'mt-2 grid grid-cols-2 gap-5' : 'mt-2 space-y-3'}>
+                {cells.map((c, i) => (
+                  <p key={cols[i]} className={`text-base leading-snug ${i === b.highlight - 1 ? 'font-semibold text-ink' : 'text-ink-3'}`}>
+                    <span className={cols.length === 2 ? 'sr-only' : `mb-0.5 block text-sm font-semibold ${i === b.highlight - 1 ? 'text-coral-text' : 'text-ink-3'}`}>{cols[i]}: </span>
+                    <Rich text={c} />
+                  </p>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
       <div className="not-prose my-8 hidden overflow-x-auto rounded-card border border-line bg-surface sm:block">
         <table className="w-full min-w-[34rem] text-left text-sm">
           <caption className="sr-only">{b.caption}</caption>
@@ -115,8 +125,8 @@ export function Flow({ steps, label }: { steps: FlowStep[]; label: string }) {
 export function Callout({ tone, title, text }: { tone: 'tip' | 'warn'; title: string; text: string }) {
   const Icon = tone === 'tip' ? Lightbulb : TriangleAlert;
   return (
-    <aside className={`not-prose my-8 flex gap-4 rounded-card border-l-4 p-5 ${tone === 'tip' ? 'border-positive bg-positive/5' : 'border-coral bg-coral-tint'}`}>
-      <Icon aria-hidden="true" className={`mt-0.5 size-5 flex-none ${tone === 'tip' ? 'text-positive' : 'text-coral-text'}`} />
+    <aside className={`not-prose my-8 flex gap-4 rounded-card border-l-4 p-5 ${tone === 'tip' ? 'border-ink bg-paper-2' : 'border-coral bg-coral-tint'}`}>
+      <Icon aria-hidden="true" className={`mt-0.5 size-5 flex-none ${tone === 'tip' ? 'text-ink' : 'text-coral-text'}`} />
       <div>
         <p className="font-semibold text-ink">{title}</p>
         <p className="mt-1 text-base text-ink-2"><Rich text={text} /></p>

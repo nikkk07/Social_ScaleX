@@ -1,6 +1,6 @@
 'use client';
 import React, { useEffect, useRef } from 'react';
-import { Heart, MessageCircle, Send, Bookmark, ArrowUpRight, Check, X, Clock } from 'lucide-react';
+import { Check, X, Clock } from 'lucide-react';
 import { Rich } from '@/components/site/Rich';
 import { isPlatform, PlatformLogo } from '@/components/icons/PlatformIcons';
 import type { AllInOneBlock, DmFlowBlock, ReplyWindowBlock } from '@/lib/guides';
@@ -27,81 +27,53 @@ function usePlayInView<T extends HTMLElement>(once = false) {
   return ref;
 }
 
-/** Pointer tilt for mouse users: sets --rx/--ry on the element, at most one write per frame. */
-function useTilt<T extends HTMLElement>(max = 7) {
-  const ref = useRef<T>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !motionOk() || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    let raf = 0, x = 0, y = 0;
-    const apply = () => { raf = 0; el.style.setProperty('--ry', `${x * max}deg`); el.style.setProperty('--rx', `${-y * max}deg`); };
-    const move = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      x = (e.clientX - r.left) / r.width - 0.5; y = (e.clientY - r.top) / r.height - 0.5;
-      if (!raf) raf = requestAnimationFrame(apply);
-    };
-    const leave = () => { x = 0; y = 0; if (!raf) raf = requestAnimationFrame(apply); };
-    el.addEventListener('pointermove', move);
-    el.addEventListener('pointerleave', leave);
-    return () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); cancelAnimationFrame(raf); };
-  }, [max]);
-  return ref;
-}
+const Clock12 = ({ at, className }: { at: [string, string]; className: string }) => (
+  <p className={`font-display font-light leading-none tracking-[-0.03em] ${className}`}>{at[0]} <span className="feel text-[0.36em] tracking-normal">{at[1]}</span></p>
+);
 
-/** A phone in 3D: a keyword comment under a Reel, the DM that answers it, and the tap. */
+/** A question at night and its two endings: no reply, or the DM that answers by itself. */
 export function DmFlow({ b }: { b: DmFlowBlock }) {
-  const play = usePlayInView<HTMLElement>();
-  const tilt = useTilt<HTMLDivElement>();
+  const play = usePlayInView<HTMLElement>(true);
   return (
-    <figure ref={play} className="dmflow not-prose my-10 overflow-hidden rounded-card bg-night text-on-night shadow-lift">
-      <div className="relative grid items-center gap-8 px-5 py-8 sm:px-10 sm:py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div aria-hidden="true" className="dmflow-glow" />
-        <div ref={tilt} className="dmflow-stage relative mx-auto w-full max-w-[19rem]" role="img" aria-label={`Example: @${b.commenter} comments “${b.comment}” under a post by @${b.account}, and gets the DM “${b.dm}” with a “${b.button}” button.`}>
-          <div className="dmflow-phone">
-            <div className="dmflow-screen">
-              <div className="dmflow-reel">
-                <div className="flex items-center gap-2 px-3 pt-3 text-[0.75rem] font-semibold text-white">
-                  <span className="grid size-6 place-items-center rounded-full bg-gradient-to-br from-[#F07A5E] to-[#B8361F] text-[0.625rem]">YS</span>
-                  {b.account}
-                </div>
-                <div className="dmflow-actions">
-                  <Heart className="size-5" /><MessageCircle className="size-5" /><Send className="size-5" /><Bookmark className="size-5" />
-                </div>
-                <p className="absolute inset-x-3 bottom-6 pr-10 text-[0.75rem] leading-snug text-white/95">{b.caption}</p>
-              </div>
-              <div className="dmflow-comments">
-                <p className="text-center text-[0.6875rem] font-semibold text-ink-3">Comments</p>
-                <div className="dmflow-comment mt-2 flex items-start gap-2">
-                  <span className="mt-0.5 grid size-6 flex-none place-items-center rounded-full bg-paper-2 text-[0.625rem] font-bold text-ink-2">RK</span>
-                  <span className="text-[0.75rem] leading-snug text-ink"><b className="font-semibold">{b.commenter}</b> {b.comment}</span>
-                </div>
-              </div>
-            </div>
+    <figure ref={play} className="ends not-prose my-8">
+      <div className="overflow-hidden rounded-card">
+        <div className="relative grid gap-6 bg-night px-6 pb-8 pt-10 text-on-night sm:grid-cols-[1fr_auto] sm:items-end sm:p-10">
+          <svg viewBox="0 0 54 54" aria-hidden="true" className="absolute right-6 top-8 size-12 sm:right-10 sm:top-10"><path d="M36 6a22 22 0 1 0 12 34A19 19 0 0 1 36 6z" fill="currentColor" /></svg>
+          <div>
+            <Clock12 at={b.asked} className="text-[5.25rem] sm:text-[6.5rem] [&>span]:text-coral-on-night" />
+            <p className="mt-4 text-lg leading-snug text-on-night-2">{b.scene.map((l) => <span key={l} className="block">{l}</span>)}</p>
           </div>
-          <div className="dmflow-dm">
-            <p className="flex items-center gap-1.5 text-[0.6875rem] font-semibold text-ink-3"><Send className="size-3" /> Message from {b.account}</p>
-            <p className="mt-2 rounded-2xl rounded-tl-md bg-paper-2 px-3 py-2 text-[0.8125rem] leading-snug text-ink">{b.dm}</p>
-            <span className="dmflow-btn mt-2 flex items-center justify-center gap-1.5 rounded-xl bg-ink px-3 py-2 text-[0.8125rem] font-semibold text-paper">
-              {b.button} <ArrowUpRight className="size-3.5" />
-              <span className="dmflow-tap" />
-            </span>
+          <div className="ends-ask w-max rounded-[1.4rem] rounded-bl-[0.25rem] bg-paper px-5 py-3 text-ink">
+            <p className="font-display text-3xl leading-tight">{b.comment}</p>
+            <p className="text-sm text-ink-3">{b.from}</p>
           </div>
         </div>
-        <div className="relative">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-on-night-2">{b.label}</p>
-          <ol className="mt-5 space-y-3">
-            {b.steps.map((s, i) => (
-              <li key={s.title} className="dmflow-step flex gap-3.5 rounded-2xl p-3" style={{ '--i': i } as React.CSSProperties}>
-                <span className="grid size-8 flex-none place-items-center rounded-full bg-coral text-sm font-bold text-white" aria-hidden="true">{i + 1}</span>
-                <span>
-                  <span className="block font-semibold leading-snug text-on-night">{s.title}</span>
-                  <span className="mt-1 block text-sm leading-snug text-on-night-2">{s.text}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
+        <div className="grid grid-cols-2">
+          <div className="flex flex-col bg-paper-2 p-5 text-ink-3 sm:p-8">
+            <p className="text-sm font-semibold">{b.late.title}</p>
+            <Clock12 at={b.late.at} className="mt-3 text-[2.75rem] text-ink-2 sm:text-6xl" />
+            <p className="mb-5 mt-4 text-base leading-snug text-ink-2">{b.late.text}</p>
+            <p className="feel mt-auto border-t border-line-strong pt-4 text-xl leading-tight text-ink-2">{b.late.feel}</p>
+          </div>
+          <div className="ends-win flex flex-col bg-cta p-5 text-white sm:p-8">
+            <p className="text-sm font-semibold">{b.now.title}</p>
+            <Clock12 at={b.asked} className="mt-3 text-[2.75rem] sm:text-6xl" />
+            <p className="mb-5 mt-4 text-base font-medium leading-snug">{b.now.text}</p>
+            <p className="feel mt-auto border-t border-white/40 pt-4 text-xl leading-tight">{b.now.feel}</p>
+          </div>
         </div>
       </div>
+      <figcaption className="mt-3 text-sm text-ink-3">{b.label}</figcaption>
+      {b.steps?.length ? (
+        <ol className="mt-6 grid gap-x-8 sm:grid-cols-3">
+          {b.steps.map((s, i) => (
+            <li key={s.title} className="border-t border-line-strong py-4">
+              <p className="font-display text-xl leading-snug text-ink"><span className="mr-2 text-coral-text">{i + 1}</span>{s.title}</p>
+              <p className="mt-1 text-base text-ink-2">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      ) : null}
     </figure>
   );
 }
@@ -238,27 +210,33 @@ export function RivalsTable({ caption }: { caption: string }) {
   );
 }
 
-/** Five separate helpers flow into one team, which posts to three platforms. */
+/** The same owner, before and after: five people to chase, then one team and one tap. */
 export function AllInOne({ b }: { b: AllInOneBlock }) {
-  const play = usePlayInView<HTMLElement>();
-  const n = b.before.items.length;
   return (
-    <figure ref={play} aria-label={b.label} className="aio not-prose my-10 overflow-hidden rounded-card bg-night px-6 py-8 text-on-night shadow-lift">
-      <p className="text-center text-xs font-bold uppercase tracking-[0.14em] text-on-night-2">{b.before.title}</p>
-      <ul className="mt-4 flex flex-wrap justify-center gap-2 sm:grid sm:grid-cols-5">
-        {b.before.items.map((t) => <li key={t} className="aio-chip rounded-xl border border-dashed border-on-night/35 px-3 py-2.5 text-center text-sm leading-tight text-on-night">{t}</li>)}
-      </ul>
-      <p className="mt-3 text-center text-sm text-on-night-2">{b.before.note}</p>
-      <svg aria-hidden="true" viewBox="0 0 500 70" preserveAspectRatio="none" className="aio-lines mt-3 h-12 w-full sm:h-16">
-        {b.before.items.map((t, i) => { const x = (500 / n) * (i + 0.5); return <path key={t} d={`M${x} 0 C ${x} 42, 250 28, 250 70`} pathLength={1} style={{ animationDelay: `${i * 0.18}s` }} />; })}
-      </svg>
-      <div className="aio-core mx-auto max-w-lg rounded-2xl bg-paper px-3 py-5 sm:px-5 text-center text-ink">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-coral-text">{b.after.title}</p>
-        <p className="mt-1 font-display text-3xl leading-tight">One team</p>
-        <p className="mt-1 text-base text-ink-2">{b.after.note}</p>
-        <ul className="mt-4 flex flex-wrap justify-center gap-2 text-sm font-semibold max-sm:flex-nowrap sm:gap-3">
-          {b.after.items.map((t) => <li key={t} className="inline-flex items-center gap-2 rounded-full bg-paper-2 py-2 pl-2 pr-3 max-sm:flex-col max-sm:justify-end max-sm:gap-1 max-sm:rounded-xl max-sm:px-3 max-sm:text-xs">{isPlatform(t) ? <PlatformLogo name={t} size={20} /> : <Check className="size-3.5 text-positive" aria-hidden="true" />}{t}</li>)}
+    <figure aria-label={b.label} className="not-prose my-8 overflow-hidden rounded-card border border-line sm:grid sm:grid-cols-2">
+      <div className="flex flex-col bg-night px-6 py-8 text-on-night sm:p-8">
+        <p className="text-sm font-semibold text-coral-on-night">{b.before.title}</p>
+        <p className="mt-2 max-w-[9ch] font-display text-[2.6rem] leading-[1.04] tracking-[-0.025em]">{b.before.heading}</p>
+        <ul className="aio-list mb-6 mt-5">
+          {b.before.items.map((m, i) => (
+            <li key={m.who} style={{ '--i': i } as React.CSSProperties} className="flex items-baseline justify-between gap-3 border-t border-on-night/15 py-2.5 text-sm">
+              <span className="font-semibold">{m.who}</span><span className="text-right">{m.says}</span>
+            </li>
+          ))}
         </ul>
+        <p className="feel mt-auto text-xl">{b.before.feel}</p>
+      </div>
+      <div className="flex flex-col bg-paper px-6 py-8 text-ink sm:p-8">
+        <p className="text-sm font-semibold text-coral-text">{b.after.title}</p>
+        <p className="mt-2 font-display text-[2.6rem] leading-[1.04] tracking-[-0.025em]">{b.after.heading}</p>
+        <div className="my-6 rounded-card border border-line bg-surface p-5 sm:my-auto">
+          <p className="text-lg font-semibold">{b.after.ready}</p>
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+            {b.after.items.map((t) => <li key={t} className="inline-flex items-center gap-2 text-sm font-medium">{isPlatform(t) ? <PlatformLogo name={t} size={24} /> : null}<span className="sr-only">{t}</span></li>)}
+          </ul>
+          <p aria-hidden="true" className="mt-4 rounded-full bg-cta py-3 text-center text-base font-semibold text-white">{b.after.button}</p>
+        </div>
+        <p className="feel text-xl">{b.after.feel}</p>
       </div>
     </figure>
   );

@@ -62,9 +62,9 @@ function blockMd(b: Block): string {
     case 'checklist':
       return b.items.map((x, n) => `${n + 1}. **${x.title}**${x.time ? ` (${x.time})` : ''}: ${absLinks(x.text)}${x.points?.length ? `\n${x.points.map((pt) => `   - ${absLinks(pt)}`).join('\n')}` : ''}`).join('\n');
     case 'allinone':
-      return `${b.before.title}: ${b.before.items.join(', ')}. ${b.before.note}\n${b.after.title}: one team for ${b.after.items.join(', ')}. ${b.after.note}`;
+      return `${b.before.title}: ${b.before.heading} ${b.before.items.map((x) => `${x.who}: ${x.says}`).join(' ')}\n${b.after.title}: ${b.after.heading} ${b.after.ready} ${b.after.items.join(', ')}.`;
     case 'dmflow':
-      return `${b.label} (example). Post caption: “${b.caption}” Comment: “${b.comment}” Automatic DM: “${b.dm}” [${b.button}]\n${b.steps.map((x, n) => `${n + 1}. ${x.title}: ${x.text}`).join('\n')}`;
+      return `${b.label}\n${b.asked.join(' ')}: ${b.scene.join(' ')} “${b.comment}” (${b.from}).\n- ${b.late.title}, ${b.late.at.join(' ')}: ${b.late.text} ${b.late.feel}\n- ${b.now.title}, ${b.asked.join(' ')}: ${b.now.text} ${b.now.feel}${b.steps?.length ? '\n' + b.steps.map((s, i) => `${i + 1}. ${s.title}: ${s.text}`).join('\n') : ''}`;
     case 'replywindow':
       return `${b.label}:\n${list([b.open, b.closed, ...b.rules])}`;
     case 'pricerace':

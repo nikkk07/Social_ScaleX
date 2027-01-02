@@ -29,3 +29,21 @@ export const AUTOMATION_LINKS = AUTOMATIONS.map((a) => ({
 }));
 
 export const GOAL_LINKS = GOALS.map((g) => ({ href: `/solutions/${g.slug}`, label: g.name }));
+
+/** The services in plain groups, for the phone and computer menus. A service missing from every list lands in the last group. */
+const SERVICE_GROUPS: { title: string; hint: string; slugs: string[] }[] = [
+  { title: 'Social media', hint: 'We run it for you', slugs: ['instagram-marketing', 'youtube-management', 'social-media-strategy'] },
+  { title: 'Videos & shoots', hint: 'Shot and edited', slugs: ['reels-production', 'product-shoots'] },
+  { title: 'Ads', hint: 'Meta and Google', slugs: ['meta-ads', 'google-ads'] },
+  { title: 'Influencers & PR', hint: 'Get known', slugs: ['influencer-marketing', 'influencer-pr-management', 'digital-pr'] },
+];
+const grouped = new Set(SERVICE_GROUPS.flatMap((g) => g.slugs));
+const serviceLink = (slug: string) => SERVICE_LINKS.find((l) => l.href === `/services/${slug}`);
+export const SERVICE_MENU = SERVICE_GROUPS.map((g, i) => ({
+  title: g.title,
+  hint: g.hint,
+  links: [
+    ...g.slugs.map(serviceLink).filter((l): l is NonNullable<typeof l> => Boolean(l)),
+    ...(i === SERVICE_GROUPS.length - 1 ? SERVICE_LINKS.filter((l) => !grouped.has(l.href.split('/').pop() ?? '')) : []),
+  ],
+}));

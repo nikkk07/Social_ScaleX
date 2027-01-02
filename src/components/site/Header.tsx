@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import { Logo } from './Logo';
 import { MobileNav } from './MobileNav';
-import { AUTOMATION_LINKS, CREATOR_LINKS, GOAL_LINKS, NAV, SERVICE_LINKS } from './nav';
+import { AUTOMATION_LINKS, CREATOR_LINKS, GOAL_LINKS, NAV, SERVICE_MENU } from './nav';
+import { PLAN_99 } from '@/lib/automation';
 import { ACCOUNT_URL, PRIMARY_PHONE, WHATSAPP_URL } from '@/lib/site';
 
 export function Header() {
@@ -19,11 +20,13 @@ export function Header() {
               </Link>
               <div className="menu-panel">
                 <div className="card grid grid-cols-2 gap-1 p-3 shadow-lift">
-                  {SERVICE_LINKS.map((s) => (
-                    <Link key={s.href} href={s.href} className="rounded-xl p-3 hover:bg-paper">
-                      <span className="block font-semibold text-ink">{s.label}</span>
-                      <span className="mt-0.5 line-clamp-2 block text-xs font-normal text-ink-3">{s.outcome}</span>
-                    </Link>
+                  {SERVICE_MENU.map((g) => (
+                    <div key={g.title} className="px-3 pb-3 pt-2">
+                      <p className="border-b border-line pb-2 font-display text-xl text-ink">{g.title}</p>
+                      <ul className="mt-1">
+                        {g.links.map((s) => <li key={s.href}><Link href={s.href} className="-mx-3 block rounded-xl px-3 py-2 font-medium text-ink-2 hover:bg-paper hover:text-coral-text">{s.label}</Link></li>)}
+                      </ul>
+                    </div>
                   ))}
                   <div className="col-span-2 mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line px-3 pt-3 text-sm">
                     <span className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-3">By goal</span>
@@ -85,9 +88,11 @@ export function Header() {
           <a href={ACCOUNT_URL} rel="nofollow" className="hidden whitespace-nowrap rounded-full px-2 py-2 text-sm font-medium text-ink-2 hover:text-ink sm:inline-flex xl:px-2.5">Sign in</a>
           <Link href="/contact" className="btn btn-primary hidden whitespace-nowrap sm:inline-flex">Free strategy call</Link>
           <MobileNav
-            services={SERVICE_LINKS.map(({ href, label }) => ({ href, label }))}
-            automations={[{ href: '/automation', label: 'All automation' }, ...AUTOMATION_LINKS.map(({ href, label }) => ({ href, label }))]}
-            creators={CREATOR_LINKS.map(({ href, label }) => ({ href, label }))}
+            groups={[
+              ...SERVICE_MENU.map((g) => ({ title: g.title, hint: g.hint, links: g.links.map(({ href, label }) => ({ href, label })) })),
+              { title: 'Automation', hint: `Comment-to-DM, ₹${PLAN_99.price}`, links: [...AUTOMATION_LINKS.map(({ href, label }) => ({ href, label })), { href: '/automation', label: 'All automation' }] },
+              { title: 'For creators', hint: 'Paid briefs and jobs', links: CREATOR_LINKS.map(({ href, label }) => ({ href, label })) },
+            ]}
             nav={[...NAV]}
             phone={PRIMARY_PHONE.phone}
             phoneLabel={PRIMARY_PHONE.display}

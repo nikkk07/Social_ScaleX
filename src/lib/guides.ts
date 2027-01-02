@@ -66,20 +66,22 @@ export type Block =
 export interface AllInOneBlock {
   t: 'allinone';
   label: string;
-  before: { title: string; items: string[]; note: string };
-  after: { title: string; items: string[]; note: string };
+  before: { title: string; heading: string; items: { who: string; says: string }[]; feel: string };
+  after: { title: string; heading: string; ready: string; items: string[]; button: string; feel: string };
 }
 
 export interface DmFlowBlock {
   t: 'dmflow';
+  /** What the picture shows, in one line under it. */
   label: string;
-  account: string;
-  caption: string;
-  commenter: string;
+  /** A time on the clock: ['11:04', 'PM']. */
+  asked: [string, string];
+  scene: string[];
   comment: string;
-  dm: string;
-  button: string;
-  steps: { title: string; text: string }[];
+  from: string;
+  late: { title: string; at: [string, string]; text: string; feel: string };
+  now: { title: string; text: string; feel: string };
+  steps?: { title: string; text: string }[];
 }
 
 export interface ReplyWindowBlock {
@@ -360,8 +362,11 @@ export const GUIDES: Guide[] = [
       {
         t: 'allinone',
         label: 'Five separate people become one team, posting to three platforms',
-        before: { title: 'Paying separately', items: ['Script writer', 'Video shoot', 'Video editor', 'Someone to post', 'Someone to reply'], note: 'Five chats. Five bills. You chase everyone.' },
-        after: { title: 'All-in-one', items: ['Instagram', 'Facebook', 'YouTube'], note: 'One plan. One chat. You just approve.' },
+        before: {
+          title: 'Today', heading: 'Five people to chase.', feel: '“Who do I call first?”',
+          items: [{ who: 'Writer', says: 'Script by tomorrow?' }, { who: 'Cameraman', says: 'Which day is the shoot?' }, { who: 'Editor', says: 'Still waiting for clips' }, { who: 'Posting', says: 'What do I post today?' }, { who: 'Comments', says: 'Nobody replied yet' }],
+        },
+        after: { title: 'With us', heading: 'One team.', ready: 'Your week is ready.', items: ['Instagram', 'Facebook', 'YouTube'], button: 'Approve', feel: '“Done. Back to my business.”' },
       },
       { t: 'h2', text: 'What do you get in one plan?' },
       { t: 'p', text: 'Three things every growing brand needs: [videos people stop for](/services/reels-production), posts that go out on time on [Instagram and Facebook](/services/instagram-marketing) and [YouTube](/services/youtube-management), and [an automatic DM reply](/automation/instagram-comment-to-dm) for everyone who asks.' },
@@ -378,18 +383,13 @@ export const GUIDES: Guide[] = [
       { t: 'p', text: 'They get your answer in their DM, while they still want it. That comment is someone ready to buy. Left until morning, they may have asked the next page too. Instagram allows **one private message per comment, within 7 days**, [Meta for Developers](https://developers.facebook.com/docs/instagram-platform/private-replies/) so it pays to be ready.' },
       {
         t: 'dmflow',
-        label: 'A comment becomes a conversation',
-        account: 'yourbrand',
-        caption: 'New collection is here ✨ Comment PRICE for details',
-        commenter: 'riya.k',
-        comment: 'PRICE 😍',
-        dm: 'Hi Riya! Here are the details and the order link 👇',
-        button: 'See details',
-        steps: [
-          { title: 'They ask', text: 'A comment lands under your Reel, at any hour.' },
-          { title: 'They get a reply', text: 'Your message reaches their DM by itself.' },
-          { title: 'You get the chance', text: 'They open your page, WhatsApp or price list while they’re interested.' },
-        ],
+        label: 'One comment, two endings. An example of Comment-to-DM.',
+        asked: ['11:04', 'PM'],
+        scene: ['Your shop is closed.', 'A customer is not.'],
+        comment: 'Price?',
+        from: 'Riya, under your Reel',
+        late: { title: 'No reply', at: ['9:00', 'AM'], text: 'You see it in the morning. She may have moved on.', feel: 'A lost chance.' },
+        now: { title: 'With auto-reply', text: '“Hi Riya! Here’s the price and the order link.”', feel: 'She can order.' },
       },
       { t: 'h2', text: 'Separate services or all-in-one: what changes?' },
       {
@@ -477,13 +477,13 @@ export const GUIDES: Guide[] = [
       { t: 'p', text: 'It’s a message Instagram sends for you when someone comments a word you chose. You pick the word, like PRICE, LINK or DETAILS. You write the message once. After that, everyone who comments that word gets your message in their DMs automatically.' },
       {
         t: 'dmflow',
-        label: 'How comment-to-DM works',
-        account: 'yourshop',
-        caption: 'New stock is here ✨ Comment PRICE for the price list',
-        commenter: 'riya.k',
-        comment: 'PRICE 🙏',
-        dm: 'Hi Riya! Here’s our price list and the order link 👇',
-        button: 'See price list',
+        label: 'One comment, two endings. An example of how comment-to-DM works.',
+        asked: ['2:00', 'AM'],
+        scene: ['You’re asleep.', 'A customer isn’t.'],
+        comment: 'PRICE',
+        from: 'Riya, under your Reel',
+        late: { title: 'No reply', at: ['9:00', 'AM'], text: 'You see it in the morning. She may have moved on.', feel: 'A lost chance.' },
+        now: { title: 'With auto-reply', text: '“Hi Riya! Here’s our price list and the order link.”', feel: 'She can order.' },
         steps: [
           { title: 'They comment your word', text: 'Someone types PRICE under your post or Reel.' },
           { title: 'Your DM reaches them', text: 'Instagram delivers your message with the link, even at 2 AM.' },
@@ -3187,11 +3187,11 @@ export function blockText(b: Block): string {
     case 'dmdemo': return [b.reel, ...b.comments.map((x) => `${x.text} ${x.reply}`), b.note].join(' ');
     case 'storyboard': return b.frames.map((x) => [x.title, x.visual, x.voice].join(' ')).join(' ');
     case 'figure': return b.caption;
-    case 'dmflow': return [b.caption, b.comment, b.dm, b.button, ...b.steps.map((x) => `${x.title} ${x.text}`)].join(' ');
+    case 'dmflow': return [...b.scene, b.comment, b.from, b.late.title, b.late.text, b.late.feel, b.now.title, b.now.text, b.now.feel, b.label, ...(b.steps ?? []).map((x) => `${x.title} ${x.text}`)].join(' ');
     case 'replywindow': return [b.open, b.closed, ...b.rules].join(' ');
     case 'pricerace': return `${b.title} ${b.note}`;
     case 'rivals': return b.caption;
-    case 'allinone': return [b.before.title, ...b.before.items, b.before.note, b.after.title, ...b.after.items, b.after.note].join(' ');
+    case 'allinone': return [b.before.title, b.before.heading, ...b.before.items.map((x) => `${x.who} ${x.says}`), b.before.feel, b.after.title, b.after.heading, b.after.ready, ...b.after.items, b.after.feel].join(' ');
     default: return '';
   }
 }
