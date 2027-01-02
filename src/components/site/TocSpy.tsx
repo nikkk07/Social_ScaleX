@@ -62,7 +62,7 @@ export function TocSpy({ items }: { items: TocItem[] }) {
   }, [items]);
 
   return (
-    <ol ref={list} className="border-l border-line text-sm">
+    <ol ref={list} className="border-l border-line text-sm xl:text-base">
       {items.map((h) => {
         const on = h.id === active;
         return (
@@ -71,7 +71,7 @@ export function TocSpy({ items }: { items: TocItem[] }) {
               href={`#${h.id}`}
               aria-current={on ? 'location' : undefined}
               onClick={() => setActive(h.id)}
-              className={`-ml-px block border-l-2 py-1.5 pl-4 leading-snug transition-colors ${
+              className={`-ml-px block border-l-2 py-2 pl-4 leading-snug xl:pl-5 transition-colors ${
                 on ? 'border-coral font-semibold text-ink' : 'border-transparent text-ink-3 hover:text-ink'
               }`}
             >

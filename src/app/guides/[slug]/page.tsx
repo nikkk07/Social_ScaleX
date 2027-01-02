@@ -14,6 +14,7 @@ import { CompareTable, OfferBox } from '@/components/site/Offer';
 import { Callout, ChatExample, Checklist, DataTable, Flow, GuideCta, Plans, SourceMap, Stats, Storyboard, Verdict } from '@/components/site/GuideBlocks';
 import { DmDemo, UseCases, Workflow } from '@/components/site/GuideInteractive';
 import { AllInOne, DmFlow, PriceRace, ReplyWindow, RivalsTable } from '@/components/site/GuideVisuals';
+import { PLATFORM_LOGOS, PlatformLogo } from '@/components/icons/PlatformIcons';
 import { QuickForm } from '@/components/site/QuickForm';
 import { Check } from 'lucide-react';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -100,7 +101,7 @@ function BlockView({ b }: { b: Block }) {
     case 'figure':
       return (
         <figure className={`not-prose my-10 ${b.portrait ? 'mx-auto max-w-[16rem]' : ''}`}>
-          <GuideImage img={b.img} sizes={b.portrait ? '16rem' : '(min-width: 1024px) 42rem, calc(100vw - 2rem)'} className="h-auto w-full rounded-card border border-line" />
+          <GuideImage img={b.img} sizes={b.portrait ? '16rem' : '(min-width: 1024px) 48rem, calc(100vw - 2rem)'} className="h-auto w-full rounded-card border border-line" />
           <figcaption className="mt-2 text-xs text-ink-3">{b.caption}</figcaption>
         </figure>
       );
@@ -126,6 +127,7 @@ export default async function GuidePage({ params }: Props) {
   const words = guideWordCount(g);
   const person = g.authorIndex !== undefined ? CONTACTS[g.authorIndex] : undefined;
   const toc: TocItem[] = [
+    { id: 'short-answer', text: 'The short answer' },
     ...g.blocks.filter((b): b is Extract<Block, { t: 'h2' }> => b.t === 'h2').map((b) => ({ id: anchor(b.text), text: b.text })),
     ...(g.faqs?.length ? [{ id: 'faq', text: 'FAQ' }] : []),
     { id: 'sources', text: 'Sources' },
@@ -147,17 +149,21 @@ export default async function GuidePage({ params }: Props) {
       />
       <SiteShell callHref={g.quick ? '#start' : undefined}>
         <article>
-          <header className="border-b border-line">
-            <div className="wrap grid max-w-content grid-cols-1 pb-12 pt-8 lg:max-w-wide lg:grid-cols-[14rem_minmax(0,42rem)] lg:justify-center lg:gap-16">
-              <div className="lg:col-start-2">
+          {/* One grid for the whole guide: the headline stands alone across the top, the menu starts below it beside the short
+              answer and follows the reader; its column grows with the screen, so the left edge meets the logo and the right edge meets the header button. */}
+          <div className="wrap grid max-w-content grid-cols-1 lg:max-w-wide lg:grid-cols-[clamp(13rem,20vw,18rem)_minmax(0,1fr)] lg:gap-x-12 xl:gap-x-20">
+          <header className="min-w-0 pt-8 lg:col-span-2 lg:row-start-1 lg:border-b lg:border-line lg:pb-10">
               <Breadcrumbs crumbs={crumbs} />
               <p className={g.quick ? 'eyebrow mt-5 sm:mt-10' : 'eyebrow mt-10'}>{g.quick ? g.quick.service : 'Guide'}</p>
               <h1 className={`${g.quick ? 'mt-3 text-4xl sm:mt-4 sm:text-5xl' : 'mt-4 text-5xl'} text-ink`}>{g.title}</h1>
               <p className={`${g.quick ? 'mt-3 sm:mt-5' : 'mt-5'} text-sm text-ink-3`}>
                 By {person ? <Link href={`/about#founder-${(g.authorIndex ?? 0) + 1}`} className="font-medium text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink">{person.name}</Link> : g.author}{person ? `, ${g.authorRole ?? person.role}, Social ScaleX` : ''} · Updated <time dateTime={g.updated}>{fmt(g.updated)}</time> · {Math.max(1, Math.round(words / 220))} min read
               </p>
-              <div className={`${g.quick ? 'mt-5 p-5 sm:mt-8 sm:p-6' : 'mt-8 p-6'} rounded-card border-l-4 border-coral bg-surface ring-1 ring-line`}>
-                <p className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink-3">The short answer</p>
+          </header>
+
+          <div className={`min-w-0 border-b border-line pb-12 lg:col-start-2 lg:row-start-2 lg:pt-10 ${g.quick ? 'pt-5 sm:pt-8' : 'pt-8'}`}>
+              <div className={`${g.quick ? 'p-5 sm:p-6' : 'p-6'} rounded-card border-l-4 border-coral bg-surface ring-1 ring-line`}>
+                <p id="short-answer" className="scroll-mt-28 font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink-3">The short answer</p>
                 <p className={`mt-2 text-ink ${g.quick ? 'text-base sm:text-lg' : 'text-lg'}`}>{g.summary}</p>
                 {g.keyPoints?.length ? (
                   <ul className="mt-4 space-y-2 border-t border-line pt-4">
@@ -170,24 +176,27 @@ export default async function GuidePage({ params }: Props) {
                   </ul>
                 ) : null}
               </div>
+              {g.quick ? (
+                <ul aria-label="Platforms we run for you" className="mt-5 flex flex-wrap gap-x-4 gap-y-3 sm:gap-x-9">
+                  {PLATFORM_LOGOS.map((n) => <li key={n} className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink sm:gap-2.5 sm:text-base [&>:first-child]:size-7 sm:[&>:first-child]:size-9"><PlatformLogo name={n} size={34} />{n}</li>)}
+                </ul>
+              ) : null}
               {g.quick ? <QuickForm q={g.quick} /> : null}
               {g.hero ? (
-                <GuideImage img={g.hero} priority sizes="(min-width: 1024px) 42rem, calc(100vw - 2rem)" className="mt-8 h-auto w-full rounded-card border border-line" />
+                <GuideImage img={g.hero} priority sizes="(min-width: 1024px) 48rem, calc(100vw - 2rem)" className="mt-8 h-auto w-full rounded-card border border-line" />
               ) : null}
-              </div>
-            </div>
-          </header>
+          </div>
 
-          <div className="wrap grid max-w-content grid-cols-1 gap-10 py-12 lg:max-w-wide lg:grid-cols-[14rem_minmax(0,42rem)] lg:justify-center lg:gap-16">
-            <nav aria-label="On this page" className="hidden lg:block">
-              <div className="sticky top-24">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-3">On this page</p>
+            <nav aria-label="On this page" className="hidden pb-12 pt-10 lg:col-start-1 lg:row-span-2 lg:row-start-2 lg:block">
+              <div className="sticky top-28">
+                <p className="text-sm font-semibold uppercase tracking-[0.12em] text-ink-3">On this page</p>
                 <div className="relative mt-4 max-h-[calc(100vh-10rem)] overflow-y-auto overscroll-contain pr-1">
                   <TocSpy items={toc} />
                 </div>
               </div>
             </nav>
-            <details className="rounded-card border border-line bg-surface px-5 py-4 lg:hidden">
+            <div className="min-w-0 py-12 lg:col-start-2 lg:row-start-3">
+            <details className="mb-10 rounded-card border border-line bg-surface px-5 py-4 lg:hidden">
               <summary className="cursor-pointer text-sm font-semibold text-ink">On this page</summary>
               <ol className="mt-3 space-y-2 text-sm">
                 {toc.map((h) => (
@@ -212,6 +221,7 @@ export default async function GuidePage({ params }: Props) {
                 ))}
               </ol>
               <p className="text-sm text-ink-3">Sources checked on {fmt(g.updated)}. Platform rules change; if something here is out of date, tell us and we’ll fix it.</p>
+            </div>
             </div>
           </div>
         </article>
