@@ -186,7 +186,7 @@ export const SERVICES: Service[] = [
       },
       proof: {
         q: 'Whose Reels have we made?',
-        a: 'PraGo Outdoors, AC Delhi Vlogs and Subh Journey. PraGo grew from about 4.4K Instagram followers when we started on 10 October 2025 to 45.5K on 2 January 2027, and passed 6M views in 30 days on 19 November 2026. Between July 2026 and January 2027, AC Delhi Vlogs grew from 336K to 351K Instagram followers and Subh Journey from 15.9K to 26.5K.',
+        a: 'PraGo Outdoors, AC Delhi Vlogs and Subh Journey. PraGo grew from about 4.4K Instagram followers when we started on 10 October 2025 to 45.5K on 2 January 2027, and passed 6M views in 30 days on 19 November 2026. AC Delhi Vlogs reached 358K Instagram followers on 30 September 2026, and Subh Journey grew from 15.9K in July 2026 to 26.5K on 2 January 2027.',
       },
       faq: 'Questions about Reels and short video production',
     },
@@ -567,7 +567,7 @@ export const SERVICES: Service[] = [
       },
       proof: {
         q: 'Which creators do we manage?',
-        a: 'AC Delhi Vlogs, Subh Journey and Journey Without Visa. Between July 2026 and January 2027, AC Delhi Vlogs grew from 336K to 351K Instagram followers and Subh Journey from 15.9K to 26.5K. Journey Without Visa grew from 22.1K to 26K YouTube subscribers between July and September 2026.',
+        a: 'AC Delhi Vlogs, Subh Journey and Journey Without Visa. Between July and September 2026, AC Delhi Vlogs grew from 336K to 358K Instagram followers and Journey Without Visa from 22.1K to 26K YouTube subscribers. Subh Journey grew from 15.9K Instagram followers in July 2026 to 26.5K on 2 January 2027.',
       },
       faq: 'Questions about influencer and creator management',
     },
@@ -789,7 +789,7 @@ export const SERVICES: Service[] = [
       },
       proof: {
         q: 'Which accounts do we plan and report for?',
-        a: 'AC Delhi Vlogs, Subh Journey and Journey Without Visa. On 2 January 2027, AC Delhi Vlogs had 351K Instagram followers and Subh Journey 26.5K, up from 336K and 15.9K on 1 July 2026. Journey Without Visa had 26K YouTube subscribers on 30 September 2026, up from 22.1K on 1 July. Every number comes from the creators’ own dashboards.',
+        a: 'AC Delhi Vlogs, Subh Journey and Journey Without Visa. Between 1 July and 30 September 2026, AC Delhi Vlogs went from 336K to 358K Instagram followers and Journey Without Visa from 22.1K to 26K YouTube subscribers. Subh Journey went from 15.9K Instagram followers on 1 July 2026 to 26.5K on 2 January 2027. Every number comes from the creators’ own dashboards.',
       },
       faq: 'Questions about social media audits and reporting',
     },
@@ -1042,14 +1042,13 @@ export const PORTFOLIO: PortfolioItem[] = [
     description:
       'Creator covering events, places, travel and adventure across Delhi NCR. The largest account we work on.',
     detail:
-      'Content strategy, shooting and editing for Instagram and YouTube at once. Reels bring the reach and the channel holds the watch time, so each shoot is planned for both. Between July 2026 and January 2027 the account added 15K Instagram followers, and by 30 September 2026 it had crossed 100K YouTube subscribers.',
-    asOf: '2027-01-02',
+      'Content strategy, shooting and editing for Instagram and YouTube at once. Reels bring the reach and the channel holds the watch time, so each shoot is planned for both. Between July and September 2026 the account added 22K Instagram followers and crossed 100K YouTube subscribers.',
     metrics: [
-      { value: '351K', label: 'Instagram followers' },
-      { value: '101K', label: 'YouTube subscribers (30 Sep 2026)' },
+      { value: '358K', label: 'Instagram followers' },
+      { value: '101K', label: 'YouTube subscribers' },
     ],
     growth: [
-      { label: 'Instagram followers', from: 336_000, to: 351_000, fromText: '336K', toText: '351K', period: 'Jul 2026 → Jan 2027' },
+      { label: 'Instagram followers', from: 336_000, to: 358_000, fromText: '336K', toText: '358K', period: JUL },
       { label: 'YouTube subscribers', from: 96_600, to: 101_000, fromText: '96.6K', toText: '101K', period: JUL },
     ],
     services: ['social-media-strategy', 'reels-production', 'youtube-management', 'influencer-pr-management'],
@@ -1057,7 +1056,7 @@ export const PORTFOLIO: PortfolioItem[] = [
       start: 'On 1 July 2026 the creator had 336K Instagram followers and 96.6K YouTube subscribers.',
       job: 'Grow one creator on Instagram and YouTube at the same time.',
       did: ['We plan the content strategy.', 'We plan every shoot for both platforms: Reels bring the reach, YouTube holds the watch time.', 'We shoot and edit the videos.'],
-      outcome: 'On 2 January 2027 the creator had 351K Instagram followers. On 30 September 2026 the channel had 101K YouTube subscribers.',
+      outcome: 'On 30 September 2026 the creator had 358K Instagram followers and 101K YouTube subscribers.',
     },
   },
   {
@@ -1151,12 +1150,12 @@ export const PORTFOLIO: PortfolioItem[] = [
 export const RESULTS_LATEST: string = PORTFOLIO.reduce((d, p) => (p.asOf && p.asOf > d ? p.asOf : d), RESULTS_AS_OF);
 
 export const PORTFOLIO_NOTE =
-  'From each client’s own Instagram or YouTube analytics, published with permission. Instagram followers for PraGo Outdoors, Saini Telecom, AC Delhi Vlogs and Subh Journey: 2 Jan 2027. PraGo and Saini views: 19 Nov 2026. Everything else: 30 Sep 2026. Follower counts checked against the public profiles.';
+  'From each client’s own Instagram or YouTube analytics, published with permission. Instagram followers for PraGo Outdoors, Saini Telecom and Subh Journey: 2 Jan 2027. PraGo and Saini views: 19 Nov 2026. Everything else: 30 Sep 2026. Follower counts checked against the public profiles.';
 
 /**
  * Headline figures, each traceable to PORTFOLIO:
  *  - 11M+  = PraGo 6M+ + Saini Telecom 5.5M+ views, each account's last 30 days on 19 Nov 2026 = 11.5M, rounded down.
- *  - 580K+ = active accounts: 45.5 + 20 + 351 + 101 + 26.5 + 12 + 26 = 582K.
+ *  - 580K+ = active accounts: 45.5 + 20 + 351 (public count, 2 Jan 2027) + 101 + 26.5 + 12 + 26 = 582K.
  *  - 50× = Saini Telecom, 400 → 20,000 followers, 21 May 2026 → 2 Jan 2027.
  */
 export const STATS: Metric[] = [
@@ -1177,11 +1176,11 @@ export const RESULTS_FAQS: Faq[] = [
   },
   {
     q: 'Where do these numbers come from?',
-    a: 'From each client’s own Instagram professional dashboard or YouTube Studio, shared with permission. Instagram followers for PraGo Outdoors, Saini Telecom, AC Delhi Vlogs and Subh Journey are from 2 January 2027, PraGo and Saini views from 19 November 2026, and everything else from 30 September 2026. Follower and subscriber counts were checked against the public profiles. The “before” figures are the follower count when we started with an account, or the ones this site published on 1 July 2026.',
+    a: 'From each client’s own Instagram professional dashboard or YouTube Studio, shared with permission. Instagram followers for PraGo Outdoors, Saini Telecom and Subh Journey are from 2 January 2027, PraGo and Saini views from 19 November 2026, and everything else from 30 September 2026. Follower and subscriber counts were checked against the public profiles. The “before” figures are the follower count when we started with an account, or the ones this site published on 1 July 2026.',
   },
   {
     q: 'Do you work with influencers and content creators?',
-    a: 'Yes. For AC Delhi Vlogs, Subh Journey and Journey Without Visa we handle content strategy, shooting and editing for Instagram and YouTube. AC Delhi Vlogs has 351K Instagram followers and 101K YouTube subscribers.',
+    a: 'Yes. For AC Delhi Vlogs, Subh Journey and Journey Without Visa we handle content strategy, shooting and editing for Instagram and YouTube. On 30 September 2026, AC Delhi Vlogs had 358K Instagram followers and 101K YouTube subscribers.',
   },
 ];
 
@@ -1350,7 +1349,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'Which platforms do you manage?',
-    a: 'Instagram, Facebook and YouTube for content and page management, plus paid campaigns on Meta and Google Ads. We deliberately don’t spread across ten platforms. One Instagram account we work on has 351K followers, and one YouTube channel has 101K subscribers.',
+    a: 'Instagram, Facebook and YouTube for content and page management, plus paid campaigns on Meta and Google Ads. We deliberately don’t spread across ten platforms. On 30 September 2026, one creator we work with had 358K Instagram followers and 101K YouTube subscribers.',
   },
   {
     q: 'How long until we see real growth?',
