@@ -264,6 +264,16 @@
   .prose-site li:not(.not-prose *)::marker { color: var(--color-coral); }
   .prose-site strong:not(.not-prose *) { color: var(--color-ink); font-weight: 600; }
   .prose-site a:not(.not-prose *) { color: var(--color-coral-text); text-decoration: underline; text-underline-offset: 0.2em; }
+  /* Guide spacing: only 4, 8, 16, 24, 32, 48, 64 and 96 px. Small text gaps 16, cards and figures 32, new sections 48 (64 on a computer). */
+  .guide-grid .prose-site > * { margin-block: 0 !important; }
+  .guide-grid .prose-site > * + * { margin-top: 32px !important; }
+  .guide-grid .prose-site > :is(p, ul, ol):not(.not-prose) + :is(p, ul, ol):not(.not-prose), .guide-grid .prose-site > h2 + :is(p, ul, ol):not(.not-prose) { margin-top: 16px !important; }
+  .guide-grid .prose-site > h2 + .not-prose { margin-top: 24px !important; }
+  .guide-grid .prose-site > * + h2 { margin-top: 48px !important; }
+  @media (min-width: 64rem) { .guide-grid .prose-site > * + h2 { margin-top: 64px !important; } }
+  /* The small links above the headline look the same but have a 44 px tap area. */
+  .guide-grid nav[aria-label='Breadcrumb'] a { position: relative; }
+  .guide-grid nav[aria-label='Breadcrumb'] a::after { content: ''; position: absolute; inset: -10px -4px; }
   /* Inline links inside guide cards, tables and callouts (outside the prose styles). */
   .rich-link { color: var(--color-coral-text); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 0.2em; }
   .rich-link:hover { text-decoration-color: currentColor; }

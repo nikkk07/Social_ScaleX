@@ -39,7 +39,7 @@ export function QuickForm({ q }: { q: { title: string; button: string; service: 
     </div>
   );
   return (
-    <section id="start" aria-labelledby={`${uid}-t`} className="relative mt-6 scroll-mt-24 rounded-card bg-coral-tint p-5 ring-1 ring-coral/30 sm:p-6">
+    <section id="start" aria-labelledby={`${uid}-t`} className="relative mt-6 scroll-mt-24 rounded-card bg-coral-tint p-6 ring-1 ring-coral/30">
       {sent ? (
         <div role="status" className="flex gap-3">
           <CheckCircle2 className="mt-1 size-7 flex-none text-positive" aria-hidden="true" />

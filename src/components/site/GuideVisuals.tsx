@@ -243,7 +243,7 @@ export function AllInOne({ b }: { b: AllInOneBlock }) {
   const play = usePlayInView<HTMLElement>();
   const n = b.before.items.length;
   return (
-    <figure ref={play} aria-label={b.label} className="aio not-prose my-10 overflow-hidden rounded-card bg-night px-5 py-8 text-on-night shadow-lift sm:px-9 sm:py-10">
+    <figure ref={play} aria-label={b.label} className="aio not-prose my-10 overflow-hidden rounded-card bg-night px-6 py-8 text-on-night shadow-lift">
       <p className="text-center text-xs font-bold uppercase tracking-[0.14em] text-on-night-2">{b.before.title}</p>
       <ul className="mt-4 flex flex-wrap justify-center gap-2 sm:grid sm:grid-cols-5">
         {b.before.items.map((t) => <li key={t} className="aio-chip rounded-xl border border-dashed border-on-night/35 px-3 py-2.5 text-center text-sm leading-tight text-on-night">{t}</li>)}
@@ -256,8 +256,8 @@ export function AllInOne({ b }: { b: AllInOneBlock }) {
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-coral-text">{b.after.title}</p>
         <p className="mt-1 font-display text-3xl leading-tight">One team</p>
         <p className="mt-1 text-base text-ink-2">{b.after.note}</p>
-        <ul className="mt-4 flex flex-wrap justify-center gap-1.5 text-sm font-semibold sm:gap-2.5">
-          {b.after.items.map((t) => <li key={t} className="inline-flex items-center gap-1.5 rounded-full bg-paper-2 py-1.5 pl-2 pr-2.5 sm:gap-2 sm:pl-2.5 sm:pr-3.5">{isPlatform(t) ? <PlatformLogo name={t} size={20} /> : <Check className="size-3.5 text-positive" aria-hidden="true" />}{t}</li>)}
+        <ul className="mt-4 flex flex-wrap justify-center gap-2 text-sm font-semibold max-sm:flex-nowrap sm:gap-3">
+          {b.after.items.map((t) => <li key={t} className="inline-flex items-center gap-2 rounded-full bg-paper-2 py-2 pl-2 pr-3 max-sm:flex-col max-sm:justify-end max-sm:gap-1 max-sm:rounded-xl max-sm:px-3 max-sm:text-xs">{isPlatform(t) ? <PlatformLogo name={t} size={20} /> : <Check className="size-3.5 text-positive" aria-hidden="true" />}{t}</li>)}
         </ul>
       </div>
     </figure>

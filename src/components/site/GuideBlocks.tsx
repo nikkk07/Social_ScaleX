@@ -94,14 +94,16 @@ export function DataTable({ b }: { b: TableBlock }) {
 /** A numbered journey: vertical on phones, a row of steps on wide screens. */
 export function Flow({ steps, label }: { steps: FlowStep[]; label: string }) {
   return (
-    <ol aria-label={label} className="not-prose my-8 grid gap-3 sm:grid-cols-[repeat(auto-fit,minmax(0,1fr))]">
+    <ol aria-label={label} className="not-prose my-8 grid gap-4 sm:grid-cols-[repeat(auto-fit,minmax(0,1fr))]">
       {steps.map((s, i) => (
-        <li key={s.title} className="relative rounded-card border border-line bg-surface p-4">
+        <li key={s.title} className="relative grid grid-cols-[2rem_minmax(0,1fr)] gap-x-4 rounded-card border border-line bg-surface p-6 sm:block">
           <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-coral-tint font-display text-lg text-coral-text">{i + 1}</span>
-          <p className="mt-3 font-semibold leading-snug text-ink">{s.title}</p>
-          <p className="mt-1 text-sm text-ink-2">{s.text}</p>
+          <div>
+            <p className="font-semibold leading-8 text-ink sm:mt-4 sm:leading-snug">{s.title}</p>
+            <p className="mt-1 text-base text-ink-2 sm:mt-2">{s.text}</p>
+          </div>
           {i < steps.length - 1 ? (
-            <ArrowRight aria-hidden="true" className="absolute -right-3 top-1/2 z-10 hidden size-5 -translate-y-1/2 rounded-full bg-paper text-coral-text sm:block" />
+            <ArrowRight aria-hidden="true" className="absolute -right-[1.125rem] top-1/2 z-10 hidden size-5 -translate-y-1/2 rounded-full bg-paper text-coral-text sm:block" />
           ) : null}
         </li>
       ))}

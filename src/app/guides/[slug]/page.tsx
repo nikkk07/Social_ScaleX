@@ -16,7 +16,7 @@ import { DmDemo, UseCases, Workflow } from '@/components/site/GuideInteractive';
 import { AllInOne, DmFlow, PriceRace, ReplyWindow, RivalsTable } from '@/components/site/GuideVisuals';
 import { PLATFORM_LOGOS, PlatformLogo } from '@/components/icons/PlatformIcons';
 import { QuickForm } from '@/components/site/QuickForm';
-import { Check } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { GUIDES, getGuide, guideWordCount, type Block } from '@/lib/guides';
 import { getService } from '@/lib/content';
@@ -49,7 +49,7 @@ const anchor = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replac
 function BlockView({ b }: { b: Block }) {
   switch (b.t) {
     case 'h2':
-      return <h2 id={anchor(b.text)}>{b.text}</h2>;
+      return <h2 id={anchor(b.text)}>{b.text.split(/(all-in-one)/i).map((t, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{t}</span> : t))}</h2>;
     case 'p':
       return <p><Rich text={b.text} /></p>;
     case 'ul':
@@ -148,7 +148,7 @@ export default async function GuidePage({ params }: Props) {
         ] as SchemaNode[])}
       />
       <SiteShell callHref={g.quick ? '#start' : undefined}>
-        <article>
+        <article className="guide-grid">
           {/* One grid for the whole guide: the headline stands alone across the top, the menu starts below it beside the short
               answer and follows the reader; its column grows with the screen, so the left edge meets the logo and the right edge meets the header button. */}
           <div className="wrap grid max-w-content grid-cols-1 lg:max-w-wide lg:grid-cols-[clamp(13rem,20vw,18rem)_minmax(0,1fr)] lg:gap-x-12 xl:gap-x-20">
@@ -162,7 +162,7 @@ export default async function GuidePage({ params }: Props) {
           </header>
 
           <div className={`min-w-0 border-b border-line pb-12 lg:col-start-2 lg:row-start-2 lg:pt-10 ${g.quick ? 'pt-5 sm:pt-8' : 'pt-8'}`}>
-              <div className={`${g.quick ? 'p-5 sm:p-6' : 'p-6'} rounded-card border-l-4 border-coral bg-surface ring-1 ring-line`}>
+              <div className={`p-6 rounded-card border-l-4 border-coral bg-surface ring-1 ring-line`}>
                 <p id="short-answer" className="scroll-mt-28 font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink-3">The short answer</p>
                 <p className={`mt-2 text-ink ${g.quick ? 'text-base sm:text-lg' : 'text-lg'}`}>{g.summary}</p>
                 {g.keyPoints?.length ? (
@@ -196,11 +196,11 @@ export default async function GuidePage({ params }: Props) {
               </div>
             </nav>
             <div className="min-w-0 py-12 lg:col-start-2 lg:row-start-3">
-            <details className="mb-10 rounded-card border border-line bg-surface px-5 py-4 lg:hidden">
-              <summary className="cursor-pointer text-sm font-semibold text-ink">On this page</summary>
-              <ol className="mt-3 space-y-2 text-sm">
+            <details className="mb-10 rounded-card border border-line bg-surface px-6 py-2 lg:hidden">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between font-semibold text-ink [&::-webkit-details-marker]:hidden">On this page <ChevronDown className="size-5 text-ink-3" aria-hidden="true" /></summary>
+              <ol className="mt-2 text-base">
                 {toc.map((h) => (
-                  <li key={h.id}><a href={`#${h.id}`} className="text-ink-2 hover:text-ink">{h.text}</a></li>
+                  <li key={h.id}><a href={`#${h.id}`} className="flex min-h-12 items-center border-t border-line py-2 leading-snug text-ink-2 hover:text-ink">{h.text}</a></li>
                 ))}
               </ol>
             </details>
