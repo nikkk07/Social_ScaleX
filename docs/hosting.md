@@ -16,4 +16,6 @@ Rules
 - The website sends no per-visit data to the CRM (`COLLECT_ON` is Vercel-production only).
 - Website data the CRM needs (Search Console, GA4) is pulled once a day.
 - The Vercel copy of the website skips builds (`exit 0` ignore step); Cloudflare is the live one.
+- A push is live only when the site itself shows the change. The Vercel tick on GitHub means nothing (its build is skipped), and a
+  Cloudflare build can lag or fail: see Workers & Pages > social-scalex > Deployments, and push again to start a new build.
 - Build for Cloudflare locally: `npm run cf:build`; preview: `npm run cf:preview`.
