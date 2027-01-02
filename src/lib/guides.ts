@@ -774,7 +774,7 @@ export const GUIDES: Guide[] = [
         variant: 'end',
         title: 'Turn “price?” comments into orders',
         text: 'Send us your post and keyword on WhatsApp. We set up the automatic price DM on your Instagram through Meta’s official tools and keep it running.',
-        points: [`${rupees(PLAN_99.price)} a month, unlimited posts and keywords`, 'No password needed', 'Pay after it works'],
+        points: [`${rupees(PLAN_99.price)} a month, unlimited posts and keywords`, 'No password needed', 'Pay first, then we set it up'],
         button: `Set it up for ${rupees(PLAN_99.price)}/month`,
         href: '/automation/instagram-comment-to-dm',
         whatsapp: 'Hi Social ScaleX, I read your guide on selling on Instagram. I want the automatic price DM set up.',
@@ -2328,7 +2328,7 @@ export const GUIDES: Guide[] = [
       },
       {
         q: 'Can someone set up comment to DM for me?',
-        a: 'Yes. Social ScaleX sets up, tests and manages Instagram comment to DM automation for ₹99 a month: one account, unlimited posts and keywords, and you pay after it works.',
+        a: 'Yes. Social ScaleX sets up, tests and manages Instagram comment to DM automation for ₹99 a month: one account, unlimited posts and keywords. You pay for the month first, then we set it up.',
       },
     ],
     howTo: {

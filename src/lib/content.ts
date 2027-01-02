@@ -102,7 +102,7 @@ export const SERVICES: Service[] = [
       },
       proof: {
         q: 'Which Instagram accounts have we grown?',
-        a: 'Three stores, all on Instagram. Saini Telecom grew from 400 to 16.3K followers between 21 May and 3 December 2026. Big Discount Mart grew from 800 to 10.8K followers between 4 May and 14 July 2026. PraGo Outdoors grew from about 4.4K followers on 10 October 2025 to 41.2K on 3 December 2026.',
+        a: 'Three stores, all on Instagram. Saini Telecom grew from 400 to 20K followers between 21 May 2026 and 2 January 2027. Big Discount Mart grew from 800 to 10.8K followers between 4 May and 14 July 2026. PraGo Outdoors grew from about 4.4K followers on 10 October 2025 to 45.5K on 2 January 2027.',
       },
       faq: 'Questions about Instagram marketing services in Delhi',
     },
@@ -186,7 +186,7 @@ export const SERVICES: Service[] = [
       },
       proof: {
         q: 'Whose Reels have we made?',
-        a: 'PraGo Outdoors, AC Delhi Vlogs and Subh Journey. PraGo grew from about 4.4K Instagram followers when we started on 10 October 2025 to 41.2K on 3 December 2026, and passed 6M views in 30 days on 19 November 2026. AC Delhi Vlogs reached 358K Instagram followers, and Subh Journey grew from 15.9K to 25.7K.',
+        a: 'PraGo Outdoors, AC Delhi Vlogs and Subh Journey. PraGo grew from about 4.4K Instagram followers when we started on 10 October 2025 to 45.5K on 2 January 2027, and passed 6M views in 30 days on 19 November 2026. Between July 2026 and January 2027, AC Delhi Vlogs grew from 336K to 351K Instagram followers and Subh Journey from 15.9K to 26.5K.',
       },
       faq: 'Questions about Reels and short video production',
     },
@@ -567,7 +567,7 @@ export const SERVICES: Service[] = [
       },
       proof: {
         q: 'Which creators do we manage?',
-        a: 'AC Delhi Vlogs, Subh Journey and Journey Without Visa. Between July and September 2026, AC Delhi Vlogs grew from 336K to 358K Instagram followers, Subh Journey from 15.9K to 25.7K, and Journey Without Visa from 22.1K to 26K YouTube subscribers.',
+        a: 'AC Delhi Vlogs, Subh Journey and Journey Without Visa. Between July 2026 and January 2027, AC Delhi Vlogs grew from 336K to 351K Instagram followers and Subh Journey from 15.9K to 26.5K. Journey Without Visa grew from 22.1K to 26K YouTube subscribers between July and September 2026.',
       },
       faq: 'Questions about influencer and creator management',
     },
@@ -789,7 +789,7 @@ export const SERVICES: Service[] = [
       },
       proof: {
         q: 'Which accounts do we plan and report for?',
-        a: 'AC Delhi Vlogs, Subh Journey and Journey Without Visa. On 30 September 2026 they had 358K Instagram followers, 25.7K Instagram followers and 26K YouTube subscribers, up from 336K, 15.9K and 22.1K on 1 July. Every number comes from the creators’ own dashboards.',
+        a: 'AC Delhi Vlogs, Subh Journey and Journey Without Visa. On 2 January 2027, AC Delhi Vlogs had 351K Instagram followers and Subh Journey 26.5K, up from 336K and 15.9K on 1 July 2026. Journey Without Visa had 26K YouTube subscribers on 30 September 2026, up from 22.1K on 1 July. Every number comes from the creators’ own dashboards.',
       },
       faq: 'Questions about social media audits and reporting',
     },
@@ -946,21 +946,21 @@ export const PORTFOLIO: PortfolioItem[] = [
     goal: 'sales',
     status: 'Active',
     description:
-      'Delhi mobile, electronics and LED TV store. From 400 to 16.3K Instagram followers since 21 May 2026.',
+      'Delhi mobile, electronics and LED TV store. From 400 to 20K Instagram followers since 21 May 2026.',
     detail:
-      'A local store, so the job is enquiries and footfall. We took the account over at 400 followers on 21 May 2026. We run the page, shoot the phones and electronics in the store, and edit them into Reels. On 19 November 2026 it passed 5.5M views in the last 30 days, and by 3 December 2026 it had 16.3K followers.',
-    asOf: '2026-12-03',
+      'A local store, so the job is enquiries and footfall. We took the account over at 400 followers on 21 May 2026. We run the page, shoot the phones and electronics in the store, and edit them into Reels. On 19 November 2026 it passed 5.5M views in the last 30 days, and by 2 January 2027 it had 20K followers.',
+    asOf: '2027-01-02',
     metrics: [
       { value: '5.5M+', label: 'Views in 30 days (19 Nov 2026)' },
-      { value: '16.3K', label: 'Instagram followers' },
+      { value: '20K', label: 'Instagram followers' },
     ],
-    growth: [{ label: 'Followers', from: 400, to: 16_300, fromText: '400', toText: '16.3K', period: 'May → Dec 2026' }],
+    growth: [{ label: 'Followers', from: 400, to: 20_000, fromText: '400', toText: '20K', period: 'May 2026 → Jan 2027' }],
     services: ['instagram-marketing', 'reels-production', 'product-shoots'],
     story: {
       start: 'The page had 400 followers when we took it over on 21 May 2026.',
       job: 'Bring enquiries and walk-in customers to a mobile, electronics and LED TV store in Delhi.',
       did: ['We run the Instagram page day to day.', 'We shoot the phones and electronics inside the store.', 'We edit that footage into Reels.'],
-      outcome: 'On 19 November 2026 the page passed 5.5M views in the last 30 days. On 3 December 2026 it had 16.3K followers.',
+      outcome: 'On 19 November 2026 the page passed 5.5M views in the last 30 days. On 2 January 2027 it had 20K followers.',
     },
   },
   {
@@ -1006,14 +1006,14 @@ export const PORTFOLIO: PortfolioItem[] = [
     description:
       'Camping, trekking, hiking and riding gear. Instagram built to sell products, not to collect likes.',
     detail:
-      'The brief is sales, so gear is shot in use rather than on white backgrounds, and the page is built to send people to the store rather than to collect followers. Product shoots and Reels come from the same shoot days. We started on 10 October 2025, when the page had about 4.4K followers and very little reach. By 1 July 2026 it had 14K followers and 3.1M views a month; on 3 December 2026 it had 41.2K followers, after passing 6M views in 30 days on 19 November.',
-    asOf: '2026-12-03',
+      'The brief is sales, so gear is shot in use rather than on white backgrounds, and the page is built to send people to the store rather than to collect followers. Product shoots and Reels come from the same shoot days. We started on 10 October 2025, when the page had about 4.4K followers and very little reach. By 1 July 2026 it had 14K followers and 3.1M views a month; on 2 January 2027 it had 45.5K followers, after passing 6M views in 30 days on 19 November 2026.',
+    asOf: '2027-01-02',
     metrics: [
       { value: '6M+', label: 'Views in 30 days (19 Nov 2026)' },
-      { value: '41.2K', label: 'Instagram followers' },
+      { value: '45.5K', label: 'Instagram followers' },
     ],
     growth: [
-      { label: 'Followers', from: 4_400, to: 41_200, fromText: '4.4K', toText: '41.2K', period: 'Oct 2025 → Dec 2026' },
+      { label: 'Followers', from: 4_400, to: 45_500, fromText: '4.4K', toText: '45.5K', period: 'Oct 2025 → Jan 2027' },
       { label: 'Views in 30 days', from: 3_100_000, to: 6_000_000, fromText: '3.1M', toText: '6M+', period: 'Jul → Nov 2026' },
     ],
     services: ['instagram-marketing', 'reels-production', 'product-shoots'],
@@ -1021,7 +1021,7 @@ export const PORTFOLIO: PortfolioItem[] = [
       start: 'When we started on 10 October 2025, the page had about 4.4K followers and very little reach. On 1 July 2026 it had 14K followers and 3.1M views a month.',
       job: 'Sell camping, trekking and riding gear, not collect likes.',
       did: ['We shoot the gear in use, not on white backgrounds.', 'We get product shoots and Reels from the same shoot days.', 'We build the page to send people to the store.'],
-      outcome: 'On 19 November 2026 the page passed 6M views in 30 days. On 3 December 2026 it had 41.2K followers.',
+      outcome: 'On 19 November 2026 the page passed 6M views in 30 days. On 2 January 2027 it had 45.5K followers.',
     },
   },
   {
@@ -1042,13 +1042,14 @@ export const PORTFOLIO: PortfolioItem[] = [
     description:
       'Creator covering events, places, travel and adventure across Delhi NCR. The largest account we work on.',
     detail:
-      'Content strategy, shooting and editing for Instagram and YouTube at once. Reels bring the reach and the channel holds the watch time, so each shoot is planned for both. Since July the account has added 22K Instagram followers and crossed 100K YouTube subscribers.',
+      'Content strategy, shooting and editing for Instagram and YouTube at once. Reels bring the reach and the channel holds the watch time, so each shoot is planned for both. Between July 2026 and January 2027 the account added 15K Instagram followers, and by 30 September 2026 it had crossed 100K YouTube subscribers.',
+    asOf: '2027-01-02',
     metrics: [
-      { value: '358K', label: 'Instagram followers' },
-      { value: '101K', label: 'YouTube subscribers' },
+      { value: '351K', label: 'Instagram followers' },
+      { value: '101K', label: 'YouTube subscribers (30 Sep 2026)' },
     ],
     growth: [
-      { label: 'Instagram followers', from: 336_000, to: 358_000, fromText: '336K', toText: '358K', period: JUL },
+      { label: 'Instagram followers', from: 336_000, to: 351_000, fromText: '336K', toText: '351K', period: 'Jul 2026 → Jan 2027' },
       { label: 'YouTube subscribers', from: 96_600, to: 101_000, fromText: '96.6K', toText: '101K', period: JUL },
     ],
     services: ['social-media-strategy', 'reels-production', 'youtube-management', 'influencer-pr-management'],
@@ -1056,7 +1057,7 @@ export const PORTFOLIO: PortfolioItem[] = [
       start: 'On 1 July 2026 the creator had 336K Instagram followers and 96.6K YouTube subscribers.',
       job: 'Grow one creator on Instagram and YouTube at the same time.',
       did: ['We plan the content strategy.', 'We plan every shoot for both platforms: Reels bring the reach, YouTube holds the watch time.', 'We shoot and edit the videos.'],
-      outcome: 'On 30 September 2026 the creator had 358K Instagram followers and 101K YouTube subscribers.',
+      outcome: 'On 2 January 2027 the creator had 351K Instagram followers. On 30 September 2026 the channel had 101K YouTube subscribers.',
     },
   },
   {
@@ -1073,15 +1074,16 @@ export const PORTFOLIO: PortfolioItem[] = [
     status: 'Active',
     description: 'Reel creator covering travel, stories, events and Delhi NCR.',
     detail:
-      'Content strategy plus shooting and editing for Instagram Reels. The focus is Reels that travel beyond the existing audience, and it shows in the follower count: 15.9K in July, 25.7K now.',
-    metrics: [{ value: '25.7K', label: 'Instagram followers' }],
-    growth: [{ label: 'Instagram followers', from: 15_900, to: 25_700, fromText: '15.9K', toText: '25.7K', period: JUL }],
+      'Content strategy plus shooting and editing for Instagram Reels. The focus is Reels that travel beyond the existing audience, and it shows in the follower count: 15.9K in July 2026, 26.5K in January 2027.',
+    asOf: '2027-01-02',
+    metrics: [{ value: '26.5K', label: 'Instagram followers' }],
+    growth: [{ label: 'Instagram followers', from: 15_900, to: 26_500, fromText: '15.9K', toText: '26.5K', period: 'Jul 2026 → Jan 2027' }],
     services: ['social-media-strategy', 'reels-production', 'instagram-marketing', 'influencer-pr-management'],
     story: {
       start: 'On 1 July 2026 the creator had 15.9K Instagram followers.',
       job: 'Get Reels seen by people outside the existing audience.',
       did: ['We plan the content strategy.', 'We shoot and edit the Reels.'],
-      outcome: 'On 30 September 2026 the creator had 25.7K Instagram followers.',
+      outcome: 'On 2 January 2027 the creator had 26.5K Instagram followers.',
     },
   },
   {
@@ -1149,25 +1151,25 @@ export const PORTFOLIO: PortfolioItem[] = [
 export const RESULTS_LATEST: string = PORTFOLIO.reduce((d, p) => (p.asOf && p.asOf > d ? p.asOf : d), RESULTS_AS_OF);
 
 export const PORTFOLIO_NOTE =
-  'From each client’s own Instagram or YouTube analytics, recorded 30 Sep 2026 (PraGo Outdoors and Saini Telecom: views on 19 Nov 2026, followers on 3 Dec 2026) and published with permission. Follower counts checked against the public profiles.';
+  'From each client’s own Instagram or YouTube analytics, published with permission. Instagram followers for PraGo Outdoors, Saini Telecom, AC Delhi Vlogs and Subh Journey: 2 Jan 2027. PraGo and Saini views: 19 Nov 2026. Everything else: 30 Sep 2026. Follower counts checked against the public profiles.';
 
 /**
  * Headline figures, each traceable to PORTFOLIO:
  *  - 11M+  = PraGo 6M+ + Saini Telecom 5.5M+ views, each account's last 30 days on 19 Nov 2026 = 11.5M, rounded down.
- *  - 580K+ = active accounts: 41.2 + 16.3 + 358 + 101 + 25.7 + 12 + 26 = 580.2K.
- *  - 40.7× = Saini Telecom, 400 → 16,300 followers, 21 May → 3 Dec 2026 (40.75, rounded down).
+ *  - 580K+ = active accounts: 45.5 + 20 + 351 + 101 + 26.5 + 12 + 26 = 582K.
+ *  - 50× = Saini Telecom, 400 → 20,000 followers, 21 May 2026 → 2 Jan 2027.
  */
 export const STATS: Metric[] = [
   { value: '11M+', label: 'Views on two retail accounts we run, each over its latest 30 days' },
   { value: '580K+', label: 'Followers and subscribers on the accounts we manage' },
-  { value: '40.7×', label: 'Saini Telecom’s followers since 21 May 2026 (400 → 16.3K)' },
+  { value: '50×', label: 'Saini Telecom’s followers since 21 May 2026 (400 → 20K)' },
   { value: `${PORTFOLIO.length}`, label: 'Brands and creators with published results' },
 ];
 
 export const RESULTS_FAQS: Faq[] = [
   {
     q: 'Can a social media agency really increase Instagram followers and sales?',
-    a: 'Yes, but not on a promise. Saini Telecom went from 400 to 16.3K followers between May and December 2026, Big Discount Mart from 800 to 10.8K between 4 May and 14 July 2026, and PraGo Outdoors from about 4.4K (October 2025) to 41.2K while passing 6M views a month. Results depend on your product, content and consistency, so we don’t guarantee numbers.',
+    a: 'Yes, but not on a promise. Saini Telecom went from 400 to 20K followers between May 2026 and January 2027, Big Discount Mart from 800 to 10.8K between 4 May and 14 July 2026, and PraGo Outdoors from about 4.4K (October 2025) to 45.5K (January 2027) while passing 6M views a month. Results depend on your product, content and consistency, so we don’t guarantee numbers.',
   },
   {
     q: 'How long does it take to see results on Instagram?',
@@ -1175,11 +1177,11 @@ export const RESULTS_FAQS: Faq[] = [
   },
   {
     q: 'Where do these numbers come from?',
-    a: 'From each client’s own Instagram professional dashboard or YouTube Studio, recorded on 30 September 2026 (PraGo Outdoors and Saini Telecom: views on 19 November 2026, followers on 3 December 2026) and shared with permission. Follower and subscriber counts were checked against the public profiles. The “before” figures are the follower count when we started with an account, or the ones this site published on 1 July 2026.',
+    a: 'From each client’s own Instagram professional dashboard or YouTube Studio, shared with permission. Instagram followers for PraGo Outdoors, Saini Telecom, AC Delhi Vlogs and Subh Journey are from 2 January 2027, PraGo and Saini views from 19 November 2026, and everything else from 30 September 2026. Follower and subscriber counts were checked against the public profiles. The “before” figures are the follower count when we started with an account, or the ones this site published on 1 July 2026.',
   },
   {
     q: 'Do you work with influencers and content creators?',
-    a: 'Yes. For AC Delhi Vlogs, Subh Journey and Journey Without Visa we handle content strategy, shooting and editing for Instagram and YouTube. AC Delhi Vlogs has 358K Instagram followers and 101K YouTube subscribers.',
+    a: 'Yes. For AC Delhi Vlogs, Subh Journey and Journey Without Visa we handle content strategy, shooting and editing for Instagram and YouTube. AC Delhi Vlogs has 351K Instagram followers and 101K YouTube subscribers.',
   },
 ];
 
@@ -1348,7 +1350,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'Which platforms do you manage?',
-    a: 'Instagram, Facebook and YouTube for content and page management, plus paid campaigns on Meta and Google Ads. We deliberately don’t spread across ten platforms. One Instagram account we work on has 358K followers, and one YouTube channel has 101K subscribers.',
+    a: 'Instagram, Facebook and YouTube for content and page management, plus paid campaigns on Meta and Google Ads. We deliberately don’t spread across ten platforms. One Instagram account we work on has 351K followers, and one YouTube channel has 101K subscribers.',
   },
   {
     q: 'How long until we see real growth?',

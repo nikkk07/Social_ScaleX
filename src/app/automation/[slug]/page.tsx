@@ -157,7 +157,7 @@ export default async function AutomationPage({ params }: Props) {
 
         <LeadSection
           title={a.priced ? `Start comment-to-DM for ₹${PLAN_99.price}/month` : `Talk to us about ${inSentence(a.name)}`}
-          intro={a.priced ? 'Send your details. We set it up with you, test it, and you pay after it works.' : 'The first strategy call is free. We’ll tell you what to automate first and what it will cost.'}
+          intro={a.priced ? 'Send your details. You pay for the month, then we set it up with you and test it.' : 'The first strategy call is free. We’ll tell you what to automate first and what it will cost.'}
           defaultService={a.name}
         />
       </SiteShell>

@@ -29,12 +29,12 @@ export function PriceCard({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
         <Link href={`${PAGE}#get-started`} className="btn btn-primary btn-lg">Get it for ₹{PLAN_99.price}/month <ArrowRight className="size-4" aria-hidden="true" /></Link>
         <a href={WA} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-lg"><WhatsappIcon size={18} /> Start on WhatsApp</a>
       </div>
-      <p className="mt-4 text-center text-xs text-ink-3">{PLAN_99.note} Pay after setup.</p>
+      <p className="mt-4 text-center text-xs text-ink-3">{PLAN_99.note} Pay first, then we set it up.</p>
     </div>
   );
 }
 
-const TRUST = ['Official Meta tools', 'No password needed', 'Pay after it works'];
+const TRUST = ['Official Meta tools', 'No password needed', 'Billed monthly'];
 
 /** Offer boxes placed inside the free guide: short, visual, one action. */
 export function OfferBox({ variant }: { variant: 'mid' | 'end' }) {
