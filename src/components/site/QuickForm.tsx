@@ -42,7 +42,7 @@ export function QuickForm({ q }: { q: { title: string; button: string; service: 
     <section id="start" aria-labelledby={`${uid}-t`} className="relative mt-6 scroll-mt-24 rounded-card bg-coral-tint p-6 ring-1 ring-coral/30">
       {sent ? (
         <div role="status" className="flex gap-3">
-          <CheckCircle2 className="mt-1 size-7 flex-none text-positive" aria-hidden="true" />
+          <CheckCircle2 className="mt-1 size-7 flex-none text-ink" aria-hidden="true" />
           <div><p className="font-display text-2xl text-ink">Thanks, {sent}. We’ll call you.</p>
             <p className="mt-1 text-ink-2">Usually within a few hours, during business hours. <a href={wa} target="_blank" rel="noopener noreferrer" className="font-semibold text-coral-text underline underline-offset-4">Can’t wait? WhatsApp us</a></p></div>
         </div>

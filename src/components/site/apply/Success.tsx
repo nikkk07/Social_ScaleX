@@ -5,7 +5,7 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 
-const COLORS = ['#C23A22', '#16140F', '#E8A33D', '#C23A22', '#2F7D5B', '#E8A33D'];
+const COLORS = ['#C23A22', '#16140F', '#F07A5E', '#CFC6B5'];
 
 export function Success({ title, lede, reference, steps, againLabel, onAgain, againHref, footnote }: {
   title: string; lede: string; reference?: string; steps: { title: string; text: string }[]; againLabel: string; onAgain?: () => void; againHref?: string; footnote?: string;

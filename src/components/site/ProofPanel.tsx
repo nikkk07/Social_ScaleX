@@ -2,9 +2,15 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, TrendingUp } from 'lucide-react';
 import { PORTFOLIO, RESULTS_AS_OF, growthChange, type Growth } from '@/lib/content';
-import { formatDay, monthShort } from '@/lib/dates';
+import { formatDay } from '@/lib/dates';
 import { lc } from '@/lib/text';
 import { Avatar, StatusBadge } from './Results';
+
+/** The dates of a growth figure come from its own record ('Oct 2025 → Dec 2026'), so the words can never drift from the numbers. */
+function span(g: Growth) {
+  const [from = '', to = ''] = g.period.split('→').map((x) => x.trim());
+  return { from, to: to.replace(/ \d{4}$/, '') };
+}
 
 /** Hero proof: real figures from two active retail clients, rendered as HTML. */
 export function ProofPanel() {
@@ -35,7 +41,7 @@ export function ProofPanel() {
                 {viewsGrowth ? (
                   <span className="mt-3 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-positive/10 px-2.5 py-1 text-xs font-semibold text-positive">
                     <TrendingUp className="size-3.5" aria-hidden="true" />
-                    {growthChange(viewsGrowth)} since July
+                    {growthChange(viewsGrowth)} since {span(viewsGrowth).from}
                   </span>
                 ) : null}
               </p>
@@ -51,7 +57,7 @@ export function ProofPanel() {
             ) : null}
             {growth ? (
               <div className="flex flex-col-reverse">
-                <dt className="mt-1 text-xs text-ink-3">Followers since July, from {growth.fromText}</dt>
+                <dt className="mt-1 text-xs text-ink-3">Followers since {span(growth).from}, from {growth.fromText}</dt>
                 <dd className="flex items-center gap-1.5 font-display text-3xl text-positive">
                   <TrendingUp className="size-6" aria-hidden="true" />
                   {growthChange(growth)}
@@ -77,7 +83,7 @@ export function ProofPanel() {
               {growthChange(secondGrowth)}
             </span>
             <span className="mt-1.5 block text-xs text-ink-2">
-              <span className="font-semibold text-ink">{secondGrowth.fromText} → {secondGrowth.toText}</span> followers since June
+              <span className="font-semibold text-ink">{secondGrowth.fromText} → {secondGrowth.toText}</span> followers since {span(secondGrowth).from}
             </span>
           </Link>
         ) : null}
@@ -97,12 +103,12 @@ export function ProofPanel() {
   );
 }
 
-/** Two real data points (July vs now) as columns. Numbers are text; bars only illustrate. */
+/** Two real data points (first and latest) as columns. Numbers are text; bars only illustrate. */
 function MiniColumns({ before }: { before: Growth }) {
   const pct = Math.max(8, Math.round((before.from / before.to) * 100));
   const cols = [
-    { label: 'Jul', value: before.fromText, h: pct, now: false },
-    { label: monthShort(RESULTS_AS_OF), value: before.toText, h: 100, now: true },
+    { label: span(before).from, value: before.fromText, h: pct, now: false },
+    { label: span(before).to, value: before.toText, h: 100, now: true },
   ];
   return (
     <div aria-hidden="true" className="flex h-32 items-end gap-3 pb-0.5">

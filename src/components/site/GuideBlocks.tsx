@@ -153,7 +153,7 @@ export function GuideCta({ b }: { b: CtaBlock }) {
             <p className="mt-2 text-lg text-ink-2"><Rich text={b.text} /></p>
           </div>
           <div className="flex flex-col items-stretch gap-3 sm:items-end">
-            <CtaLink href={b.href} className="btn btn-primary btn-lg">{b.button} <ArrowRight className="size-4" aria-hidden="true" /></CtaLink>
+            <CtaLink href={b.href} className="btn btn-primary btn-lg max-[22.5rem]:px-4">{b.button} <ArrowRight className="size-4" aria-hidden="true" /></CtaLink>
             <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 items-center justify-center gap-1.5 text-sm font-semibold text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink sm:justify-end">
               <WhatsappIcon size={16} /> or ask on WhatsApp
             </a>

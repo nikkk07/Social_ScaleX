@@ -66,7 +66,7 @@ export function LeadForm({
   if (sentTo) {
     return (
       <div role="status" className="py-6 text-center">
-        <CheckCircle2 className="mx-auto size-10 text-positive" aria-hidden="true" />
+        <CheckCircle2 className="mx-auto size-10 text-ink" aria-hidden="true" />
         <p className="mt-4 font-display text-2xl text-ink">Thanks, {sentTo}. We’ve got it.</p>
         <p className="mt-2 text-ink-2">We usually call back within a few hours, during business hours.</p>
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-secondary mt-6">

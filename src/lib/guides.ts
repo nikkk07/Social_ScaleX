@@ -588,6 +588,7 @@ export const GUIDES: Guide[] = [
     updated: '2026-11-23',
     author: 'Social ScaleX team',
     authorIndex: 0,
+    authorRole: 'Founder',
     blocks: [
       { t: 'p', text: '**No website? Your Instagram can still take orders.** Shops, home businesses, coaches, institutes and service providers across India sell this way every day. This guide shows the whole system, step by step, using only free tools.' },
       { t: 'h2', text: 'Can you sell on Instagram without a website?' },
@@ -681,7 +682,7 @@ export const GUIDES: Guide[] = [
       },
       {
         t: 'dmdemo',
-        label: 'Example: an automatic price DM for a small shop',
+        label: 'Example: an automatic price DM for a clothing shop',
         account: 'yourshop',
         reel: 'Our new cotton kurtis, sizes S to XXL 🌸 Comment PRICE for the full price list.',
         commenter: 'neha.k',
@@ -837,6 +838,7 @@ export const GUIDES: Guide[] = [
     updated: '2026-11-16',
     author: 'Social ScaleX team',
     authorIndex: 0,
+    authorRole: 'Founder',
     hero: {
       base: '/guides/text-to-video/text-to-video-ai-hero-v1',
       alt: 'A written page with three sentences bracketed as scenes, turned into three storyboard cards and then a vertical video with captions on a phone',
@@ -1081,6 +1083,7 @@ export const GUIDES: Guide[] = [
     updated: '2026-11-11',
     author: 'Social ScaleX team',
     authorIndex: 0,
+    authorRole: 'Founder',
     hero: {
       base: '/guides/educational-videos/educational-videos-ai-hero-v1',
       alt: 'A hand-drawn (a + b)² square in a notebook becoming a vertical educational Reel on a phone',
@@ -1407,6 +1410,7 @@ export const GUIDES: Guide[] = [
     updated: '2026-11-04',
     author: 'Social ScaleX team',
     authorIndex: 0,
+    authorRole: 'Founder',
     blocks: [
       { t: 'h2', text: 'What is changing: customers now ask AI' },
       {
@@ -1731,6 +1735,7 @@ export const GUIDES: Guide[] = [
     updated: '2026-10-31',
     author: 'Social ScaleX team',
     authorIndex: 0,
+    authorRole: 'Founder',
     blocks: [
       { t: 'h2', text: 'First: is it your account or one Reel?' },
       {
@@ -1941,6 +1946,7 @@ export const GUIDES: Guide[] = [
     updated: '2026-10-22',
     author: 'Social ScaleX team',
     authorIndex: 0,
+    authorRole: 'Founder',
     blocks: [
       {
         t: 'verdict',
@@ -2163,6 +2169,7 @@ export const GUIDES: Guide[] = [
     updated: '2026-09-30',
     author: 'Social ScaleX team',
     authorIndex: 0,
+    authorRole: 'Founder',
     blocks: [
       { t: 'h2', text: 'What is Instagram comment to DM automation?' },
       {
@@ -2350,6 +2357,7 @@ export const GUIDES: Guide[] = [
     updated: '2026-12-03',
     author: 'Social ScaleX team',
     authorIndex: 0,
+    authorRole: 'Founder',
     blocks: [
       { t: 'h2', text: 'Why buying followers, likes or views backfires' },
       {
@@ -2453,6 +2461,7 @@ export const GUIDES: Guide[] = [
     updated: '2026-12-03',
     author: 'Social ScaleX team',
     authorIndex: 0,
+    authorRole: 'Founder',
     blocks: [
       { t: 'h2', text: 'What Instagram says it predicts for every Reel' },
       {
@@ -2664,6 +2673,7 @@ export const GUIDES: Guide[] = [
     updated: '2026-09-30',
     author: 'Social ScaleX team',
     authorIndex: 0,
+    authorRole: 'Founder',
     blocks: [
       { t: 'h2', text: 'How each platform finds your customer' },
       {
@@ -2755,6 +2765,7 @@ export const GUIDES: Guide[] = [
     updated: '2026-09-30',
     author: 'Social ScaleX team',
     authorIndex: 0,
+    authorRole: 'Founder',
     blocks: [
       {
         t: 'p',
@@ -3056,6 +3067,7 @@ export const GUIDES: Guide[] = [
     updated: '2026-10-15',
     author: 'Social ScaleX team',
     authorIndex: 0,
+    authorRole: 'Founder',
     blocks: [
       { t: 'h2', text: 'The dates that set the plan' },
       {

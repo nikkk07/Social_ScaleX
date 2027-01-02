@@ -143,7 +143,7 @@ export function PriceRace({ label, title, note }: { label: string; title: string
             <p className="mt-2 text-[0.9375rem] leading-snug text-on-night">We set it up, write the DM and keep it running. You just post.</p>
             <ul className="mt-4 grid gap-2 text-sm">
               {['Story replies and lead capture', 'No tool branding in your DMs', 'One fixed price, in rupees', 'Free with AI Reels or Instagram management'].map((t) => (
-                <li key={t} className="flex items-start gap-2"><span className="mt-0.5 grid size-4.5 flex-none place-items-center rounded-full bg-[#2E9E6B] text-white" aria-hidden="true"><Check className="size-3" /></span>{t}</li>
+                <li key={t} className="flex items-start gap-2"><span className="mt-0.5 grid size-4.5 flex-none place-items-center rounded-full bg-cta text-white" aria-hidden="true"><Check className="size-3" /></span>{t}</li>
               ))}
             </ul>
             <p className="race-save mt-5 rounded-2xl px-3.5 py-3 text-sm">

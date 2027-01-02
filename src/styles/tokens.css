@@ -67,7 +67,7 @@
   --color-on-night-2: #BDB6A8;      /*  9.13 */
   --color-coral-on-night: #F07A5E;  /*  6.70 */
 
-  --color-positive: #1E6B45;   /* 6.3:1 on paper */
+  --color-positive: #B8361F;   /* "good": the coral text colour, 5.52 on paper. Three colours only, no green (owner, 2 Jan 2027) */
   --color-critical: #B42318;   /* 6.1:1 on paper */
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

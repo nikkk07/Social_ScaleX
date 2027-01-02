@@ -42,7 +42,7 @@ function teaserExtra(p: PortfolioItem): Metric | undefined {
   return p.metrics.find((m) => m.value.replace('+', '') !== g.toText.replace('+', ''));
 }
 
-/** Big green growth figure, or the biggest number when growth is modest. */
+/** Big growth figure, or the biggest number when growth is modest. */
 export function Headline({ p, size = 'lg' }: { p: PortfolioItem; size?: 'lg' | 'md' }) {
   const big = size === 'lg' ? 'text-6xl sm:text-7xl' : 'text-5xl';
   const g = leadGrowth(p);

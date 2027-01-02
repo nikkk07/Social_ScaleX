@@ -266,8 +266,7 @@
   .prose-site a:not(.not-prose *) { color: var(--color-coral-text); text-decoration: underline; text-underline-offset: 0.2em; }
   /* The voice of the owner or the customer: Fraunces in its real italic. */
   .feel { font-family: var(--font-fraunces-italic), var(--font-display); font-style: italic; }
-  /* Three colours only (owner, 2 Jan 2027): ivory, black and coral. In the guides, "good" is coral instead of green. */
-  .guide-grid { --color-positive: var(--color-coral-text); }
+  /* Three colours only (owner, 2 Jan 2027): ivory, black and coral. "Good" is coral, never green (--color-positive in tokens.css). */
   .guide-grid .replywin { --color-positive: var(--color-ink); }
   /* Guide spacing: only 4, 8, 16, 24, 32, 48, 64 and 96 px. Small text gaps 16, cards and figures 32, new sections 48 (64 on a computer). */
   .guide-grid .prose-site > * { margin-block: 0 !important; }
@@ -472,7 +471,7 @@ html.lenis, html.lenis body { height: auto; }
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
       linear-gradient(180deg, rgba(250, 248, 244, 0.07), transparent 28%),
       radial-gradient(circle at var(--ox) var(--oy), rgba(240, 122, 94, 0.42), rgba(224, 70, 43, 0.12) 38%, transparent 62%),
-      radial-gradient(circle at var(--sx) var(--sy), rgba(30, 107, 69, 0.26), transparent 48%),
+      radial-gradient(circle at var(--sx) var(--sy), rgba(240, 122, 94, 0.12), transparent 48%),
       linear-gradient(160deg, rgba(29, 26, 21, 0.35), rgba(29, 26, 21, 0.88) 60%);
   }
   /* Orbit rings around the glow, fading out with distance. */
@@ -646,7 +645,7 @@ html.lenis, html.lenis body { height: auto; }
     position: relative; overflow: hidden; padding: 1.75rem var(--spacing-gutter) 2rem;
     background:
       radial-gradient(120% 80% at 100% 0%, rgb(224 70 43 / 0.28), transparent 60%),
-      radial-gradient(90% 70% at 0% 100%, rgb(30 107 69 / 0.25), transparent 60%),
+      radial-gradient(90% 70% at 0% 100%, rgb(240 122 94 / 0.14), transparent 60%),
       var(--color-night);
   }
   .story-bar-now { background: linear-gradient(to right, var(--color-coral), var(--color-coral-on-night)); box-shadow: 0 0 24px rgb(240 122 94 / 0.35); }
